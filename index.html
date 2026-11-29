@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ระบบของหาย โรงเรียนวังน้ำเย็นวิทยาคม</title>
 <meta name="color-scheme" content="light dark">
+<meta name="description" content="แจ้งของที่เก็บได้ ตามหาของหาย และสะสมแต้มความดี — โรงเรียนวังน้ำเย็นวิทยาคม">
+<meta name="theme-color" content="#1c4f7c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ของหาย วนว.">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>
   // ตั้งธีมก่อนหน้าเว็บแสดงผล เพื่อไม่ให้จอกระพริบสีขาวตอนเปิดในโหมดมืด
   (function(){
@@ -809,11 +817,182 @@
     .lf-card:not(.lf-skeleton), .lf-card:not(.lf-skeleton):hover{transform:none;}
     .to-top{transition:none;}
   }
+
+  /* ================= ฟีเจอร์ใหม่ ================= */
+  input[type=email]{
+    width:100%;font-family:'Sarabun',sans-serif;font-size:15px;padding:10px 12px;
+    border:1.5px solid var(--line);border-radius:8px;background:var(--sky-50);color:var(--ink);
+  }
+  input[type=email]:focus{border-color:var(--navy-600);box-shadow:0 0 0 4px color-mix(in srgb, var(--navy-600) 18%, transparent);outline:none;}
+  .section-split{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);}
+
+  /* ปุ่มติดตั้งแอป */
+  .install-btn{
+    position:absolute;top:8px;right:54px;z-index:5;height:34px;padding:0 14px;border-radius:999px;cursor:pointer;
+    font-family:'Kanit',sans-serif;font-weight:600;font-size:13px;color:#fff;
+    background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.32);backdrop-filter:blur(6px);
+  }
+  .install-btn:hover{background:rgba(255,255,255,0.28);}
+  .install-btn[hidden]{display:none;}
+
+  /* แท็บ: 4 ปุ่ม ยังพอดีจอมือถือ */
+  @media (max-width:560px){
+    .tabs{display:flex;width:100%;}
+    .tab-btn{flex:1 1 0;padding:9px 6px;font-size:13px;line-height:1.3;}
+  }
+
+  /* เช็กสถานะของฉัน */
+  .mystatus-box{background:var(--sky-50);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:22px;}
+  .mystatus-title{font-family:'Kanit',sans-serif;font-weight:700;font-size:17px;color:var(--navy-900);margin:0 0 4px;}
+  .mystatus-desc{font-size:13.5px;color:var(--ink-soft);margin:0 0 12px;}
+  .mystatus-form{display:flex;gap:10px;flex-wrap:wrap;}
+  .mystatus-form input{flex:1 1 200px;width:auto;background:var(--white);}
+  .mystatus-form .btn-primary{padding:10px 22px;}
+  .mystatus-hint{font-size:13.5px;color:var(--ink-soft);margin:12px 0 0;}
+  .mystatus-card{margin-top:14px;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px;animation:panel-in .35s ease;}
+  .mystatus-card.lf-skeleton{animation:none;}
+  .mystatus-head{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:12px;}
+  .mystatus-name{font-family:'Kanit',sans-serif;font-weight:700;font-size:17px;color:var(--navy-900);margin:0;}
+  .mystatus-sub{font-size:13px;color:var(--ink-soft);margin:2px 0 0;}
+  .mystatus-points{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+  .mystatus-points .count-up{font-family:'Kanit',sans-serif;font-weight:800;font-size:32px;color:var(--gold-700);line-height:1;}
+  .mystatus-points small{font-size:13px;color:var(--ink-soft);}
+  .mystatus-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;}
+  .mystatus-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+    padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--sky-50);}
+  .mystatus-item{font-weight:600;font-size:14px;}
+  .mystatus-item em{font-style:normal;font-weight:400;font-size:12.5px;color:var(--ink-soft);margin-left:8px;}
+  .mystatus-chip{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap;}
+  .st-pending{background:var(--gold-100);color:var(--gold-700);}
+  .st-live{background:var(--sky-100);color:var(--navy-700);}
+  .st-done{background:var(--success-bg);color:var(--success);}
+  .st-rejected{background:var(--danger-bg);color:var(--danger);}
+
+  /* แชร์ */
+  .lf-actions{display:flex;gap:8px;}
+  .lf-actions .lf-claim-btn{flex:1 1 auto;}
+  .lf-share-btn{
+    flex:0 0 44px;border-radius:10px;border:1.5px solid var(--line);background:var(--white);color:var(--navy-700);
+    font-size:18px;font-weight:700;cursor:pointer;transition:background .15s ease, border-color .15s ease;
+  }
+  .lf-share-btn:hover{background:var(--sky-100);border-color:var(--navy-600);}
+  .share-box{max-width:420px;}
+  .share-item-name{font-size:14px;color:var(--ink);background:var(--sky-50);border-radius:10px;padding:10px 12px;}
+  .share-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .share-opt{
+    display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;border-radius:12px;cursor:pointer;
+    border:1.5px solid var(--line);background:var(--white);color:var(--ink);text-decoration:none;
+    font-family:'Sarabun',sans-serif;font-weight:600;font-size:13.5px;transition:transform .15s ease, border-color .15s ease;
+  }
+  .share-opt:hover{transform:translateY(-2px);border-color:var(--navy-600);}
+  .share-ic{font-size:24px;line-height:1;}
+  .share-line:hover{border-color:#06c755;} .share-fb:hover{border-color:#1877f2;}
+  .lf-card.lf-highlight{outline:3px solid var(--pink-600);outline-offset:3px;animation:highlight-pulse 1s ease-in-out 3;}
+  @keyframes highlight-pulse{50%{outline-color:transparent;}}
+
+  /* ตัวกรองสี + ย่าน */
+  .lf-quick{display:flex;flex-direction:column;gap:8px;margin:0 0 12px;}
+  .lf-quick:empty{display:none;}
+  .lf-quick-group{display:flex;align-items:center;gap:7px;overflow-x:auto;padding:2px;scrollbar-width:thin;}
+  .lf-quick-label{flex:0 0 auto;font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-right:2px;}
+  .lf-swatch{
+    flex:0 0 auto;width:24px;height:24px;border-radius:50%;cursor:pointer;background:var(--sw);
+    border:2px solid var(--white);box-shadow:0 0 0 1.5px var(--line);transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .lf-swatch:hover{transform:scale(1.15);}
+  .lf-swatch.active{box-shadow:0 0 0 2.5px var(--navy-700);transform:scale(1.12);}
+  .lf-chip-sm{padding:5px 11px;font-size:12.5px;}
+
+  /* ประกาศตามหา */
+  .match-box{margin-top:20px;padding:16px;border-radius:16px;background:linear-gradient(135deg, var(--pink-100), var(--sky-100));animation:panel-in .4s ease;}
+  .match-title{font-family:'Kanit',sans-serif;font-weight:700;font-size:16.5px;color:var(--navy-900);margin:0 0 12px;}
+  .match-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;}
+  .match-card{
+    display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;padding:10px;border-radius:12px;
+    border:1px solid var(--line);background:var(--white);color:var(--ink);font-family:'Sarabun',sans-serif;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .match-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(11,45,77,0.14);}
+  .match-media{flex:0 0 56px;width:56px;height:56px;border-radius:10px;overflow:hidden;background:var(--sky-100) center/cover;display:flex;align-items:center;justify-content:center;}
+  .match-media img{width:100%;height:100%;object-fit:cover;}
+  .match-ic{font-size:26px;}
+  .match-body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:14px;}
+  .match-body small{color:var(--ink-soft);font-size:12px;}
+  .match-go{flex:0 0 auto;font-weight:700;color:var(--pink-600);}
+  .lost-list{display:flex;flex-direction:column;gap:10px;}
+  .lost-card{
+    display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--white);
+    animation:card-in .45s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(min(var(--i,0), 10) * 45ms);
+  }
+  .lost-ic{flex:0 0 48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;background:linear-gradient(145deg, var(--sky-100), var(--pink-100));}
+  .lost-body{flex:1 1 auto;min-width:0;}
+  .lost-name{font-family:'Kanit',sans-serif;font-weight:700;font-size:15.5px;color:var(--navy-900);margin:0 0 2px;}
+  .lost-desc{font-size:13.5px;color:var(--ink-soft);margin:0 0 3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .lost-meta{font-size:12.5px;color:var(--ink-soft);margin:0;}
+  .lost-found-btn{
+    flex:0 0 auto;font-family:'Kanit',sans-serif;font-weight:600;font-size:13.5px;cursor:pointer;
+    padding:9px 14px;border-radius:10px;border:1.5px solid var(--pink-600);background:var(--white);color:var(--pink-700);
+    transition:background .15s ease, color .15s ease;
+  }
+  .lost-found-btn:hover{background:var(--pink-600);color:#fff;}
+  @media (max-width:560px){ .lost-card{flex-wrap:wrap;} .lost-found-btn{width:100%;} }
+  .history-row.is-closed{opacity:0.65;}
+
+  /* แดชบอร์ด */
+  .kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:14px;}
+  .kpi{background:var(--sky-50);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px;}
+  .kpi-val{font-family:'Kanit',sans-serif;font-weight:800;font-size:28px;line-height:1.1;color:var(--navy-900);}
+  .kpi-val small{font-size:15px;font-weight:600;color:var(--ink-soft);}
+  .kpi-label{font-size:12.5px;color:var(--ink-soft);}
+  .kpi-good{background:var(--success-bg);border-color:transparent;} .kpi-good .kpi-val{color:var(--success);}
+  .kpi-warn{background:var(--gold-100);border-color:transparent;} .kpi-warn .kpi-val{color:var(--gold-700);}
+  .stat-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+  .stat-card{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--white);}
+  .stat-card-wide{grid-column:1 / -1;}
+  .stat-card h4{font-family:'Kanit',sans-serif;font-weight:700;font-size:15px;color:var(--navy-900);margin:0 0 12px;}
+  @media (max-width:640px){ .stat-cards{grid-template-columns:1fr;} }
+  .stat-bars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;}
+  .stat-bars li{display:grid;grid-template-columns:minmax(0,1.3fr) 2fr auto;gap:10px;align-items:center;font-size:13px;}
+  .stat-bar-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .stat-bar-track{height:10px;border-radius:999px;background:var(--sky-100);overflow:hidden;}
+  .stat-bar-fill{display:block;height:100%;border-radius:999px;background:var(--navy-700);transform-origin:left;animation:grow-x .7s cubic-bezier(.2,.8,.2,1);}
+  .stat-bar-val{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:12.5px;color:var(--ink-soft);}
+  @keyframes grow-x{from{transform:scaleX(0);}}
+  .month-chart{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;height:170px;align-items:end;}
+  .month-col{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;}
+  .month-bars{flex:1 1 auto;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:4px;}
+  .mbar{position:relative;width:min(22px, 40%);min-height:2px;border-radius:5px 5px 2px 2px;transform-origin:bottom;animation:grow-y .7s cubic-bezier(.2,.8,.2,1);}
+  .mbar i{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:700;color:var(--ink-soft);}
+  .mbar-found{background:var(--navy-700);} .mbar-back{background:var(--pink-600);}
+  @keyframes grow-y{from{transform:scaleY(0);}}
+  .month-label{font-size:12px;color:var(--ink-soft);}
+  .chart-legend{display:flex;gap:16px;justify-content:center;margin-top:10px;font-size:12.5px;color:var(--ink-soft);}
+  .chart-legend .lg{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;}
+  .lg-found{background:var(--navy-700);} .lg-back{background:var(--pink-600);}
+
+  /* QR + ประวัติผู้ดูแล */
+  .qr-print-btn{
+    font-family:'Kanit',sans-serif;font-weight:600;font-size:14px;cursor:pointer;
+    background:var(--white);color:var(--navy-700);border:1.5px solid var(--navy-700);border-radius:9px;padding:9px 16px;
+  }
+  .qr-print-btn:hover:not(:disabled){background:var(--navy-700);color:#fff;}
+  .qr-print-btn:disabled{opacity:0.5;cursor:not-allowed;}
+  .audit-timeline{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:12px;max-height:520px;overflow-y:auto;}
+  .audit-timeline li{position:relative;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:13.5px;}
+  .audit-timeline li::before{content:"";position:absolute;left:-25px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--navy-700);border:2px solid var(--white);}
+  .audit-when{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft);}
+  .audit-who{font-weight:700;color:var(--navy-700);}
+  .audit-details{flex-basis:100%;font-size:12.5px;color:var(--ink-soft);}
+
+  @media (prefers-reduced-motion: reduce){
+    .lost-card, .match-box, .mystatus-card, .stat-bar-fill, .mbar, .lf-card.lf-highlight{animation:none !important;}
+  }
 </style>
 </head>
 <body>
 
 <div class="hero">
+  <button type="button" class="install-btn" id="installBtn" hidden onclick="installApp()">📲 ติดตั้งแอป</button>
   <button type="button" class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="สลับธีมสว่าง/มืด" title="สลับธีมสว่าง/มืด"><span class="theme-ic" aria-hidden="true"></span></button>
   <span class="hero-orb o1" aria-hidden="true"></span>
   <span class="hero-orb o2" aria-hidden="true"></span>
@@ -840,6 +1019,7 @@
   <div class="tabs">
     <button class="tab-btn" id="tabBrowseBtn" onclick="switchMode('browse')">🔎 ตามหาของหาย</button>
     <button class="tab-btn" id="tabReportBtn" onclick="switchMode('report')">📝 แจ้งพบของ</button>
+    <button class="tab-btn" id="tabLostBtn" onclick="switchMode('lost')">📢 แจ้งของหาย</button>
     <button class="tab-btn" id="tabPointsBtn" onclick="switchMode('points')">🏅 อันดับความดี</button>
     <button class="tab-btn" id="tabHistoryBtn" onclick="switchMode('history')" style="display:none;">📜 ประวัติการรับคืน</button>
     <button class="tab-btn" id="tabAdminBtn" onclick="switchMode('admin')" style="display:none;">⚙️ ผู้ดูแล</button>
@@ -953,7 +1133,7 @@
     <p class="form-desc">ลองค้นหาชื่อของ หรือกรองตามหมวดหมู่ ถ้าเจอของที่ใช่ ให้ไปติดต่อรับตามจุดที่ระบุไว้</p>
 
     <div class="browse-top">
-      <input type="text" class="search-box" id="searchBox" placeholder="ค้นหา เช่น กระเป๋า, ร่ม, ขวดน้ำ..." oninput="onBrowseSearchInput()">
+      <input type="text" class="search-box" id="searchBox" placeholder="ค้นหาได้หลายคำ เช่น กระเป๋า ดำ อาคาร 3" oninput="onBrowseSearchInput()">
       <select class="cat-select" id="filterCat" onchange="onBrowseFilterChange()">
         <option value="">ทุกหมวดหมู่</option>
         <option>กระเป๋านักเรียน</option>
@@ -975,12 +1155,77 @@
     </div>
 
     <div id="catChips" class="lf-chips"></div>
+    <div id="quickFilters" class="lf-quick"></div>
     <div id="resultCount" class="result-count"></div>
     <div id="loadingMsg" class="loading">กำลังโหลดรายการของหาย...</div>
     <div id="grid" class="grid"></div>
     <div id="loadMoreWrap" class="load-more-wrap"></div>
     <div id="emptyMsg" class="empty-note" style="display:none;">
       ยังไม่มีของที่ตรงกับที่ค้นหา ลองเปลี่ยนคำค้น หรือกลับมาดูใหม่ภายหลัง
+    </div>
+  </section>
+
+  <!-- ================= LOST REPORTS (ประกาศตามหาของ) ================= -->
+  <section class="panel" id="lostPanel" style="display:none;">
+    <h2 class="form-title">ประกาศตามหาของหาย</h2>
+    <p class="form-desc">ทำของหาย? ลงประกาศไว้ที่นี่ เมื่อมีคนแจ้งพบของที่คล้ายกันและครูอนุมัติแล้ว ระบบจะ<b>ส่งอีเมลแจ้งคุณอัตโนมัติ</b></p>
+
+    <div class="banner success" id="lostSuccess"></div>
+    <div class="banner error" id="lostError"></div>
+
+    <form id="lostForm" onsubmit="return submitLost(event)">
+      <div class="field-row">
+        <div class="field">
+          <label class="req" for="l-name">ของที่หาย</label>
+          <input type="text" id="l-name" placeholder="เช่น กระเป๋าเป้สีดำ" maxlength="120" required>
+        </div>
+        <div class="field">
+          <label class="req" for="l-cat">หมวดหมู่</label>
+          <select id="l-cat" required><option value="" disabled selected>เลือกหมวดหมู่</option></select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="l-desc">ลักษณะเด่น</label>
+        <textarea id="l-desc" maxlength="500" placeholder="สี ยี่ห้อ ตำหนิ ของที่อยู่ข้างใน — ยิ่งละเอียด ระบบยิ่งจับคู่ได้แม่น"></textarea>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="l-loc">หายแถวไหน</label>
+          <input type="text" id="l-loc" maxlength="120" placeholder="เช่น โรงอาหาร, อาคาร 3">
+        </div>
+        <div class="field">
+          <label for="l-date">วันที่หาย</label>
+          <input type="date" id="l-date">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="l-sid">เลขประจำตัวนักเรียน</label>
+          <input type="text" id="l-sid" inputmode="numeric" maxlength="10" placeholder="เช่น 22919" oninput="scheduleStudentLookup('l-sid','l-owner','l-sid-status')">
+          <p class="student-lookup-status" id="l-sid-status"></p>
+        </div>
+        <div class="field">
+          <label class="req" for="l-owner">ชื่อผู้แจ้ง</label>
+          <input type="text" id="l-owner" maxlength="100" placeholder="ชื่อ-นามสกุล" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="l-email">อีเมลสำหรับรับการแจ้งเตือน</label>
+        <input type="email" id="l-email" maxlength="120" placeholder="เช่น ชื่อ@gmail.com" autocomplete="email">
+        <p class="form-note" style="margin-top:6px;">🔒 อีเมลและชื่อของคุณ<b>ไม่แสดงต่อสาธารณะ</b> ใช้ส่งแจ้งเตือนเมื่อมีคนเจอของที่คล้ายกันเท่านั้น</p>
+      </div>
+      <div class="submit-row">
+        <button type="submit" class="btn-primary" id="lostSubmitBtn">ลงประกาศตามหา</button>
+        <span class="form-note">ช่องที่มี * ต้องกรอก</span>
+      </div>
+    </form>
+
+    <div id="lostMatches"></div>
+
+    <div class="section-split">
+      <h2 class="form-title">ประกาศที่ยังตามหาอยู่</h2>
+      <p class="form-desc">ถ้าเห็นของเหล่านี้ กด "ฉันเจอชิ้นนี้" เพื่อแจ้งพบของได้ทันที</p>
+      <div id="lostList" class="lost-list"></div>
     </div>
   </section>
 
@@ -993,6 +1238,15 @@
         <p class="form-desc" style="margin-top:-8px;">🎖️ สะสมแต้มความดีให้มากที่สุด เพื่อรับเกียรติบัตรจากโรงเรียน!</p>
       </div>
       <button class="export-btn" onclick="exportLeaderboardPDF()">🖨️ ส่งออกเป็น PDF</button>
+    </div>
+    <div class="mystatus-box">
+      <h3 class="mystatus-title">🔎 เช็กแต้มและสถานะรายการของฉัน</h3>
+      <p class="mystatus-desc">กรอกเลขประจำตัวนักเรียน เพื่อดูว่ารายการที่แจ้งไว้อนุมัติหรือยัง และสะสมแต้มได้เท่าไร</p>
+      <form class="mystatus-form" onsubmit="return checkMyStatus(event)">
+        <input type="text" id="myStatusId" placeholder="เลขประจำตัว เช่น 22919" inputmode="numeric" maxlength="10" autocomplete="off" aria-label="เลขประจำตัวนักเรียน">
+        <button type="submit" class="btn-primary" id="myStatusBtn">เช็กเลย</button>
+      </form>
+      <div id="myStatusResult" aria-live="polite"></div>
     </div>
     <div id="pointsLoading" class="loading">กำลังโหลดอันดับ...</div>
     <div id="pointsList"></div>
@@ -1029,6 +1283,12 @@
       <button type="button" class="admin-logout-btn" onclick="logoutAdmin()">ออกจากระบบผู้ดูแล</button>
     </div>
 
+    <div class="section-split" style="margin-top:22px;padding-top:0;border-top:none;">
+      <h2 class="form-title" style="margin-bottom:4px;">📊 แดชบอร์ดสถิติ</h2>
+      <p class="form-desc">สรุปจากข้อมูลทั้งหมดในระบบ อัปเดตทุกครั้งที่เปิดหน้านี้</p>
+      <div id="adminStats" class="stats-wrap"></div>
+    </div>
+
     <div style="margin-top:22px;">
       <h2 class="form-title" style="margin-bottom:4px;">🕓 รายการรอตรวจสอบ <span id="pendingCountBadge"></span></h2>
       <p class="form-desc">ของที่แจ้งเข้ามาใหม่จะไม่แสดงต่อสาธารณะจนกว่าจะอนุมัติที่นี่ — ช่วยป้องกันการโพสต์กวนหรือข้อมูลปลอม</p>
@@ -1050,6 +1310,7 @@
           <input type="checkbox" id="adminSelectAllBox" onchange="toggleSelectAllAdmin(this.checked)">
           เลือกทั้งหมด
         </label>
+        <button type="button" class="qr-print-btn" id="adminQrBtn" onclick="printQrLabels()" disabled>🏷️ พิมพ์ฉลาก QR (<span id="adminQrCount">0</span>)</button>
         <button type="button" class="admin-clear-btn" id="adminBulkDeleteBtn" onclick="bulkDeleteAdmin()" disabled>🗑️ ลบที่เลือก (<span id="adminSelectedCount">0</span>)</button>
       </div>
       <div id="adminLoading" class="loading">กำลังโหลดข้อมูล...</div>
@@ -1116,6 +1377,24 @@
       <p class="form-note" style="margin-top:8px;">🔒 รหัสผ่านทุกบัญชีถูกเข้ารหัส (hash) ก่อนบันทึกลงชีต Admins ไม่ได้เก็บเป็นข้อความธรรมดา</p>
     </div>
 
+    <div class="section-split">
+      <h2 class="form-title" style="margin-bottom:4px;">📢 ประกาศตามหาของ (จากเจ้าของ)</h2>
+      <p class="form-desc">ดูข้อมูลติดต่อเจ้าของ ปิดประกาศเมื่อได้ของคืนแล้ว หรือลบประกาศที่ไม่เหมาะสม — เมื่ออนุมัติของที่เก็บได้ ระบบจะส่งอีเมลหาเจ้าของประกาศที่ตรงกันให้อัตโนมัติ</p>
+      <div id="adminLostList"></div>
+    </div>
+
+    <div class="section-split">
+      <div class="panel-toolbar">
+        <div>
+          <h2 class="form-title" style="margin-bottom:4px;">🧾 ประวัติการทำงานของผู้ดูแล</h2>
+          <p class="form-desc">ใครอนุมัติ ปฏิเสธ แก้ไข หรือลบอะไร เมื่อไร — บันทึกอัตโนมัติ แก้ไขจากหน้าเว็บไม่ได้</p>
+        </div>
+        <button type="button" class="export-btn" onclick="loadAuditLog()">↻ โหลดใหม่</button>
+      </div>
+      <input type="text" class="search-box" id="auditSearchBox" placeholder="ค้นหาชื่อผู้ดูแล การกระทำ หรือชื่อของ..." oninput="renderAuditLog()" style="width:100%;margin-bottom:12px;">
+      <div id="auditLogList" class="audit-list"></div>
+    </div>
+
     <div style="margin-top:34px;padding-top:22px;border-top:1px solid var(--line);">
       <h2 class="form-title" style="margin-bottom:4px;">🔒 เกณฑ์การมอบเกียรติบัตร (สำหรับผู้ดูแลเท่านั้น)</h2>
       <p class="form-desc">ข้อมูลนี้ไม่แสดงต่อนักเรียนหรือสาธารณะ — ใช้เป็นแนวทางในการจัดพิมพ์/มอบเกียรติบัตรให้ตรงกับป้ายระดับที่ระบบแสดงในกระดานสะสมแต้ม</p>
@@ -1134,6 +1413,25 @@
 </div>
 
 <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+<div class="claim-modal" id="shareModal" onclick="if(event.target===this) closeShareModal()">
+  <div class="claim-modal-box share-box">
+    <h3>แชร์ประกาศนี้</h3>
+    <p id="shareItemName" class="share-item-name"></p>
+    <div class="share-grid">
+      <a class="share-opt share-line" id="shareLine" target="_blank" rel="noopener">
+        <span class="share-ic">💬</span><span>LINE</span>
+      </a>
+      <a class="share-opt share-fb" id="shareFb" target="_blank" rel="noopener">
+        <span class="share-ic">📘</span><span>Facebook</span>
+      </a>
+      <button type="button" class="share-opt share-copy" onclick="copyShareLink()">
+        <span class="share-ic">🔗</span><span>คัดลอกลิงก์</span>
+      </button>
+    </div>
+    <div class="claim-modal-actions"><button class="claim-cancel-btn" onclick="closeShareModal()">ปิด</button></div>
+  </div>
+</div>
 <button type="button" class="to-top" id="toTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="กลับขึ้นด้านบน">↑</button>
 
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
@@ -1469,7 +1767,7 @@ function skeletonRowsHtml(n){
 // ---------- ความเร็ว: แคชข้อมูลจาก Apps Script ----------
 // แสดงข้อมูลเดิมทันทีที่สลับแท็บ แล้วค่อยดึงข้อมูลใหม่เบื้องหลัง
 const CACHE_TTL = 30000; // ภายใน 30 วินาทีจะไม่ดึงข้อมูลซ้ำ
-const PERSIST_ACTIONS = ['list', 'leaderboard']; // adminList ไม่เก็บลงเครื่อง เพราะมีข้อมูลส่วนตัว/จำนวนเงิน
+const PERSIST_ACTIONS = ['list', 'leaderboard', 'lostList']; // adminList ไม่เก็บลงเครื่อง เพราะมีข้อมูลส่วนตัว/จำนวนเงิน
 const memCache = {};
 const inflight = {};
 // ผูกแคชกับ URL ของ backend — ถ้าเปลี่ยนไปใช้ Apps Script ตัวใหม่ จะไม่เอาข้อมูลของตัวเก่ามาแสดง
@@ -1509,7 +1807,9 @@ function fetchAction(action){
   if(inflight[action]) return inflight[action];
   inflight[action] = (async () => {
     try{
-      const res = await apiFetch(APPS_SCRIPT_URL + '?action=' + action);
+      // adminList ต้องแนบ token ของผู้ดูแล — เซิร์ฟเวอร์จะปฏิเสธถ้าไม่ได้ล็อกอิน
+      const tokenParam = (action === 'adminList' && adminToken) ? '&token=' + encodeURIComponent(adminToken) : '';
+      const res = await apiFetch(APPS_SCRIPT_URL + '?action=' + action + tokenParam);
       const json = await res.json();
       if(!json.ok) throw new Error(json.error || 'load failed');
       writeCache(action, json);
@@ -1617,6 +1917,9 @@ function switchMode(mode){
   if(mode === 'history' && !isAdmin){ mode = 'browse'; }
   currentMode = mode;
   document.getElementById('reportPanel').style.display = mode === 'report' ? 'block' : 'none';
+  document.getElementById('lostPanel').style.display = mode === 'lost' ? 'block' : 'none';
+  document.getElementById('tabLostBtn').classList.toggle('active', mode === 'lost');
+  if(mode === 'lost') loadLostList();
   document.getElementById('browsePanel').style.display = mode === 'browse' ? 'block' : 'none';
   document.getElementById('pointsPanel').style.display = mode === 'points' ? 'block' : 'none';
   document.getElementById('historyPanel').style.display = mode === 'history' ? 'block' : 'none';
@@ -1633,6 +1936,8 @@ function switchMode(mode){
   if(mode === 'admin'){
     loadItems();
     loadAdminPoints();
+    loadAdminLost();
+    loadAuditLog();
     const label = document.getElementById('adminCurrentUserLabel');
     if(label) label.textContent = adminDisplayName || '-';
   }
@@ -2012,6 +2317,12 @@ async function loadItems(){
     if(currentMode !== mode) return;
     applyItems(json, mode);
   }catch(e){
+    if(listAction === 'adminList' && /unauthorized/i.test((e && e.message) || '')){
+      forceAdminLogout();
+      switchMode('browse');
+      showToast('เซสชันผู้ดูแลหมดอายุ กรุณาเข้าสู่ระบบผู้ดูแลใหม่อีกครั้ง', { type:'error' });
+      return;
+    }
     if(currentMode !== mode) return;
     if(cached){
       // มีข้อมูลเดิมแสดงอยู่แล้ว แค่แจ้งเบาๆ ว่ายังอัปเดตไม่ได้
@@ -2052,7 +2363,7 @@ function applyItems(json, mode){
       imageData: row.imageUrl || null,
       thumbData: row.thumbData || ''
     })).sort((a,b) => (b.timestamp||0) - (a.timestamp||0));
-  if(isHistory) renderHistory(); else if(isAdminMode){ renderAdminList(); renderPendingList(); } else renderGrid();
+  if(isHistory) renderHistory(); else if(isAdminMode){ renderAdminList(); renderPendingList(); renderAdminStats(); } else renderGrid();
 }
 
 function renderHistory(){
@@ -2108,12 +2419,11 @@ function renderGrid(){
 
   let filtered = allItems.filter(it => {
     if(cat && it.category !== cat) return false;
-    if(search){
-      const hay = [it.itemName, it.description, it.locationFound, it.category].join(' ').toLowerCase();
-      if(!hay.includes(search)) return false;
-    }
-    return true;
+    return matchesSearch(it, search) && matchesColor(it) && matchesArea(it);
   });
+
+  // ลิงก์ ?item=... อาจต้องล้างตัวกรองหรือขยายจำนวนที่แสดงก่อน แล้ววาดใหม่หนึ่งครั้ง
+  if(applyDeepLink(filtered)){ renderGrid(); return; }
 
   const grid = document.getElementById('grid');
   const emptyMsg = document.getElementById('emptyMsg');
@@ -2122,7 +2432,9 @@ function renderGrid(){
   const loadMoreWrap = document.getElementById('loadMoreWrap');
 
   renderCategoryChips();
-  resultCount.textContent = `พบ ${filtered.length} รายการ`;
+  renderQuickFilters();
+  const activeFilters = [activeColor ? 'สี' + activeColor : '', activeArea ? 'เจอที่ ' + activeArea : ''].filter(Boolean);
+  resultCount.textContent = `พบ ${filtered.length} รายการ` + (activeFilters.length ? ` · กรอง: ${activeFilters.join(', ')}` : '');
 
   if(filtered.length === 0){
     grid.innerHTML = '';
@@ -2150,7 +2462,7 @@ function renderGrid(){
         ? `<div class="lf-placeholder lf-placeholder-lock"><span class="lf-ph-icon">🔒</span><span class="lf-ph-text">ปิดรูปไว้เพื่อยืนยันตัวเจ้าของ</span></div>`
         : `<div class="lf-placeholder"><span class="lf-ph-icon">${icon}</span><span class="lf-ph-text">ไม่มีรูปภาพ</span></div>`;
     return `
-      <article class="lf-card${isClaimed ? ' is-claimed' : ''}" style="--i:${idx}">
+      <article class="lf-card${isClaimed ? ' is-claimed' : ''}" style="--i:${idx}" data-key="${escapeHtml(it._key)}">
         <div class="lf-media">
           ${media}
           <span class="lf-cat" title="${escapeHtml(it.category || 'อื่นๆ')}">${icon} ${escapeHtml(shortCategory(it.category))}</span>
@@ -2170,7 +2482,7 @@ function renderGrid(){
           <div class="lf-foot">
             ${isClaimed
               ? `<p class="lf-claimed-by">รับคืนโดย ${escapeHtml(it.claimedByName || '-')}${it.claimedByStudentId ? ` (${escapeHtml(String(it.claimedByStudentId))})` : ''}</p>`
-              : `<button type="button" class="lf-claim-btn" onclick="openClaimModal('${it._key}')">นี่ของฉัน ✓</button>`}
+              : `<div class="lf-actions"><button type="button" class="lf-claim-btn" onclick="openClaimModal('${it._key}')">นี่ของฉัน ✓</button><button type="button" class="lf-share-btn" onclick="shareItem('${it._key}')" aria-label="แชร์ประกาศ ${escapeHtml(it.itemName)}" title="แชร์ให้เพื่อนช่วยดู">↗</button></div>`}
           </div>
         </div>
       </article>
@@ -2330,6 +2642,10 @@ async function approveItemAdmin(key){
     if(item) item.status = 'unclaimed';
     renderPendingList();
     renderAdminList();
+    loadAuditLog();
+    if(json.lostNotified > 0){
+      showToast(`อนุมัติแล้ว และส่งอีเมลแจ้งเจ้าของที่ตามหาของคล้ายกัน ${json.lostNotified} คน 📧`, { type:'success' });
+    }
   }catch(e){
     if(!/unauthorized/i.test(e.message || '')) notify('อนุมัติไม่สำเร็จ: ' + (e.message || 'ลองใหม่อีกครั้ง'));
   }
@@ -2382,6 +2698,9 @@ function updateAdminBulkToolbar(){
   if(!countEl || !btn) return;
   countEl.textContent = count;
   btn.disabled = count === 0;
+  const qrBtn = document.getElementById('adminQrBtn');
+  const qrCount = document.getElementById('adminQrCount');
+  if(qrBtn){ qrBtn.disabled = count === 0; qrCount.textContent = count; }
 
   const boxes = document.querySelectorAll('#adminList .admin-row-checkbox');
   const selectAllBox = document.getElementById('adminSelectAllBox');
@@ -3107,7 +3426,7 @@ const prefersReducedMotion = () => !!(window.matchMedia && window.matchMedia('(p
 
 // แผงเนื้อหาค่อยๆ เลื่อนขึ้นตอนสลับแท็บ
 function playPanelEnter(mode){
-  const id = { report:'reportPanel', browse:'browsePanel', points:'pointsPanel', history:'historyPanel', admin:'adminPanel' }[mode];
+  const id = { report:'reportPanel', lost:'lostPanel', browse:'browsePanel', points:'pointsPanel', history:'historyPanel', admin:'adminPanel' }[mode];
   const el = id && document.getElementById(id);
   if(!el || prefersReducedMotion()) return;
   el.classList.remove('panel-enter');
@@ -3238,8 +3557,628 @@ window.addEventListener('scroll', () => {
   }
 })();
 
-// init
-switchMode('browse');
+// ============================== เช็กสถานะด้วยเลขประจำตัว ==============================
+const MY_STATUS_LABELS = {
+  pending:   { cls:'st-pending',  text:'⏳ รอครูตรวจสอบ' },
+  unclaimed: { cls:'st-live',     text:'✅ อนุมัติแล้ว · รอเจ้าของมารับ' },
+  claimed:   { cls:'st-done',     text:'🎉 เจ้าของรับคืนแล้ว' },
+  rejected:  { cls:'st-rejected', text:'❌ ไม่ผ่านการตรวจสอบ' }
+};
+
+async function checkMyStatus(e){
+  if(e) e.preventDefault();
+  const input = document.getElementById('myStatusId');
+  const out = document.getElementById('myStatusResult');
+  const btn = document.getElementById('myStatusBtn');
+  const sid = input.value.trim();
+  if(!/^[0-9]{1,10}$/.test(sid)){
+    out.innerHTML = `<p class="mystatus-hint">⚠️ กรอกเลขประจำตัวเป็นตัวเลขเท่านั้น</p>`;
+    input.focus();
+    return false;
+  }
+  try{ localStorage.setItem('lf_my_sid', sid); }catch(err){}
+  btn.disabled = true; btn.textContent = 'กำลังเช็ก...';
+  out.innerHTML = `<div class="mystatus-card lf-skeleton"><div class="sk-line sk-w50"></div><div class="sk-line sk-w90"></div><div class="sk-line sk-w70"></div></div>`;
+  try{
+    const res = await apiFetch(APPS_SCRIPT_URL + '?action=myStatus&studentId=' + encodeURIComponent(sid));
+    const json = await res.json();
+    if(!json.ok) throw new Error(json.error || 'check failed');
+    renderMyStatus(json.status);
+  }catch(err){
+    out.innerHTML = errorStateHtml(err, 'checkMyStatus()');
+  }finally{
+    btn.disabled = false; btn.textContent = 'เช็กเลย';
+  }
+  return false;
+}
+
+function renderMyStatus(s){
+  const out = document.getElementById('myStatusResult');
+  const tier = getCertificateTier(s.totalPoints);
+  const header = `
+    <div class="mystatus-head">
+      <div>
+        <p class="mystatus-name">${escapeHtml(s.name || 'ไม่พบชื่อในรายชื่อนักเรียน')}</p>
+        <p class="mystatus-sub">รหัส ${escapeHtml(String(s.studentId))}${s.room ? ' · ' + escapeHtml(String(s.room)) : ''}</p>
+      </div>
+      <div class="mystatus-points">
+        <span class="count-up" data-val="${Number(s.totalPoints) || 0}">${Number(s.totalPoints) || 0}</span><small>แต้มความดี</small>
+        ${tier ? `<span class="cert-badge ${tier.cls}">${tier.icon} ${tier.label}</span>` : ''}
+      </div>
+    </div>`;
+  const items = (s.items || []);
+  const list = items.length
+    ? `<ul class="mystatus-list">${items.map(it => {
+        const st = MY_STATUS_LABELS[it.status] || { cls:'st-pending', text: escapeHtml(it.status || '-') };
+        return `<li><span class="mystatus-item">${categoryIcon(it.category)} ${escapeHtml(it.itemName || '-')}<em>${formatDateThai(it.dateFound)}</em></span><span class="mystatus-chip ${st.cls}">${st.text}</span></li>`;
+      }).join('')}</ul>`
+    : `<p class="mystatus-hint">ยังไม่มีรายการที่แจ้งด้วยเลขประจำตัวนี้ — ถ้าเจอของ อย่าลืมกรอกเลขประจำตัวตอนแจ้ง จะได้แต้มความดีนะ 🙂</p>`;
+  out.innerHTML = `<div class="mystatus-card">${header}${list}</div>`;
+  animateCounts(out);
+}
+
+// เติมเลขที่เคยเช็กไว้ล่าสุดให้อัตโนมัติ (เฉพาะเครื่องนี้)
+(function prefillMyStatus(){
+  try{
+    const sid = localStorage.getItem('lf_my_sid');
+    const el = document.getElementById('myStatusId');
+    if(sid && el) el.value = sid;
+  }catch(e){}
+})();
+
+// ============================== แชร์ + ลิงก์ตรงไปยังรายการ ==============================
+let shareUrl = '';
+function itemLink(key){ return location.origin + location.pathname + '?item=' + encodeURIComponent(key); }
+
+async function shareItem(key){
+  const it = allItems.find(x => x._key === key);
+  if(!it) return;
+  shareUrl = itemLink(key);
+  const text = `📦 พบของ: ${it.itemName}${it.locationFound ? ' — เจอที่ ' + it.locationFound : ''}${it.contact ? ' · ติดต่อรับที่ ' + it.contact : ''}`;
+  // มือถือส่วนใหญ่มีเมนูแชร์ของระบบ — ใช้อันนั้นก่อน
+  if(navigator.share){
+    try{ await navigator.share({ title: 'ระบบของหาย โรงเรียนวังน้ำเย็นวิทยาคม', text, url: shareUrl }); return; }
+    catch(err){ if(err && err.name === 'AbortError') return; }
+  }
+  document.getElementById('shareItemName').textContent = text;
+  document.getElementById('shareLine').href = 'https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(shareUrl);
+  document.getElementById('shareFb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(shareUrl);
+  document.getElementById('shareModal').classList.add('show');
+}
+function closeShareModal(){ document.getElementById('shareModal').classList.remove('show'); }
+async function copyShareLink(){
+  try{
+    await navigator.clipboard.writeText(shareUrl);
+    showToast('คัดลอกลิงก์แล้ว นำไปวางในแชทได้เลย', { type:'success' });
+    closeShareModal();
+  }catch(e){
+    window.prompt('คัดลอกลิงก์นี้:', shareUrl);
+  }
+}
+
+// เปิดเว็บจากลิงก์ ?item=... → เลื่อนไปที่การ์ดนั้นแล้วไฮไลต์
+let pendingDeepLink = new URLSearchParams(location.search).get('item');
+function applyDeepLink(filtered){
+  if(!pendingDeepLink || currentMode !== 'browse') return false;
+  const key = pendingDeepLink;
+  const idx = allItems.findIndex(it => it._key === key);
+  if(idx === -1){
+    pendingDeepLink = null;
+    showToast('รายการนี้ไม่แสดงแล้ว อาจมีเจ้าของมารับคืนไปแล้ว หรือยังรอครูตรวจสอบ', { type:'info' });
+    return false;
+  }
+  // ล้างคำค้น/ตัวกรอง ให้การ์ดแสดงแน่นอน
+  const inFiltered = filtered.findIndex(it => it._key === key);
+  if(inFiltered === -1){
+    document.getElementById('searchBox').value = '';
+    document.getElementById('filterCat').value = '';
+    activeColor = ''; activeArea = '';
+    return true; // ให้ renderGrid วาดใหม่
+  }
+  if(inFiltered >= gridLimit){ gridLimit = inFiltered + 1; return true; }
+  pendingDeepLink = null;
+  setTimeout(() => {
+    const card = document.querySelector(`.lf-card[data-key="${CSS.escape(key)}"]`);
+    if(!card) return;
+    card.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block:'center' });
+    card.classList.add('lf-highlight');
+    setTimeout(() => card.classList.remove('lf-highlight'), 4000);
+  }, 350);
+  return false;
+}
+
+// ============================== ค้นหาอัจฉริยะ: หลายคำ + สี + ย่าน ==============================
+const COLOR_FILTERS = [
+  { key:'ดำ', hex:'#1f2328', words:['ดำ','black'] },
+  { key:'ขาว', hex:'#ffffff', words:['ขาว','white'] },
+  { key:'เทา', hex:'#9aa3ad', words:['เทา','grey','gray','เงิน','silver'] },
+  { key:'แดง', hex:'#d93f3f', words:['แดง','red'] },
+  { key:'ชมพู', hex:'#ef8fb4', words:['ชมพู','pink'] },
+  { key:'ส้ม', hex:'#f08a2b', words:['ส้ม','orange'] },
+  { key:'เหลือง', hex:'#f5c63c', words:['เหลือง','yellow','ทอง','gold'] },
+  { key:'เขียว', hex:'#3d9a5b', words:['เขียว','green'] },
+  { key:'ฟ้า', hex:'#5bb3e6', words:['ฟ้า','sky','light blue'] },
+  { key:'น้ำเงิน', hex:'#2b4fa8', words:['น้ำเงิน','กรม','navy','blue'] },
+  { key:'ม่วง', hex:'#8a5cc7', words:['ม่วง','purple','violet'] },
+  { key:'น้ำตาล', hex:'#8b5a35', words:['น้ำตาล','brown','ครีม','beige'] }
+];
+// คำที่มีความหมายเดียวกัน — พิมพ์คำไหนก็เจอ
+const SEARCH_SYNONYMS = [
+  ['อาคาร','ตึก','building'], ['โรงอาหาร','โรงอาหาน','canteen'], ['ห้องน้ำ','สุขา','toilet'],
+  ['สนาม','สนามกีฬา','field'], ['กระเป๋า','กป','bag'], ['ขวดน้ำ','กระติก','แก้วน้ำ','bottle'],
+  ['โทรศัพท์','มือถือ','phone'], ['หูฟัง','earphone','headphone','airpods'], ['เสื้อ','เชิ้ต','shirt','jacket','แจ็คเก็ต'],
+  ['บัตร','บัตรนักเรียน','card'], ['กุญแจ','key'], ['นาฬิกา','watch'], ['แว่น','แว่นตา','glasses'], ['ร่ม','umbrella']
+];
+let activeColor = '';
+let activeArea = '';
+
+const compact = s => String(s || '').toLowerCase().replace(/\s+/g, '');
+function termVariants(term){
+  const t = compact(term);
+  const color = COLOR_FILTERS.find(c => c.words.some(w => compact(w) === t));
+  if(color) return color.words.map(compact);
+  const syn = SEARCH_SYNONYMS.find(g => g.some(w => compact(w) === t));
+  if(syn) return syn.map(compact);
+  // คำพ้องที่ติดกับตัวเลข/คำอื่น เช่น "ตึก3" → "อาคาร3"
+  for(const g of SEARCH_SYNONYMS){
+    const w = g.map(compact).sort((a, b) => b.length - a.length).find(x => t.startsWith(x));
+    if(w) return [t].concat(g.map(x => compact(x) + t.slice(w.length)));
+  }
+  return [t];
+}
+function itemHaystack(it){
+  return compact([it.itemName, it.description, it.locationFound, it.category, it.contact].join(' '));
+}
+// ทุกคำที่พิมพ์ต้องเจอ (แต่ละคำนับคำพ้องความหมายด้วย)
+function matchesSearch(it, search){
+  if(!search) return true;
+  const hay = itemHaystack(it);
+  return search.split(/\s+/).filter(Boolean).every(term => termVariants(term).some(v => hay.includes(v)));
+}
+function matchesColor(it){
+  if(!activeColor) return true;
+  const c = COLOR_FILTERS.find(x => x.key === activeColor);
+  const hay = itemHaystack(it);
+  return c ? c.words.some(w => hay.includes(compact(w))) : true;
+}
+function normArea(loc){ return String(loc || '').trim().replace(/\s+/g, ' '); }
+function matchesArea(it){ return !activeArea || normArea(it.locationFound) === activeArea; }
+
+function renderQuickFilters(){
+  const wrap = document.getElementById('quickFilters');
+  if(!wrap) return;
+  if(allItems.length === 0){ wrap.innerHTML = ''; return; }
+  const counts = {};
+  allItems.forEach(it => { const a = normArea(it.locationFound); if(a) counts[a] = (counts[a] || 0) + 1; });
+  const areas = Object.keys(counts).sort((a,b) => counts[b] - counts[a]).slice(0, 6);
+  wrap.innerHTML = `
+    <div class="lf-quick-group" role="group" aria-label="กรองตามสี">
+      <span class="lf-quick-label">สี</span>
+      ${COLOR_FILTERS.map(c => `<button type="button" class="lf-swatch${activeColor === c.key ? ' active' : ''}" data-color="${c.key}" title="${c.key}" aria-label="สี${c.key}" aria-pressed="${activeColor === c.key}" style="--sw:${c.hex}"></button>`).join('')}
+    </div>
+    ${areas.length ? `<div class="lf-quick-group" role="group" aria-label="กรองตามจุดที่เจอ">
+      <span class="lf-quick-label">📍 จุดที่เจอบ่อย</span>
+      ${areas.map(a => `<button type="button" class="lf-chip lf-chip-sm${activeArea === a ? ' active' : ''}" data-area="${escapeHtml(a)}">${escapeHtml(a)} <span>${counts[a]}</span></button>`).join('')}
+    </div>` : ''}`;
+  wrap.querySelectorAll('[data-color]').forEach(b => b.addEventListener('click', () => {
+    activeColor = activeColor === b.dataset.color ? '' : b.dataset.color; onBrowseFilterChange();
+  }));
+  wrap.querySelectorAll('[data-area]').forEach(b => b.addEventListener('click', () => {
+    activeArea = activeArea === b.dataset.area ? '' : b.dataset.area; onBrowseFilterChange();
+  }));
+}
+
+// ============================== ติดตั้งเป็นแอป (PWA) ==============================
+let deferredInstallPrompt = null;
+const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+
+if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('SW register failed', err));
+  });
+}
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  showInstallButton();
+});
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  const b = document.getElementById('installBtn'); if(b) b.hidden = true;
+  showToast('ติดตั้งแอปเรียบร้อย เปิดได้จากหน้าจอหลักเลย', { type:'success' });
+});
+function showInstallButton(){
+  const b = document.getElementById('installBtn');
+  if(b && !isStandalone()) b.hidden = false;
+}
+async function installApp(){
+  if(deferredInstallPrompt){
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice.catch(() => null);
+    deferredInstallPrompt = null;
+    document.getElementById('installBtn').hidden = true;
+  } else if(isIOS()){
+    showToast('บน iPhone/iPad: กดปุ่ม "แชร์" (สี่เหลี่ยมมีลูกศรขึ้น) ใน Safari แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"', { type:'info', duration:9000 });
+  }
+}
+// iPhone ไม่มีป๊อปอัปติดตั้งอัตโนมัติ → แสดงปุ่มพร้อมวิธีทำแทน
+if(isIOS() && !isStandalone()) showInstallButton();
+
+// ============================== ประกาศตามหาของ (ฝั่งเจ้าของ) ==============================
+// ใช้หมวดหมู่ชุดเดียวกับฟอร์มแจ้งพบของ
+(function fillLostCategories(){
+  const src = document.getElementById('filterCat');
+  const dst = document.getElementById('l-cat');
+  if(!src || !dst) return;
+  [...src.options].filter(o => o.value || o.textContent !== 'ทุกหมวดหมู่').forEach(o => {
+    if(!o.textContent || o.textContent === 'ทุกหมวดหมู่') return;
+    const opt = document.createElement('option');
+    opt.value = o.value || o.textContent; opt.textContent = o.textContent;
+    dst.appendChild(opt);
+  });
+})();
+
+async function submitLost(e){
+  e.preventDefault();
+  const ok = document.getElementById('lostSuccess'), bad = document.getElementById('lostError');
+  ok.classList.remove('show'); bad.classList.remove('show');
+  const data = {
+    itemName: document.getElementById('l-name').value.trim(),
+    category: document.getElementById('l-cat').value,
+    description: document.getElementById('l-desc').value.trim(),
+    locationLost: document.getElementById('l-loc').value.trim(),
+    dateLost: document.getElementById('l-date').value,
+    studentId: document.getElementById('l-sid').value.trim(),
+    ownerName: document.getElementById('l-owner').value.trim(),
+    email: document.getElementById('l-email').value.trim()
+  };
+  if(!data.itemName || !data.category || !data.ownerName){
+    bad.textContent = '⚠️ กรุณากรอกช่องที่มี * ให้ครบ'; bad.classList.add('show'); return false;
+  }
+  if(data.studentId && !/^[0-9]+$/.test(data.studentId)){
+    bad.textContent = '⚠️ เลขประจำตัวต้องเป็นตัวเลขเท่านั้น'; bad.classList.add('show'); return false;
+  }
+  const btn = document.getElementById('lostSubmitBtn');
+  btn.disabled = true; btn.textContent = 'กำลังลงประกาศ...';
+  try{
+    const res = await apiFetch(APPS_SCRIPT_URL, {
+      method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action:'addLost', data })
+    });
+    const json = await res.json();
+    if(!json.ok) throw new Error(json.error || 'save failed');
+    invalidateCache();
+    ok.textContent = data.email
+      ? '✅ ลงประกาศแล้ว! ถ้ามีคนแจ้งพบของที่คล้ายกัน เราจะส่งอีเมลไปที่ ' + data.email
+      : '✅ ลงประกาศแล้ว! (ไม่ได้ใส่อีเมล — แวะกลับมาเช็กแท็บ "ตามหาของหาย" เป็นระยะนะ)';
+    ok.classList.add('show');
+    document.getElementById('lostForm').reset();
+    renderLostMatches(json.suggestions || []);
+    loadLostList();
+  }catch(err){
+    const d = describeError(err);
+    bad.textContent = `⚠️ ลงประกาศไม่สำเร็จ: ${d.title} — ${d.detail}`;
+    bad.classList.add('show');
+  }finally{
+    btn.disabled = false; btn.textContent = 'ลงประกาศตามหา';
+  }
+  return false;
+}
+
+// ของที่มีคนเก็บได้อยู่แล้วและอาจตรงกับที่ตามหา — แสดงทันทีหลังลงประกาศ
+function renderLostMatches(list){
+  const box = document.getElementById('lostMatches');
+  if(!list.length){ box.innerHTML = ''; return; }
+  box.innerHTML = `
+    <div class="match-box">
+      <h3 class="match-title">👀 ของเหล่านี้อาจเป็นของคุณ — ลองดูก่อนเลย!</h3>
+      <div class="match-grid">
+        ${list.map(it => `
+          <button type="button" class="match-card" onclick="openFoundItem('${escapeHtml(it.id)}')">
+            <span class="match-media"${isTinyThumb(it.thumbData) ? ` style="background-image:url('${it.thumbData}')"` : ''}>${it.imageUrl ? `<img src="${escapeHtml(it.imageUrl)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : `<span class="match-ic">${categoryIcon(it.category)}</span>`}</span>
+            <span class="match-body"><b>${escapeHtml(it.itemName)}</b><small>📍 ${escapeHtml(it.locationFound || '-')} · ${formatDateThai(it.dateFound)}</small></span>
+            <span class="match-go">ดู →</span>
+          </button>`).join('')}
+      </div>
+    </div>`;
+  box.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block:'start' });
+}
+
+function openFoundItem(id){
+  pendingDeepLink = id;
+  switchMode('browse');
+}
+
+async function loadLostList(){
+  const box = document.getElementById('lostList');
+  const cached = readCache('lostList');
+  if(cached){ renderLostList(cached.data.reports || []); if(isFresh(cached)) return; }
+  else box.innerHTML = skeletonRowsHtml(3);
+  try{
+    const json = await fetchAction('lostList');
+    renderLostList(json.reports || []);
+  }catch(err){
+    if(!cached) box.innerHTML = errorStateHtml(err, 'loadLostList()');
+  }
+}
+
+function renderLostList(reports){
+  const box = document.getElementById('lostList');
+  if(!reports.length){ box.innerHTML = '<div class="empty-note">ยังไม่มีประกาศตามหาของตอนนี้ 🎉</div>'; return; }
+  box.innerHTML = reports.map((r, i) => {
+    const age = daysSince(r.dateLost || (r.timestamp ? new Date(Number(r.timestamp)).toISOString().slice(0,10) : ''));
+    return `
+      <div class="lost-card" style="--i:${i}">
+        <div class="lost-ic">${categoryIcon(r.category)}</div>
+        <div class="lost-body">
+          <p class="lost-name">${escapeHtml(r.itemName)}</p>
+          ${r.description ? `<p class="lost-desc">${escapeHtml(r.description)}</p>` : ''}
+          <p class="lost-meta">${r.locationLost ? '📍 หายแถว ' + escapeHtml(r.locationLost) + ' · ' : ''}${age !== null ? '🕓 ' + relativeDayThai(age) : ''}</p>
+        </div>
+        <button type="button" class="lost-found-btn" onclick="foundThis('${escapeHtml(r.id)}')">🙋 ฉันเจอชิ้นนี้</button>
+      </div>`;
+  }).join('');
+  box.dataset.reports = JSON.stringify(reports.map(r => ({ id:r.id, itemName:r.itemName, category:r.category, description:r.description })));
+}
+
+// คนที่เจอของ → ไปหน้าแจ้งพบของ พร้อมกรอกชื่อและหมวดให้
+function foundThis(id){
+  let reports = [];
+  try{ reports = JSON.parse(document.getElementById('lostList').dataset.reports || '[]'); }catch(e){}
+  const r = reports.find(x => x.id === id);
+  switchMode('report');
+  if(!r) return;
+  document.getElementById('f-name').value = r.itemName || '';
+  const cat = document.getElementById('f-cat');
+  if([...cat.options].some(o => o.value === r.category)){ cat.value = r.category; toggleAmountField(); }
+  document.getElementById('f-loc').focus();
+  showToast('กรอกจุดที่เจอและวันที่ แล้วกดบันทึกได้เลย — ขอบคุณที่ช่วยกันนะ 💖', { type:'info' });
+}
+
+// ---------- ฝั่งผู้ดูแล: จัดการประกาศตามหา ----------
+let adminLostReports = [];
+async function loadAdminLost(){
+  const box = document.getElementById('adminLostList');
+  if(!box) return;
+  box.innerHTML = skeletonRowsHtml(2);
+  try{
+    const json = await adminFetch({ action:'adminLostList' });
+    if(!json.ok) throw new Error(json.error || 'load failed');
+    adminLostReports = json.reports || [];
+    renderAdminLost();
+  }catch(err){
+    box.innerHTML = errorStateHtml(err, 'loadAdminLost()');
+  }
+}
+function renderAdminLost(){
+  const box = document.getElementById('adminLostList');
+  if(!adminLostReports.length){ box.innerHTML = '<div class="empty-note">ยังไม่มีประกาศตามหาของ</div>'; return; }
+  box.innerHTML = adminLostReports.map(r => `
+    <div class="history-row${r.status === 'open' ? '' : ' is-closed'}">
+      <div class="history-thumb-placeholder">${categoryIcon(r.category)}</div>
+      <div class="history-body">
+        <p class="history-item-name">${escapeHtml(r.itemName)} <span class="mystatus-chip ${r.status === 'open' ? 'st-live' : 'st-done'}">${r.status === 'open' ? 'ยังตามหาอยู่' : 'ปิดแล้ว'}</span></p>
+        ${r.description ? `<p class="history-meta">${escapeHtml(r.description)}</p>` : ''}
+        <p class="history-meta">🙋 <b>${escapeHtml(r.ownerName || '-')}</b>${r.studentId ? ` (รหัส ${escapeHtml(String(r.studentId))})` : ''}${r.email ? ` · ✉️ ${escapeHtml(r.email)}` : ' · ไม่มีอีเมล'}</p>
+        <p class="history-meta">📍 ${escapeHtml(r.locationLost || '-')} · แจ้งเมื่อ ${formatDateTimeThai(Number(r.timestamp))}${r.notifiedItemIds ? ` · ส่งอีเมลแจ้งแล้ว ${String(r.notifiedItemIds).split(',').filter(Boolean).length} ครั้ง` : ''}</p>
+      </div>
+      <div class="admin-row-actions">
+        ${r.status === 'open' ? `<button class="claim-btn" style="border-color:var(--success);color:var(--success);" onclick="closeLostAdmin('${escapeHtml(r.id)}')">✓ ได้ของคืนแล้ว</button>` : ''}
+        <button class="claim-btn" style="border-color:var(--danger);color:var(--danger);" onclick="deleteLostAdmin('${escapeHtml(r.id)}')">ลบประกาศ</button>
+      </div>
+    </div>`).join('');
+}
+async function closeLostAdmin(id){
+  try{
+    const json = await adminFetch({ action:'closeLost', id });
+    if(!json.ok) throw new Error(json.error || 'close failed');
+    const r = adminLostReports.find(x => x.id === id); if(r) r.status = 'closed';
+    renderAdminLost(); loadAuditLog();
+    showToast('ปิดประกาศแล้ว', { type:'success' });
+  }catch(err){ if(!/unauthorized/i.test(err.message || '')) notify('ปิดประกาศไม่สำเร็จ: ' + describeError(err).title); }
+}
+async function deleteLostAdmin(id){
+  if(!confirm('ยืนยันลบประกาศนี้? การลบไม่สามารถย้อนกลับได้')) return;
+  try{
+    const json = await adminFetch({ action:'deleteLost', id });
+    if(!json.ok) throw new Error(json.error || 'delete failed');
+    adminLostReports = adminLostReports.filter(x => x.id !== id);
+    renderAdminLost(); loadAuditLog();
+  }catch(err){ if(!/unauthorized/i.test(err.message || '')) notify('ลบประกาศไม่สำเร็จ: ' + describeError(err).title); }
+}
+
+// ============================== แดชบอร์ดสถิติ (ผู้ดูแล) ==============================
+function renderAdminStats(){
+  const box = document.getElementById('adminStats');
+  if(!box) return;
+  const items = allItems;
+  const by = s => items.filter(it => (it.status || 'unclaimed') === s).length;
+  const pending = by('pending'), live = by('unclaimed'), done = by('claimed'), rejected = by('rejected');
+  const approved = live + done;
+  const returnRate = approved ? Math.round(done / approved * 100) : 0;
+  const toDate = v => {
+    if(!v) return null;
+    const d = /^\d{4}-\d{2}-\d{2}$/.test(v) ? new Date(v + 'T00:00:00') : new Date(isNaN(v) ? v : Number(v));
+    return isNaN(d.getTime()) ? null : d;
+  };
+  const durations = items.filter(it => it.status === 'claimed')
+    .map(it => { const a = toDate(it.dateFound), b = toDate(it.claimedAt); return a && b ? (b - a) / 86400000 : null; })
+    .filter(x => x !== null && x >= 0);
+  const avgDays = durations.length ? (durations.reduce((s, x) => s + x, 0) / durations.length) : null;
+  const stale = items.filter(it => it.status === 'unclaimed' && (daysSince(it.dateFound) || 0) > 30).length;
+
+  // 6 เดือนล่าสุด: ของที่เจอ vs ของที่ได้คืน
+  const months = [];
+  const now = new Date();
+  for(let k = 5; k >= 0; k--){
+    const d = new Date(now.getFullYear(), now.getMonth() - k, 1);
+    months.push({ y:d.getFullYear(), m:d.getMonth(), label:d.toLocaleDateString('th-TH', { month:'short' }), found:0, back:0 });
+  }
+  items.forEach(it => {
+    const f = toDate(it.dateFound) || toDate(it.timestamp);
+    const c = it.status === 'claimed' ? toDate(it.claimedAt) : null;
+    months.forEach(mo => {
+      if(f && f.getFullYear() === mo.y && f.getMonth() === mo.m) mo.found++;
+      if(c && c.getFullYear() === mo.y && c.getMonth() === mo.m) mo.back++;
+    });
+  });
+  const maxMonth = Math.max(1, ...months.map(m => Math.max(m.found, m.back)));
+
+  const topOf = (fn) => {
+    const c = {};
+    items.forEach(it => { const k = fn(it); if(k) c[k] = (c[k] || 0) + 1; });
+    return Object.entries(c).sort((a,b) => b[1] - a[1]).slice(0, 5);
+  };
+  const topCats = topOf(it => it.category);
+  const topLocs = topOf(it => normArea(it.locationFound));
+  const barList = (rows, iconFn) => {
+    if(!rows.length) return '<p class="form-note">ยังไม่มีข้อมูล</p>';
+    const max = rows[0][1];
+    return `<ul class="stat-bars">${rows.map(([k, v]) => `
+      <li><span class="stat-bar-label">${iconFn ? iconFn(k) + ' ' : ''}${escapeHtml(shortCategory(k))}</span>
+      <span class="stat-bar-track"><span class="stat-bar-fill" style="width:${Math.max(6, v / max * 100)}%"></span></span>
+      <span class="stat-bar-val">${v}</span></li>`).join('')}</ul>`;
+  };
+
+  box.innerHTML = `
+    <div class="kpi-grid">
+      <div class="kpi"><span class="kpi-val">${items.length}</span><span class="kpi-label">แจ้งพบของทั้งหมด</span></div>
+      <div class="kpi"><span class="kpi-val">${live}</span><span class="kpi-label">รอเจ้าของมารับ</span></div>
+      <div class="kpi kpi-good"><span class="kpi-val">${returnRate}<small>%</small></span><span class="kpi-label">อัตราได้ของคืน (${done}/${approved})</span></div>
+      <div class="kpi"><span class="kpi-val">${avgDays === null ? '–' : avgDays.toFixed(1)}<small>${avgDays === null ? '' : ' วัน'}</small></span><span class="kpi-label">เวลาเฉลี่ยกว่าจะได้คืน</span></div>
+      <div class="kpi${pending ? ' kpi-warn' : ''}"><span class="kpi-val">${pending}</span><span class="kpi-label">รอตรวจสอบ</span></div>
+      <div class="kpi${stale ? ' kpi-warn' : ''}"><span class="kpi-val">${stale}</span><span class="kpi-label">ค้างเกิน 30 วัน</span></div>
+    </div>
+    <div class="stat-cards">
+      <div class="stat-card stat-card-wide">
+        <h4>ของที่เจอ vs ได้คืน · 6 เดือนล่าสุด</h4>
+        <div class="month-chart" role="img" aria-label="${months.map(m => `${m.label}: เจอ ${m.found} ได้คืน ${m.back}`).join(', ')}">
+          ${months.map(m => `
+            <div class="month-col">
+              <div class="month-bars">
+                <span class="mbar mbar-found" style="height:${m.found / maxMonth * 100}%" title="เจอ ${m.found}">${m.found ? `<i>${m.found}</i>` : ''}</span>
+                <span class="mbar mbar-back" style="height:${m.back / maxMonth * 100}%" title="ได้คืน ${m.back}">${m.back ? `<i>${m.back}</i>` : ''}</span>
+              </div>
+              <span class="month-label">${m.label}</span>
+            </div>`).join('')}
+        </div>
+        <div class="chart-legend"><span><i class="lg lg-found"></i>เจอของ</span><span><i class="lg lg-back"></i>ได้คืน</span></div>
+      </div>
+      <div class="stat-card"><h4>หมวดที่หายบ่อย</h4>${barList(topCats, categoryIcon)}</div>
+      <div class="stat-card"><h4>จุดที่เจอของบ่อย</h4>${barList(topLocs, () => '📍')}</div>
+    </div>
+    ${rejected ? `<p class="form-note">* ไม่นับรายการที่ปฏิเสธ ${rejected} รายการในอัตราได้ของคืน</p>` : ''}`;
+}
+
+// ============================== ฉลาก QR สำหรับห้องเก็บของ ==============================
+function loadScriptOnce(src){
+  return new Promise((resolve, reject) => {
+    if(document.querySelector(`script[src="${src}"]`)) return resolve();
+    const s = document.createElement('script');
+    s.src = src; s.onload = resolve; s.onerror = () => reject(new ApiError('network', 'โหลดตัวสร้าง QR ไม่สำเร็จ'));
+    document.head.appendChild(s);
+  });
+}
+function shortCode(key){ return String(key || '').replace(/^item_/, '').slice(-6).toUpperCase(); }
+
+async function printQrLabels(){
+  const items = allItems.filter(it => selectedAdminKeys.has(it._key));
+  if(!items.length){ notify('เลือกรายการที่ต้องการพิมพ์ฉลากก่อน'); return; }
+  const btn = document.getElementById('adminQrBtn');
+  btn.disabled = true;
+  try{
+    await loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js');
+    const labels = items.map(it => {
+      const qr = qrcode(0, 'M');
+      qr.addData(itemLink(it._key));
+      qr.make();
+      return `
+        <div class="label">
+          <div class="qr">${qr.createSvgTag({ cellSize:3, margin:0, scalable:true })}</div>
+          <div class="info">
+            <div class="code">#${escapeHtml(shortCode(it._key))}</div>
+            <div class="name">${escapeHtml(it.itemName || '-')}</div>
+            <div class="meta">${categoryIcon(it.category)} ${escapeHtml(shortCategory(it.category))}</div>
+            <div class="meta">พบ ${formatDateThai(it.dateFound)} · ${escapeHtml(it.locationFound || '-')}</div>
+            <div class="hint">สแกนเพื่อดูรายละเอียด</div>
+          </div>
+        </div>`;
+    }).join('');
+    const frame = document.createElement('iframe');
+    frame.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;';
+    document.body.appendChild(frame);
+    const doc = frame.contentWindow.document;
+    doc.open();
+    doc.write(`<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8"><title>ฉลาก QR ของที่เก็บได้</title>
+      <style>
+        @page{ size:A4; margin:8mm; }
+        *{ box-sizing:border-box; }
+        body{ margin:0; font-family:'Sarabun','Tahoma',sans-serif; color:#0b2d4d; }
+        .sheet{ display:grid; grid-template-columns:repeat(3, 1fr); gap:3mm; }
+        .label{ display:flex; gap:3mm; align-items:center; border:1px dashed #9fb3c8; border-radius:3mm; padding:3mm; height:36mm; break-inside:avoid; }
+        .qr{ width:27mm; height:27mm; flex:0 0 auto; }
+        .qr svg{ width:100%; height:100%; }
+        .info{ min-width:0; font-size:9pt; line-height:1.3; }
+        .code{ font-family:monospace; font-weight:700; font-size:12pt; letter-spacing:.5px; }
+        .name{ font-weight:700; font-size:10pt; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+        .meta{ color:#46586b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .hint{ margin-top:1mm; font-size:7.5pt; color:#7b8a99; }
+      </style></head><body><div class="sheet">${labels}</div></body></html>`);
+    doc.close();
+    setTimeout(() => {
+      frame.contentWindow.focus();
+      frame.contentWindow.print();
+      setTimeout(() => frame.remove(), 1500);
+    }, 300);
+  }catch(err){
+    notify('พิมพ์ฉลากไม่สำเร็จ: ' + describeError(err).title);
+  }finally{
+    btn.disabled = selectedAdminKeys.size === 0;
+  }
+}
+
+// ============================== ประวัติการทำงานของผู้ดูแล ==============================
+const AUDIT_LABELS = {
+  approve:'✅ อนุมัติ', reject:'❌ ปฏิเสธ', delete:'🗑️ ลบรายการ', deleteMultiple:'🗑️ ลบหลายรายการ', update:'✏️ แก้ไข',
+  unclaim:'↩️ ยกเลิกการรับคืน', clearHistory:'🧹 ลบประวัติรับคืนทั้งหมด', adjustPoints:'🏅 ปรับแต้ม',
+  clearAllPoints:'🧹 ล้างแต้มทั้งหมด', importStudents:'📥 นำเข้ารายชื่อนักเรียน', addAdminAccount:'👤 จัดการบัญชีผู้ดูแล',
+  closeLost:'📢 ปิดประกาศตามหา', deleteLost:'🗑️ ลบประกาศตามหา'
+};
+let auditRows = [];
+async function loadAuditLog(){
+  const box = document.getElementById('auditLogList');
+  if(!box || !isAdmin) return;
+  if(!auditRows.length) box.innerHTML = skeletonRowsHtml(3);
+  try{
+    const json = await adminFetch({ action:'auditLog', limit:300 });
+    if(!json.ok) throw new Error(json.error || 'load failed');
+    auditRows = json.log || [];
+    renderAuditLog();
+  }catch(err){
+    box.innerHTML = errorStateHtml(err, 'loadAuditLog()');
+  }
+}
+function renderAuditLog(){
+  const box = document.getElementById('auditLogList');
+  if(!box) return;
+  const q = (document.getElementById('auditSearchBox').value || '').trim().toLowerCase();
+  const rows = auditRows.filter(r => !q || [r.displayName, r.username, AUDIT_LABELS[r.action] || r.action, r.itemName, r.details].join(' ').toLowerCase().includes(q));
+  if(!rows.length){ box.innerHTML = `<div class="empty-note">${auditRows.length ? 'ไม่พบประวัติที่ตรงกับคำค้น' : 'ยังไม่มีประวัติการทำงาน — จะเริ่มบันทึกตั้งแต่การกระทำครั้งถัดไป'}</div>`; return; }
+  box.innerHTML = `<ol class="audit-timeline">${rows.map(r => `
+    <li>
+      <span class="audit-when">${formatDateTimeThai(Number(r.timestamp))}</span>
+      <span class="audit-who">${escapeHtml(r.displayName || r.username || '-')}</span>
+      <span class="audit-what">${AUDIT_LABELS[r.action] || escapeHtml(r.action)}${r.itemName ? ` <b>${escapeHtml(r.itemName)}</b>` : ''}</span>
+      ${r.details ? `<span class="audit-details">${escapeHtml(r.details)}</span>` : ''}
+    </li>`).join('')}</ol>`;
+}
+
+// init — รองรับลิงก์ ?tab=report / lost / points (ใช้กับทางลัดของแอปที่ติดตั้ง)
+(function(){
+  const startTab = new URLSearchParams(location.search).get('tab');
+  switchMode(['report', 'lost', 'points'].indexOf(startTab) > -1 ? startTab : 'browse');
+})();
 </script>
 </body>
 </html>
