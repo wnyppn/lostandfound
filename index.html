@@ -78,7 +78,7 @@
   .admin-entry-btn:hover{color:rgba(255,255,255,0.9);}
   .admin-entry-btn:focus-visible{outline:2px solid rgba(255,255,255,0.7); outline-offset:1px;}
   .hero-inner{
-    max-width:1080px;margin:0 auto;
+    max-width:1200px;margin:0 auto;
     display:flex;align-items:center;gap:18px;flex-wrap:wrap;
   }
   .logo-badge{flex:0 0 auto;height:52px;width:auto;object-fit:contain;display:block;}
@@ -110,7 +110,7 @@
   }
   .wave svg{display:block;width:100%;height:44px;}
 
-  .wrap{max-width:1080px;margin:0 auto;padding:0 16px 60px;position:relative;z-index:1;}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 16px 60px;position:relative;z-index:1;}
 
   /* ---------- Tabs (segmented control) ---------- */
   .tabs{
@@ -265,7 +265,7 @@
   .lf-chip.active{background:var(--navy-700);border-color:var(--navy-700);color:#fff;}
   .lf-chip.active span{color:var(--sky-200);}
 
-  #grid.grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;}
+  #grid.grid{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px;}
   .lf-card{
     position:relative;display:flex;flex-direction:column;overflow:hidden;
     background:var(--white);border:1px solid var(--line);border-radius:16px;
@@ -273,7 +273,7 @@
     transition:box-shadow .2s ease, transform .2s ease, border-color .2s ease;
   }
   .lf-card:hover{transform:translateY(-3px);border-color:var(--sky-200);box-shadow:0 16px 34px rgba(11,45,77,0.14);}
-  .lf-media{position:relative;aspect-ratio:4/3;background:var(--sky-100);overflow:hidden;}
+  .lf-media{position:relative;aspect-ratio:1/1;background:var(--sky-100);overflow:hidden;}
   .lf-media .photo-frame-card{width:100%;height:100%;}
   .lf-media .photo-frame-card::after{bottom:auto;top:50%;transform:translateY(-50%);}
   .lf-media .item-photo{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in;transition:transform .35s ease, opacity .25s ease;}
@@ -327,18 +327,11 @@
   .lf-card.is-claimed .lf-media .item-photo, .lf-card.is-claimed .lf-placeholder{filter:grayscale(0.85);opacity:0.75;}
   .lf-card.is-claimed .lf-title{color:var(--ink-soft);}
 
+  /* มือถือ: 1 คอลัมน์ รูปเต็มความกว้างการ์ด */
   @media (max-width:560px){
-    #grid.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
-    .lf-card{border-radius:13px;}
-    .lf-body{padding:10px 10px 12px;}
-    .lf-title{font-size:14.5px;}
-    .lf-desc{font-size:12.5px;-webkit-line-clamp:2;}
-    .lf-meta li{font-size:12px;gap:5px;}
-    .lf-ic{flex-basis:15px;}
-    .lf-cat{font-size:10.5px;left:7px;bottom:7px;padding:3px 8px;}
-    .lf-badge{font-size:10.5px;top:7px;right:7px;padding:3px 8px;}
-    .lf-ph-icon{font-size:34px;}
-    .lf-claim-btn{font-size:13px;padding:8px 6px;}
+    #grid.grid{grid-template-columns:minmax(0,1fr);gap:16px;}
+    .lf-media{aspect-ratio:4/3;}
+    .lf-body{padding:12px 14px 14px;}
   }
 
   /* ---------- Image upload (report mode) ---------- */
