@@ -251,6 +251,96 @@
   }
   .claim-btn:hover{background:var(--pink-600);color:#fff;}
 
+  /* ---------- Catalogue cards (browse mode) ---------- */
+  .lf-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:-4px 0 6px;scrollbar-width:thin;}
+  .lf-chips:empty{display:none;}
+  .lf-chip{
+    flex:0 0 auto;font-family:'Sarabun',sans-serif;font-size:13.5px;font-weight:600;
+    background:var(--white);color:var(--navy-700);border:1.5px solid var(--line);
+    padding:7px 13px;border-radius:999px;cursor:pointer;white-space:nowrap;
+    transition:background .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .lf-chip span{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--ink-soft);margin-left:3px;}
+  .lf-chip:hover{border-color:var(--navy-600);}
+  .lf-chip.active{background:var(--navy-700);border-color:var(--navy-700);color:#fff;}
+  .lf-chip.active span{color:var(--sky-200);}
+
+  #grid.grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;}
+  .lf-card{
+    position:relative;display:flex;flex-direction:column;overflow:hidden;
+    background:var(--white);border:1px solid var(--line);border-radius:16px;
+    box-shadow:0 2px 6px rgba(11,45,77,0.05);
+    transition:box-shadow .2s ease, transform .2s ease, border-color .2s ease;
+  }
+  .lf-card:hover{transform:translateY(-3px);border-color:var(--sky-200);box-shadow:0 16px 34px rgba(11,45,77,0.14);}
+  .lf-media{position:relative;aspect-ratio:4/3;background:var(--sky-100);overflow:hidden;}
+  .lf-media .photo-frame-card{width:100%;height:100%;}
+  .lf-media .photo-frame-card::after{bottom:auto;top:50%;transform:translateY(-50%);}
+  .lf-media .item-photo{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in;transition:transform .35s ease, opacity .25s ease;}
+  .lf-card:hover .lf-media .item-photo{transform:scale(1.04);}
+  .lf-media::after{
+    content:"";position:absolute;inset:auto 0 0 0;height:38%;pointer-events:none;z-index:1;
+    background:linear-gradient(to top, rgba(11,29,49,0.28), rgba(11,29,49,0));
+  }
+  .lf-placeholder{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+    background:linear-gradient(145deg, var(--sky-100) 0%, var(--pink-100) 100%);color:var(--ink-soft);
+  }
+  .lf-placeholder-lock{background:repeating-linear-gradient(45deg, var(--sky-100), var(--sky-100) 10px, var(--sky-50) 10px, var(--sky-50) 20px);}
+  .lf-ph-icon{font-size:46px;line-height:1;filter:drop-shadow(0 4px 8px rgba(11,45,77,0.15));}
+  .lf-ph-text{font-size:12px;font-weight:600;}
+  .lf-cat{
+    position:absolute;left:10px;bottom:10px;z-index:3;max-width:calc(100% - 20px);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    font-size:12px;font-weight:700;color:var(--navy-900);
+    background:rgba(255,255,255,0.92);backdrop-filter:blur(4px);
+    padding:4px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(11,29,49,0.18);
+  }
+  .lf-badge{
+    position:absolute;top:10px;right:10px;z-index:3;
+    font-family:'Kanit',sans-serif;font-size:12px;font-weight:600;color:#fff;
+    padding:4px 11px;border-radius:999px;box-shadow:0 2px 8px rgba(11,29,49,0.25);
+  }
+  .lf-badge-new{background:var(--pink-600);}
+  .lf-badge-claimed{background:var(--success);}
+  .lf-body{display:flex;flex-direction:column;flex:1;padding:14px 16px 16px;}
+  .lf-title{font-family:'Kanit',sans-serif;font-weight:700;font-size:17px;line-height:1.3;color:var(--navy-900);margin:0 0 6px;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .lf-desc{font-size:13.5px;line-height:1.5;color:var(--ink-soft);margin:0 0 10px;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .lf-meta{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:5px;}
+  .lf-meta li{display:flex;gap:7px;align-items:flex-start;font-size:13px;line-height:1.4;color:var(--ink);word-break:break-word;}
+  .lf-ic{flex:0 0 18px;text-align:center;}
+  .lf-ago{font-style:normal;color:var(--ink-soft);font-size:12px;}
+  .lf-pickup{background:var(--sky-50);border:1px dashed var(--sky-200);border-radius:8px;padding:6px 8px;margin-top:2px;}
+  .lf-pickup b{color:var(--navy-700);}
+  .lf-foot{margin-top:auto;}
+  .lf-claim-btn{
+    width:100%;font-family:'Kanit',sans-serif;font-weight:600;font-size:14.5px;
+    background:var(--pink-600);color:#fff;border:none;border-radius:10px;padding:10px 12px;cursor:pointer;
+    box-shadow:0 4px 12px rgba(200,87,127,0.28);transition:background .15s ease, transform .08s ease;
+  }
+  .lf-claim-btn:hover{background:var(--pink-700);}
+  .lf-claim-btn:active{transform:translateY(1px);}
+  .lf-claim-btn:focus-visible{outline:3px solid var(--navy-600);outline-offset:2px;}
+  .lf-claimed-by{margin:0;font-size:12.5px;color:var(--success);background:var(--success-bg);border-radius:8px;padding:7px 10px;text-align:center;font-weight:600;}
+  .lf-card.is-claimed .lf-media .item-photo, .lf-card.is-claimed .lf-placeholder{filter:grayscale(0.85);opacity:0.75;}
+  .lf-card.is-claimed .lf-title{color:var(--ink-soft);}
+
+  @media (max-width:560px){
+    #grid.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+    .lf-card{border-radius:13px;}
+    .lf-body{padding:10px 10px 12px;}
+    .lf-title{font-size:14.5px;}
+    .lf-desc{font-size:12.5px;-webkit-line-clamp:2;}
+    .lf-meta li{font-size:12px;gap:5px;}
+    .lf-ic{flex-basis:15px;}
+    .lf-cat{font-size:10.5px;left:7px;bottom:7px;padding:3px 8px;}
+    .lf-badge{font-size:10.5px;top:7px;right:7px;padding:3px 8px;}
+    .lf-ph-icon{font-size:34px;}
+    .lf-claim-btn{font-size:13px;padding:8px 6px;}
+  }
+
   /* ---------- Image upload (report mode) ---------- */
   .image-drop{
     border:2px dashed var(--sky-200);border-radius:9px;padding:16px;text-align:center;
@@ -467,7 +557,8 @@
   }
 
   @media (prefers-reduced-motion: reduce){
-    .item-card, .tab-btn, .btn-primary, .photo-frame img{transition:none;}
+    .item-card, .tab-btn, .btn-primary, .photo-frame img, .lf-card, .lf-media .item-photo{transition:none;}
+    .lf-card:hover, .lf-card:hover .lf-media .item-photo{transform:none;}
     .photo-frame::before{animation:none;}
     .lightbox-spinner{animation-duration:2.4s;}
   }
@@ -633,6 +724,7 @@
       </select>
     </div>
 
+    <div id="catChips" class="lf-chips"></div>
     <div id="resultCount" class="result-count"></div>
     <div id="loadingMsg" class="loading">กำลังโหลดรายการของหาย...</div>
     <div id="grid" class="grid"></div>
@@ -1607,6 +1699,7 @@ function renderGrid(){
 
   const loadMoreWrap = document.getElementById('loadMoreWrap');
 
+  renderCategoryChips();
   resultCount.textContent = `พบ ${filtered.length} รายการ`;
 
   if(filtered.length === 0){
@@ -1626,32 +1719,87 @@ function renderGrid(){
   grid.innerHTML = filtered.slice(0, gridLimit).map(it => {
     const isClaimed = (it.status || 'unclaimed') === 'claimed';
     const isMoney = it.category === MONEY_CATEGORY;
+    const icon = categoryIcon(it.category);
+    const age = daysSince(it.dateFound);
+    const isNew = !isClaimed && age !== null && age <= 3;
+    const media = it.imageData
+      ? photoHtml(it, 'item-photo')
+      : isMoney
+        ? `<div class="lf-placeholder lf-placeholder-lock"><span class="lf-ph-icon">🔒</span><span class="lf-ph-text">ปิดรูปไว้เพื่อยืนยันตัวเจ้าของ</span></div>`
+        : `<div class="lf-placeholder"><span class="lf-ph-icon">${icon}</span><span class="lf-ph-text">ไม่มีรูปภาพ</span></div>`;
     return `
-      <div class="item-card">
-        ${it.imageData
-          ? photoHtml(it, 'item-photo')
-          : (isMoney ? `<div class="item-photo money-hidden">🔒 ปิดรูปภาพไว้เพื่อยืนยันตัวเจ้าของ</div>` : '')}
-        <div class="item-body">
-          <span class="item-cat">${escapeHtml(it.category || 'อื่นๆ')}</span>
-          <h3 class="item-name">${escapeHtml(it.itemName)}</h3>
-          ${isMoney ? `<p class="item-desc">🔒 จำนวนเงินไม่แสดงต่อสาธารณะ กรุณาติดต่อผู้เก็บหรือผู้ดูแลเพื่อยืนยันจำนวนที่ถูกต้อง</p>` : ''}
-          ${it.description ? `<p class="item-desc">${escapeHtml(it.description)}</p>` : ''}
-          <p class="item-meta">📍 พบที่: <b>${escapeHtml(it.locationFound)}</b></p>
-          <p class="item-meta">📅 วันที่: <b>${formatDateThai(it.dateFound)}</b></p>
-          ${it.finder ? `<p class="item-meta">🙋 ผู้เก็บได้: <b>${escapeHtml(it.finder)}</b>${it.studentId ? ` (รหัส ${escapeHtml(it.studentId)})` : ''}</p>` : ''}
-          ${it.finderContact ? `<p class="item-meta">📱 ช่องทางติดต่อผู้เก็บ: <b>${escapeHtml(it.finderContact)}</b></p>` : ''}
-          ${it.contact ? `<p class="item-meta">📞 ติดต่อรับที่: <b>${escapeHtml(it.contact)}</b></p>` : ''}
-          <div class="item-footer">
-            <span class="status-chip ${isClaimed ? 'status-claimed' : 'status-unclaimed'}">
-              ${isClaimed ? 'รับคืนแล้ว' : 'ยังไม่มีเจ้าของ'}
-            </span>
-            ${!isClaimed ? `<button class="claim-btn" onclick="openClaimModal('${it._key}')">นี่ของฉัน ✓</button>` : ''}
-          </div>
-          ${isClaimed && it.claimedByName ? `<p class="claimed-by">รับคืนโดย ${escapeHtml(it.claimedByName)}${it.claimedByStudentId ? ` (รหัส ${escapeHtml(String(it.claimedByStudentId))})` : ''}</p>` : ''}
+      <article class="lf-card${isClaimed ? ' is-claimed' : ''}">
+        <div class="lf-media">
+          ${media}
+          <span class="lf-cat" title="${escapeHtml(it.category || 'อื่นๆ')}">${icon} ${escapeHtml(shortCategory(it.category))}</span>
+          ${isClaimed ? `<span class="lf-badge lf-badge-claimed">✓ รับคืนแล้ว</span>` : isNew ? `<span class="lf-badge lf-badge-new">ใหม่</span>` : ''}
         </div>
-      </div>
+        <div class="lf-body">
+          <h3 class="lf-title">${escapeHtml(it.itemName)}</h3>
+          ${isMoney ? `<p class="lf-desc">🔒 ไม่แสดงจำนวนเงิน — ติดต่อผู้เก็บหรือผู้ดูแลเพื่อยืนยันจำนวนที่ถูกต้อง</p>` : ''}
+          ${it.description ? `<p class="lf-desc">${escapeHtml(it.description)}</p>` : ''}
+          <ul class="lf-meta">
+            <li><span class="lf-ic">📍</span><span>${escapeHtml(it.locationFound || '-')}</span></li>
+            <li><span class="lf-ic">📅</span><span>${formatDateThai(it.dateFound)}${age !== null ? ` <em class="lf-ago">· ${relativeDayThai(age)}</em>` : ''}</span></li>
+            ${it.finder ? `<li><span class="lf-ic">🙋</span><span>${escapeHtml(it.finder)}${it.studentId ? ` <em class="lf-ago">(${escapeHtml(String(it.studentId))})</em>` : ''}</span></li>` : ''}
+            ${it.finderContact ? `<li><span class="lf-ic">📱</span><span>${escapeHtml(it.finderContact)}</span></li>` : ''}
+            ${it.contact ? `<li class="lf-pickup"><span class="lf-ic">📞</span><span>รับคืนที่ <b>${escapeHtml(it.contact)}</b></span></li>` : ''}
+          </ul>
+          <div class="lf-foot">
+            ${isClaimed
+              ? `<p class="lf-claimed-by">รับคืนโดย ${escapeHtml(it.claimedByName || '-')}${it.claimedByStudentId ? ` (${escapeHtml(String(it.claimedByStudentId))})` : ''}</p>`
+              : `<button type="button" class="lf-claim-btn" onclick="openClaimModal('${it._key}')">นี่ของฉัน ✓</button>`}
+          </div>
+        </div>
+      </article>
     `;
   }).join('');
+}
+
+// ---------- ตัวช่วยสำหรับหน้าแคตตาล็อก ----------
+const CATEGORY_ICONS = {
+  'กระเป๋านักเรียน': '🎒', 'กระเป๋าตังค์': '👛', 'รองเท้า': '👟', 'เสื้อผ้า': '👕', 'แว่นตา': '👓',
+  'เครื่องเขียน / สมุด': '✏️', 'หนังสือ': '📚', 'มือถือ / ไอแพด / คอมพิวเตอร์': '📱',
+  'อุปกรณ์อิเล็กทรอนิกส์อื่นๆ': '🎧', 'เครื่องประดับมูลค่าสูง (ทอง/เพชร/ไข่มุกแท้)': '💍',
+  'เครื่องประดับมูลค่าต่ำ (สร้อย แหวน กำไล ต่างหู พระ นาฬิกา)': '📿', 'อุปกรณ์กีฬา': '⚽',
+  'ของใช้ส่วนตัว': '🧴', 'เงิน / เงินสด': '💵', 'อื่นๆ': '📦'
+};
+function categoryIcon(cat){ return CATEGORY_ICONS[cat] || '📦'; }
+// ตัดวงเล็บอธิบายยาวๆ ออกเพื่อให้ป้ายบนรูปสั้นพอดี (ชื่อเต็มยังอยู่ใน tooltip)
+function shortCategory(cat){ return String(cat || 'อื่นๆ').replace(/\s*\(.*\)\s*$/, ''); }
+
+function daysSince(dateStr){
+  if(!dateStr) return null;
+  const d = /^\d{4}-\d{2}-\d{2}$/.test(dateStr) ? new Date(dateStr + 'T00:00:00') : new Date(dateStr);
+  if(isNaN(d.getTime())) return null;
+  const today = new Date(); today.setHours(0,0,0,0);
+  const day = new Date(d); day.setHours(0,0,0,0);
+  return Math.max(0, Math.round((today - day) / 86400000));
+}
+function relativeDayThai(days){
+  if(days === 0) return 'วันนี้';
+  if(days === 1) return 'เมื่อวาน';
+  if(days < 7) return `${days} วันที่แล้ว`;
+  if(days < 30) return `${Math.floor(days / 7)} สัปดาห์ที่แล้ว`;
+  return `${Math.floor(days / 30)} เดือนที่แล้ว`;
+}
+
+// แถบหมวดหมู่ด้านบนแคตตาล็อก — แสดงเฉพาะหมวดที่มีของ พร้อมจำนวน (ซิงก์กับ dropdown เดิม)
+function renderCategoryChips(){
+  const wrap = document.getElementById('catChips');
+  if(!wrap) return;
+  const current = document.getElementById('filterCat').value;
+  const counts = {};
+  allItems.forEach(it => { const c = it.category || 'อื่นๆ'; counts[c] = (counts[c] || 0) + 1; });
+  const cats = Object.keys(counts).sort((a,b) => counts[b] - counts[a]);
+  if(cats.length < 2){ wrap.innerHTML = ''; return; }
+  wrap.innerHTML = [`<button type="button" class="lf-chip${current ? '' : ' active'}" data-cat="">ทั้งหมด <span>${allItems.length}</span></button>`]
+    .concat(cats.map(c => `<button type="button" class="lf-chip${current === c ? ' active' : ''}" data-cat="${escapeHtml(c)}">${categoryIcon(c)} ${escapeHtml(shortCategory(c))} <span>${counts[c]}</span></button>`))
+    .join('');
+  wrap.querySelectorAll('.lf-chip').forEach(btn => btn.addEventListener('click', () => {
+    document.getElementById('filterCat').value = btn.dataset.cat;
+    onBrowseFilterChange();
+  }));
 }
 
 function renderAdminList(){
