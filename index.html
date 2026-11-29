@@ -1,0 +1,2529 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ระบบของหาย โรงเรียนวังน้ำเย็นวิทยาคม</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@600;700;800&family=Sarabun:wght@400;600;700&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-900:#0b2d4d;
+    --navy-800:#123a63;
+    --navy-700:#1c4f7c;
+    --navy-600:#2a63a0;
+    --blue-500:#3f87bd;
+    --sky-200:#cfe6f7;
+    --sky-100:#e4f2fb;
+    --sky-50:#f5faff;
+    --white:#ffffff;
+    --ink:#1b2733;
+    --ink-soft:#5c6b7a;
+    --line:#dbe9f4;
+    --pink-600:#c8577f;
+    --pink-500:#d9789b;
+    --pink-100:#fbe6ee;
+    --pink-700:#8f3557;
+    --pink-400:#e8a9be;
+    --success:#2f8f5b;
+    --success-bg:#e3f5ea;
+    --danger:#c94b3f;
+    --danger-bg:#fbe8e6;
+    --gold-600:#b8862e;
+    --gold-100:#faf1de;
+    --gold-700:#8a621f;
+    --radius-lg:18px;
+    --radius-md:12px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Sarabun',sans-serif;
+    color:var(--ink);
+    background:var(--sky-50);
+    position:relative;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;top:-90px;left:-90px;width:300px;height:300px;border-radius:50%;
+    background:radial-gradient(circle, var(--sky-200) 0%, rgba(207,230,247,0) 70%);
+    opacity:0.8;z-index:0;pointer-events:none;
+  }
+  body::after{
+    content:"";position:fixed;bottom:-110px;right:-90px;width:340px;height:340px;border-radius:50%;
+    background:radial-gradient(circle, var(--pink-100) 0%, rgba(251,230,238,0) 70%);
+    opacity:0.9;z-index:0;pointer-events:none;
+  }
+
+  /* ---------- Header band ---------- */
+  .hero{
+    position:relative;
+    z-index:1;
+    background:linear-gradient(120deg, var(--navy-900) 0%, var(--navy-700) 40%, var(--blue-500) 70%, var(--pink-500) 115%);
+    padding:34px 16px 56px;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;top:-60px;right:-60px;width:260px;height:260px;
+    background:radial-gradient(circle, var(--pink-500) 0%, rgba(217,120,155,0) 70%);
+    opacity:0.55;pointer-events:none;
+  }
+  .admin-entry-btn{
+    position:absolute;top:8px;right:12px;z-index:5;
+    background:none;border:none;color:rgba(255,255,255,0.45);
+    font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.5px;
+    padding:5px 8px;cursor:pointer;transition:color .15s ease;
+  }
+  .admin-entry-btn:hover{color:rgba(255,255,255,0.9);}
+  .admin-entry-btn:focus-visible{outline:2px solid rgba(255,255,255,0.7); outline-offset:1px;}
+  .hero-inner{
+    max-width:1080px;margin:0 auto;
+    display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+  }
+  .logo-badge{flex:0 0 auto;height:52px;width:auto;object-fit:contain;display:block;}
+  .logo-frame{
+    flex:0 0 auto;background:#ffffff;border-radius:16px;padding:8px 12px;
+    display:inline-flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 18px rgba(11,29,49,0.30);
+  }
+  .hero-text{flex:1 1 260px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;font-weight:600;letter-spacing:2px;
+    color:var(--sky-200);text-transform:uppercase;margin:0 0 6px;
+  }
+  .hero-title{
+    font-family:'Kanit',sans-serif;font-weight:800;
+    font-size:clamp(22px,4vw,32px);color:#ffffff;margin:0 0 6px;letter-spacing:0.2px;
+    position:relative;padding-bottom:10px;
+  }
+  .hero-title::after{
+    content:"";position:absolute;left:0;bottom:0;width:52px;height:4px;
+    border-radius:3px;background:var(--pink-500);
+  }
+  .hero-sub{
+    font-size:14.5px;color:var(--sky-200);max-width:520px;margin:0;opacity:0.95;
+  }
+  .wave{
+    position:absolute;left:0;right:0;bottom:-1px;line-height:0;
+  }
+  .wave svg{display:block;width:100%;height:44px;}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px 60px;position:relative;z-index:1;}
+
+  /* ---------- Tabs (segmented control) ---------- */
+  .tabs{
+    display:inline-flex;background:var(--white);border:1px solid var(--line);
+    border-radius:999px;padding:5px;margin:-26px 0 26px;gap:4px;
+    box-shadow:0 8px 20px rgba(11,45,77,0.10);
+  }
+  .tab-btn{
+    font-family:'Kanit',sans-serif;font-weight:600;font-size:14.5px;
+    padding:10px 20px;border:none;border-radius:999px;cursor:pointer;
+    background:transparent;color:var(--ink-soft);
+    transition:background .15s ease, color .15s ease;
+  }
+  .tab-btn.active{background:var(--navy-700);color:#fff;}
+  #tabReportBtn.active{background:var(--pink-600);}
+  #tabPointsBtn.active{background:var(--gold-600);}
+  #tabHistoryBtn.active{background:var(--success);}
+  #tabAdminBtn.active{background:var(--danger);}
+  .tab-btn:focus-visible{outline:3px solid var(--navy-600); outline-offset:2px;}
+
+  .panel{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:var(--radius-lg);
+    box-shadow:0 10px 30px rgba(11,45,77,0.08);
+    padding:clamp(18px,4vw,34px);
+  }
+
+  /* ---------- Form (report mode) ---------- */
+  .form-title{font-family:'Kanit',sans-serif;font-weight:700;font-size:21px;margin:0 0 4px;color:var(--navy-900);}
+  .form-desc{color:var(--ink-soft);font-size:14px;margin:0 0 20px;}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+  @media (max-width:640px){.field-row{grid-template-columns:1fr;}}
+  label{display:block;font-weight:600;font-size:13.5px;color:var(--ink-soft);margin-bottom:6px;}
+  .req::after{content:" *"; color:var(--danger);}
+  input[type=text],input[type=date],input[type=password],textarea,select{
+    width:100%;font-family:'Sarabun',sans-serif;font-size:15px;
+    padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;
+    background:var(--sky-50);color:var(--ink);
+  }
+  textarea{resize:vertical;min-height:80px;}
+  input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible{
+    outline:3px solid var(--navy-600); outline-offset:1px;
+  }
+
+  .password-field-wrap{position:relative;}
+  .password-field-wrap input[type=password],.password-field-wrap input[type=text]{padding-right:44px;}
+  .password-toggle-btn{
+    position:absolute;right:6px;top:50%;transform:translateY(-50%);
+    width:32px;height:32px;border:none;background:transparent;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;font-size:17px;
+    color:var(--ink-soft);border-radius:6px;padding:0;
+  }
+  .password-toggle-btn:hover{background:var(--sky-100);color:var(--navy-700);}
+
+  .field{margin-bottom:16px;}
+  .submit-row{display:flex;align-items:center;gap:14px;margin-top:8px;flex-wrap:wrap;}
+  .btn-primary{
+    font-family:'Kanit',sans-serif;font-weight:600;font-size:15.5px;
+    background:var(--navy-700);color:#fff;border:none;
+    padding:12px 26px;border-radius:9px;cursor:pointer;
+    transition:background .15s ease, transform .08s ease;
+  }
+  .btn-primary:hover{background:var(--navy-800);}
+  .btn-primary:active{transform:translateY(1px);}
+  .form-note{font-size:12.5px;color:var(--ink-soft);}
+  .points-preview{
+    display:none;align-items:center;gap:6px;margin-top:8px;
+    font-family:'Kanit',sans-serif;font-weight:700;font-size:13.5px;
+    color:var(--gold-700);background:var(--gold-100);border:1px solid var(--gold-600);
+    padding:7px 12px;border-radius:20px;width:fit-content;
+  }
+  .points-preview.show{display:inline-flex;}
+  .banner{padding:12px 16px;border-radius:9px;font-size:14px;font-weight:600;margin-bottom:18px;display:none;}
+  .banner.show{display:block;}
+  .banner.success{background:var(--success-bg);color:var(--success);border:1.5px solid var(--success);}
+  .banner.error{background:var(--danger-bg);color:var(--danger);border:1.5px solid var(--danger);}
+  .shared-note{
+    font-size:12.5px;color:var(--ink-soft);background:var(--sky-50);
+    border:1px dashed var(--sky-200);border-radius:9px;padding:8px 12px;margin-bottom:18px;
+  }
+
+  /* ---------- Browse mode ---------- */
+  .browse-top{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px;align-items:center;}
+  .search-box{
+    flex:1 1 240px;font-family:'Sarabun',sans-serif;font-size:15px;
+    padding:11px 14px;border:1.5px solid var(--line);border-radius:9px;background:var(--sky-50);
+  }
+  .cat-select{
+    font-family:'Sarabun',sans-serif;font-size:14.5px;padding:11px 12px;
+    border:1.5px solid var(--line);border-radius:9px;background:var(--sky-50);
+  }
+  .result-count{font-size:13px;color:var(--ink-soft);margin-bottom:16px;}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px;}
+  .load-more-wrap{display:flex;justify-content:center;margin-top:22px;}
+  .load-more-wrap:empty{display:none;}
+  .load-more-btn{
+    font-family:'Kanit',sans-serif;font-weight:600;font-size:14.5px;
+    background:var(--white);color:var(--navy-700);border:1.5px solid var(--navy-700);
+    padding:10px 24px;border-radius:999px;cursor:pointer;transition:background .15s ease, color .15s ease;
+  }
+  .load-more-btn:hover{background:var(--navy-700);color:#fff;}
+
+  .item-card{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius-md);
+    overflow:hidden;transition:box-shadow .15s ease, transform .15s ease;
+    display:flex;flex-direction:column;
+  }
+  .item-card:hover{box-shadow:0 12px 26px rgba(11,45,77,0.14);transform:translateY(-2px);}
+  .item-photo{width:100%;height:140px;object-fit:cover;cursor:zoom-in;display:block;background:var(--sky-100);}
+  .item-photo.money-hidden{
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    font-size:12.5px;color:var(--ink-soft);padding:10px;cursor:default;
+    background:repeating-linear-gradient(45deg, var(--sky-100), var(--sky-100) 8px, var(--sky-50) 8px, var(--sky-50) 16px);
+  }
+  .item-body{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1;}
+  .item-cat{
+    display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:600;
+    background:var(--pink-100);color:var(--pink-700);padding:3px 9px;border-radius:20px;
+    margin-bottom:9px;letter-spacing:0.3px;align-self:flex-start;
+  }
+  .item-name{font-family:'Kanit',sans-serif;font-weight:700;font-size:16.5px;margin:0 0 6px;color:var(--navy-900);line-height:1.3;}
+  .item-desc{font-size:13.5px;color:var(--ink-soft);margin:0 0 10px;line-height:1.45;}
+  .item-meta{font-size:12.5px;color:var(--ink-soft);margin:2px 0;}
+  .item-meta b{color:var(--ink);font-weight:600;}
+  .item-footer{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-top:auto;padding-top:10px;border-top:1px solid var(--line);
+  }
+  .status-chip{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;padding:3px 9px;border-radius:20px;}
+  .status-unclaimed{background:var(--sky-100);color:var(--navy-700);}
+  .status-claimed{background:#eef1f4;color:#7c8792;}
+  .claim-btn{
+    font-family:'Sarabun',sans-serif;font-size:12px;font-weight:600;
+    background:none;border:1.5px solid var(--pink-600);color:var(--pink-700);
+    padding:5px 11px;border-radius:7px;cursor:pointer;transition:background .15s ease, color .15s ease;
+  }
+  .claim-btn:hover{background:var(--pink-600);color:#fff;}
+
+  /* ---------- Image upload (report mode) ---------- */
+  .image-drop{
+    border:2px dashed var(--sky-200);border-radius:9px;padding:16px;text-align:center;
+    background:var(--sky-50);cursor:pointer;transition:border-color .15s ease, background .15s ease;display:block;
+  }
+  .image-drop:hover{border-color:var(--navy-600);background:var(--sky-100);}
+  .image-drop input[type=file]{display:none;}
+  .image-drop-label{font-size:14px;color:var(--ink-soft);}
+  .image-drop-label b{color:var(--navy-700);}
+  .preview-wrap{position:relative;display:inline-block;margin-top:12px;}
+  .preview-img{max-width:160px;max-height:160px;border-radius:9px;border:3px solid var(--white);box-shadow:0 4px 12px rgba(11,45,77,0.20);display:block;}
+  .remove-img-btn{
+    position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;
+    background:var(--danger);color:#fff;border:2px solid #fff;cursor:pointer;font-size:13px;line-height:1;font-weight:700;
+  }
+  .compress-note{font-size:12px;color:var(--success);margin-top:6px;font-weight:600;}
+
+  /* ---------- Lightbox ---------- */
+  .lightbox{
+    display:none;position:fixed;inset:0;background:rgba(11,29,49,0.82);
+    z-index:50;align-items:center;justify-content:center;padding:24px;cursor:zoom-out;
+  }
+  .lightbox.show{display:flex;}
+  .lightbox img{max-width:min(90vw,720px);max-height:85vh;border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,0.5);}
+  .lightbox.is-loading img, .lightbox.is-error img{display:none;}
+  .lightbox-spinner{
+    display:none;width:44px;height:44px;border-radius:50%;
+    border:4px solid rgba(255,255,255,0.25);border-top-color:#fff;
+    animation:spin .8s linear infinite;
+  }
+  .lightbox.is-loading .lightbox-spinner{display:block;}
+  .lightbox-error{display:none;color:#fff;font-size:15px;font-weight:600;text-align:center;}
+  .lightbox.is-error .lightbox-error{display:block;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  /* ---------- Photo loading / error state ---------- */
+  .photo-frame{position:relative;overflow:hidden;background:var(--sky-100);}
+  .photo-frame-card{width:100%;height:140px;}
+  .photo-frame-thumb{width:52px;height:52px;border-radius:9px;flex:0 0 auto;}
+  .photo-frame img{opacity:0;transition:opacity .25s ease;}
+  .photo-frame.is-loaded img{opacity:1;}
+  .photo-frame::before{
+    content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(100deg, rgba(255,255,255,0) 20%, rgba(255,255,255,0.75) 50%, rgba(255,255,255,0) 80%);
+    background-size:200% 100%;
+    animation:photo-shimmer 1.3s ease-in-out infinite;
+  }
+  .photo-frame-card::after{
+    content:"กำลังโหลดรูป...";position:absolute;left:0;right:0;bottom:10px;z-index:1;
+    text-align:center;font-size:12px;color:var(--ink-soft);pointer-events:none;
+  }
+  .photo-frame.is-loaded::before, .photo-frame.is-loaded::after,
+  .photo-frame.is-error::before, .photo-frame.is-error::after{display:none;}
+  @keyframes photo-shimmer{
+    0%{background-position:150% 0;}
+    100%{background-position:-50% 0;}
+  }
+  .photo-fallback{
+    display:none;position:absolute;inset:0;z-index:2;
+    flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    width:100%;border:none;cursor:pointer;padding:6px;
+    font-family:'Sarabun',sans-serif;color:var(--ink-soft);
+    background:repeating-linear-gradient(45deg, var(--sky-100), var(--sky-100) 8px, var(--sky-50) 8px, var(--sky-50) 16px);
+  }
+  .photo-frame.is-error .photo-fallback{display:flex;}
+  .photo-frame.is-error img{visibility:hidden;}
+  .photo-fallback-icon{font-size:22px;line-height:1;}
+  .photo-fallback-text{font-size:12px;line-height:1.35;text-align:center;}
+  .photo-fallback-text b{color:var(--navy-700);}
+  .photo-frame-thumb .photo-fallback-text{display:none;}
+  .photo-frame-thumb .photo-fallback-icon{font-size:18px;}
+  .photo-fallback:hover .photo-fallback-text b{text-decoration:underline;}
+
+  .empty-note{text-align:center;color:var(--ink-soft);padding:60px 20px;font-size:15px;}
+  .loading{text-align:center;color:var(--ink-soft);padding:40px;font-size:14px;}
+
+  /* ---------- Claim (pickup) modal ---------- */
+  .claim-modal{
+    display:none;position:fixed;inset:0;background:rgba(11,29,49,0.55);
+    z-index:60;align-items:center;justify-content:center;padding:20px;
+  }
+  .claim-modal.show{display:flex;}
+  .claim-modal-box{
+    background:var(--white);border-radius:var(--radius-lg);padding:24px;
+    max-width:380px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,0.35);
+  }
+  .claim-modal-box h3{font-family:'Kanit',sans-serif;font-weight:700;font-size:18px;margin:0 0 6px;color:var(--navy-900);}
+  .claim-modal-box p{font-size:13.5px;color:var(--ink-soft);margin:0 0 16px;}
+  .claim-modal-actions{display:flex;gap:10px;margin-top:18px;}
+  .claim-modal-actions button{
+    flex:1;font-family:'Kanit',sans-serif;font-weight:600;font-size:14.5px;
+    padding:10px;border-radius:8px;cursor:pointer;border:none;
+  }
+  .claim-cancel-btn{background:var(--sky-100);color:var(--ink-soft);}
+  .claim-confirm-btn{background:var(--green,var(--navy-700));color:#fff;background:#2f8f5b;}
+  .claim-error{font-size:12.5px;color:var(--danger);margin:-10px 0 12px;display:none;}
+  .claim-error.show{display:block;}
+  .claimed-by{font-size:11.5px;color:var(--ink-soft);margin-top:4px;}
+
+  /* ---------- Leaderboard ---------- */
+  .rank-row{
+    display:flex;align-items:center;gap:14px;
+    padding:12px 16px;border:1px solid var(--line);border-radius:var(--radius-md);
+    margin-bottom:10px;background:var(--white);
+  }
+  .rank-row.top1{background:linear-gradient(90deg, var(--gold-100), var(--white));border-color:var(--gold-600);}
+  .rank-row.top2{background:linear-gradient(90deg, var(--sky-100), var(--white));}
+  .rank-row.top3{background:linear-gradient(90deg, var(--pink-100), var(--white));}
+  .rank-num{
+    font-family:'Kanit',sans-serif;font-weight:700;font-size:18px;color:var(--navy-700);
+    width:34px;text-align:center;flex:0 0 auto;
+  }
+  .rank-name{font-family:'Kanit',sans-serif;font-weight:600;font-size:15px;flex:1 1 auto;color:var(--navy-900);}
+  .rank-id{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft);margin-left:6px;}
+  .rank-points{
+    font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:14px;
+    color:var(--gold-700);background:var(--gold-100);padding:4px 10px;border-radius:20px;flex:0 0 auto;
+  }
+
+  /* ---------- Certificate tier badges (based on cumulative points) ---------- */
+  .cert-badge{
+    display:inline-flex;align-items:center;gap:5px;
+    font-family:'Kanit',sans-serif;font-weight:700;font-size:12px;
+    padding:4px 10px;border-radius:20px;flex:0 0 auto;white-space:nowrap;border:1px solid transparent;
+  }
+  .cert-gold{background:linear-gradient(90deg,#fff6df,#ffe9a8);color:#8a6100;border-color:#e0b23c;}
+  .cert-silver{background:linear-gradient(90deg,#f4f6f8,#dfe4e9);color:#5b6570;border-color:#b8c1c9;}
+  .cert-bronze{background:linear-gradient(90deg,#f6e2d0,#e7bd97);color:#7a3f14;border-color:#c9803f;}
+
+  /* ---------- History (return log) ---------- */
+  .history-row{
+    display:flex;gap:14px;align-items:center;
+    padding:12px 16px;border:1px solid var(--line);border-radius:var(--radius-md);
+    margin-bottom:10px;background:var(--white);
+  }
+  .history-thumb{width:52px;height:52px;border-radius:9px;object-fit:cover;flex:0 0 auto;background:var(--sky-100);cursor:zoom-in;}
+  .history-thumb-placeholder{
+    width:52px;height:52px;border-radius:9px;flex:0 0 auto;background:var(--sky-100);
+    display:flex;align-items:center;justify-content:center;font-size:20px;
+  }
+  .history-body{flex:1 1 auto;min-width:0;}
+  .history-item-name{font-family:'Kanit',sans-serif;font-weight:700;font-size:15px;color:var(--navy-900);margin:0 0 3px;}
+  .history-meta{font-size:12.5px;color:var(--ink-soft);margin:1px 0;}
+  .history-meta b{color:var(--ink);font-weight:600;}
+  .history-when{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;color:var(--success);
+    background:var(--success-bg);padding:4px 10px;border-radius:20px;flex:0 0 auto;white-space:nowrap;
+    border:1px solid var(--success);
+  }
+
+  /* ---------- Admin ---------- */
+  .admin-row-actions{display:flex;flex-direction:column;gap:6px;flex:0 0 auto;}
+  .admin-row-actions .claim-btn{white-space:nowrap;}
+  .admin-toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:4px;}
+  .admin-logout-btn{
+    font-family:'Kanit',sans-serif;font-weight:600;font-size:13.5px;
+    background:var(--sky-100);color:var(--ink-soft);border:none;
+    padding:8px 16px;border-radius:8px;cursor:pointer;flex:0 0 auto;
+  }
+  .admin-logout-btn:hover{background:var(--sky-200);}
+  .admin-clear-btn{
+    font-family:'Kanit',sans-serif;font-weight:600;font-size:14px;
+    background:var(--danger);color:#fff;border:none;
+    padding:11px 18px;border-radius:9px;cursor:pointer;flex:0 0 auto;white-space:nowrap;
+  }
+  .admin-clear-btn:hover{background:#a83c31;}
+
+  .bulk-toolbar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    margin:10px 0;padding:10px 14px;background:var(--sky-50);border:1px solid var(--sky-200);border-radius:9px;
+  }
+  .bulk-select-all{
+    display:flex;align-items:center;gap:8px;font-family:'Kanit',sans-serif;font-weight:600;font-size:13.5px;
+    color:var(--navy-700);cursor:pointer;user-select:none;
+  }
+  .bulk-select-all input{width:17px;height:17px;cursor:pointer;}
+  #adminBulkDeleteBtn:disabled{background:var(--line);color:var(--ink-soft);cursor:not-allowed;}
+  .admin-row-checkbox{width:18px;height:18px;flex:0 0 auto;margin-top:2px;cursor:pointer;}
+
+  .export-btn{
+    font-family:'Kanit',sans-serif;font-weight:600;font-size:13.5px;
+    background:var(--white);color:var(--navy-700);border:1.5px solid var(--navy-600);
+    padding:9px 16px;border-radius:9px;cursor:pointer;flex:0 0 auto;white-space:nowrap;
+    transition:background .15s ease,color .15s ease;
+  }
+  .export-btn:hover{background:var(--navy-700);color:#fff;}
+  .panel-toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+
+  .student-lookup-status{
+    display:none;align-items:center;gap:6px;margin-top:8px;
+    font-family:'Kanit',sans-serif;font-weight:700;font-size:13.5px;
+    padding:7px 12px;border-radius:20px;width:fit-content;border:1px solid transparent;
+  }
+  .student-lookup-status.show{display:inline-flex;}
+  .student-lookup-status.searching{color:var(--navy-700);background:var(--sky-100);border-color:var(--sky-200);}
+  .student-lookup-status.found{color:var(--success);background:#e7f7ee;border-color:var(--success);}
+  .student-lookup-status.notfound{color:var(--gold-700);background:var(--gold-100);border-color:var(--gold-600);}
+
+  @keyframes lookupFillFlash{
+    0%{background:#c9f2da;}
+    100%{background:transparent;}
+  }
+  .lookup-filled{animation:lookupFillFlash 1.1s ease;}
+
+  .admin-points-input{
+    width:64px;font-family:'IBM Plex Mono',monospace;font-size:14px;
+    padding:8px 6px;border:1.5px solid var(--line);border-radius:7px;
+    background:var(--sky-50);color:var(--ink);text-align:center;
+  }
+
+  .site-footer{
+    text-align:center;font-size:11.5px;color:var(--ink-soft);
+    opacity:0.65;margin:30px 0 4px;letter-spacing:0.2px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .item-card, .tab-btn, .btn-primary, .photo-frame img{transition:none;}
+    .photo-frame::before{animation:none;}
+    .lightbox-spinner{animation-duration:2.4s;}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <button type="button" class="admin-entry-btn" onclick="openAdminLogin()" aria-label="เข้าสู่ระบบผู้ดูแล">admin</button>
+  <div class="hero-inner">
+    <div class="logo-frame">
+      <img class="logo-badge" width="39" height="52" src="data:image/png;base64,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" alt="ตราโรงเรียนวังน้ำเย็นวิทยาคม">
+    </div>
+    <div class="hero-text">
+      <p class="eyebrow">Wang Nam Yen Wittayakom School</p>
+      <h1 class="hero-title">ระบบของหาย โรงเรียนวังน้ำเย็นวิทยาคม</h1>
+      <p class="hero-sub">แจ้งของที่เก็บได้ในโรงเรียน หรือตามหาของที่ทำหายที่นี่</p>
+    </div>
+  </div>
+  <div class="wave">
+    <svg viewBox="0 0 1200 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,20 C250,55 450,5 700,26 C900,42 1050,50 1200,30 L1200,60 L0,60 Z" fill="#fbe6ee" opacity="0.9"/>
+      <path d="M0,32 C200,60 400,0 600,20 C800,40 1000,55 1200,24 L1200,60 L0,60 Z" fill="#f5faff"/>
+    </svg>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="tabs">
+    <button class="tab-btn" id="tabBrowseBtn" onclick="switchMode('browse')">🔎 ตามหาของหาย</button>
+    <button class="tab-btn" id="tabReportBtn" onclick="switchMode('report')">📝 แจ้งพบของ</button>
+    <button class="tab-btn" id="tabPointsBtn" onclick="switchMode('points')">🏅 อันดับความดี</button>
+    <button class="tab-btn" id="tabHistoryBtn" onclick="switchMode('history')" style="display:none;">📜 ประวัติการรับคืน</button>
+    <button class="tab-btn" id="tabAdminBtn" onclick="switchMode('admin')" style="display:none;">⚙️ ผู้ดูแล</button>
+  </div>
+
+  <!-- ================= REPORT MODE ================= -->
+  <section class="panel" id="reportPanel" style="display:none;">
+    <h2 class="form-title">แจ้งของที่เก็บได้</h2>
+    <p class="form-desc">กรอกรายละเอียดของที่เก็บได้ เพื่อให้เจ้าของตามหาเจอ</p>
+
+    <div class="shared-note">ℹ️ ข้อมูลและรูปภาพที่แนบจะแสดงให้ทุกคนที่เข้าเว็บนี้เห็น</div>
+
+    <div class="banner success" id="reportSuccess">✅ บันทึกเรียบร้อย ข้อมูลของชิ้นนี้ถูกเพิ่มเข้าระบบแล้ว</div>
+    <div class="banner error" id="reportError">⚠️ บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง</div>
+
+    <form id="reportForm" onsubmit="return handleSubmit(event)">
+      <div class="field-row">
+        <div class="field">
+          <label class="req" for="f-name">ชื่อของที่เก็บได้</label>
+          <input type="text" id="f-name" placeholder="เช่น กระเป๋าเป้สีดำ" required>
+        </div>
+        <div class="field">
+          <label class="req" for="f-cat">หมวดหมู่</label>
+          <select id="f-cat" required onchange="toggleAmountField()">
+            <option value="" disabled selected>เลือกหมวดหมู่</option>
+            <option value="กระเป๋านักเรียน">กระเป๋านักเรียน (+30 แต้ม)</option>
+            <option value="กระเป๋าตังค์">กระเป๋าตังค์ (+50 แต้ม)</option>
+            <option value="รองเท้า">รองเท้า (+10 แต้ม)</option>
+            <option value="เสื้อผ้า">เสื้อผ้า (+10 แต้ม)</option>
+            <option value="แว่นตา">แว่นตา (+30 แต้ม)</option>
+            <option value="เครื่องเขียน / สมุด">เครื่องเขียน / สมุด (+10 แต้ม)</option>
+            <option value="หนังสือ">หนังสือ (+10 แต้ม)</option>
+            <option value="มือถือ / ไอแพด / คอมพิวเตอร์">มือถือ / ไอแพด / คอมพิวเตอร์ (+50 แต้ม)</option>
+            <option value="อุปกรณ์อิเล็กทรอนิกส์อื่นๆ">อุปกรณ์อิเล็กทรอนิกส์อื่นๆ (+10 แต้ม)</option>
+            <option value="เครื่องประดับมูลค่าสูง (ทอง/เพชร/ไข่มุกแท้)">เครื่องประดับมูลค่าสูง (ทอง/เพชร/ไข่มุกแท้) (+100 แต้ม)</option>
+            <option value="เครื่องประดับมูลค่าต่ำ (สร้อย แหวน กำไล ต่างหู พระ นาฬิกา)">เครื่องประดับมูลค่าต่ำ (สร้อย แหวน กำไล ต่างหู พระ นาฬิกา) (+30 แต้ม)</option>
+            <option value="อุปกรณ์กีฬา">อุปกรณ์กีฬา (+10 แต้ม)</option>
+            <option value="ของใช้ส่วนตัว">ของใช้ส่วนตัว (+10 แต้ม)</option>
+            <option value="เงิน / เงินสด">เงิน / เงินสด (+10 ถึง +100 แต้ม ตามจำนวนเงิน)</option>
+            <option value="อื่นๆ">อื่นๆ (+10 แต้ม)</option>
+          </select>
+          <p class="points-preview" id="pointsPreview"></p>
+        </div>
+      </div>
+
+      <div class="field" id="amountField" style="display:none;">
+        <label for="f-amount">จำนวนเงินโดยประมาณ (บาท)</label>
+        <input type="text" id="f-amount" placeholder="เช่น 500" inputmode="numeric" oninput="updatePointsPreview()">
+        <p class="form-note" style="margin-top:6px;">🔒 จำนวนเงินนี้จะ<b>ไม่แสดงต่อสาธารณะ</b> ใช้สำหรับให้ผู้ดูแลยืนยันตัวเจ้าของเท่านั้น</p>
+      </div>
+
+      <div class="field">
+        <label for="f-desc">รายละเอียดเพิ่มเติม</label>
+        <textarea id="f-desc" placeholder="สี ลักษณะเด่น ตำหนิ หรือของที่อยู่ข้างใน"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="f-image">รูปภาพของที่เก็บได้ (ไม่บังคับ)</label>
+        <label class="image-drop" id="imageDropLabel" for="f-image">
+          <input type="file" id="f-image" accept="image/*" onchange="handleImageSelect(event)">
+          <span class="image-drop-label" id="imageDropText">แตะเพื่อ<b>เลือกรูปภาพ</b> หรือถ่ายรูป</span>
+        </label>
+        <div id="previewWrap"></div>
+        <p class="form-note" id="imageMoneyNote" style="display:none;margin-top:6px;">🔒 รูปภาพนี้จะ<b>ไม่แสดงต่อสาธารณะ</b> เช่นกัน (เพื่อป้องกันการสวมรอยอ้างเป็นเจ้าของ)</p>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label class="req" for="f-loc">จุดที่เก็บได้</label>
+          <input type="text" id="f-loc" placeholder="เช่น โรงอาหาร ชั้น 2 อาคาร 3" required>
+        </div>
+        <div class="field">
+          <label class="req" for="f-date">วันที่เก็บได้</label>
+          <input type="date" id="f-date" required>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="f-studentid">เลขประจำตัวนักเรียน </label>
+          <input type="text" id="f-studentid" placeholder="เช่น 12345" inputmode="numeric" oninput="scheduleStudentLookup('f-studentid','f-finder','f-studentid-status')">
+          <p class="student-lookup-status" id="f-studentid-status"></p>
+        </div>
+        <div class="field">
+          <label for="f-finder">ผู้เก็บได้ (หรือช่องทางติดต่อ)</label>
+          <input type="text" id="f-finder" placeholder="ชื่อ หรือ ห้อง">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="f-contact">ติดต่อรับคืนได้ที่</label>
+        <input type="text" id="f-contact" placeholder="เช่น ห้องธุรการ, ครูประจำชั้น ป.4/1">
+      </div>
+
+      <div class="field">
+        <label for="f-findercontact">ช่องทางติดต่อผู้เก็บ (ไม่บังคับ)</label>
+        <input type="text" id="f-findercontact" placeholder="เช่น IG: @username, Facebook: ชื่อเพจ, เบอร์โทร 08x-xxx-xxxx">
+        <p class="form-note" style="margin-top:6px;">ช่องนี้จะแสดงให้ทุกคนเห็น เพื่อให้เจ้าของติดต่อผู้เก็บได้โดยตรง</p>
+      </div>
+
+      <div class="submit-row">
+        <button type="submit" class="btn-primary" id="submitBtn">บันทึกรายการของที่เก็บได้</button>
+        <span class="form-note">ช่องที่มี * ต้องกรอก</span>
+      </div>
+    </form>
+  </section>
+
+  <!-- ================= BROWSE MODE ================= -->
+  <section class="panel" id="browsePanel" style="display:none;">
+    <h2 class="form-title">ของที่เก็บได้ทั้งหมด</h2>
+    <p class="form-desc">ลองค้นหาชื่อของ หรือกรองตามหมวดหมู่ ถ้าเจอของที่ใช่ ให้ไปติดต่อรับตามจุดที่ระบุไว้</p>
+
+    <div class="browse-top">
+      <input type="text" class="search-box" id="searchBox" placeholder="ค้นหา เช่น กระเป๋า, ร่ม, ขวดน้ำ..." oninput="onBrowseSearchInput()">
+      <select class="cat-select" id="filterCat" onchange="onBrowseFilterChange()">
+        <option value="">ทุกหมวดหมู่</option>
+        <option>กระเป๋านักเรียน</option>
+        <option>กระเป๋าตังค์</option>
+        <option>รองเท้า</option>
+        <option>เสื้อผ้า</option>
+        <option>แว่นตา</option>
+        <option>เครื่องเขียน / สมุด</option>
+        <option>หนังสือ</option>
+        <option>มือถือ / ไอแพด / คอมพิวเตอร์</option>
+        <option>อุปกรณ์อิเล็กทรอนิกส์อื่นๆ</option>
+        <option>เครื่องประดับมูลค่าสูง (ทอง/เพชร/ไข่มุกแท้)</option>
+        <option>เครื่องประดับมูลค่าต่ำ (สร้อย แหวน กำไล ต่างหู พระ นาฬิกา)</option>
+        <option>อุปกรณ์กีฬา</option>
+        <option>ของใช้ส่วนตัว</option>
+        <option>เงิน / เงินสด</option>
+        <option>อื่นๆ</option>
+      </select>
+    </div>
+
+    <div id="resultCount" class="result-count"></div>
+    <div id="loadingMsg" class="loading">กำลังโหลดรายการของหาย...</div>
+    <div id="grid" class="grid"></div>
+    <div id="loadMoreWrap" class="load-more-wrap"></div>
+    <div id="emptyMsg" class="empty-note" style="display:none;">
+      ยังไม่มีของที่ตรงกับที่ค้นหา ลองเปลี่ยนคำค้น หรือกลับมาดูใหม่ภายหลัง
+    </div>
+  </section>
+
+  <!-- ================= POINTS / LEADERBOARD MODE ================= -->
+  <section class="panel" id="pointsPanel" style="display:none;">
+    <div class="panel-toolbar">
+      <div>
+        <h2 class="form-title">กระดานสะสมแต้มความดี</h2>
+        <p class="form-desc">ทุกครั้งที่แจ้งของที่เก็บได้พร้อมเลขประจำตัวนักเรียน จะได้รับแต้มความดีตามหมวดหมู่ของที่พบ เพื่อขอบคุณความซื่อสัตย์</p>
+        <p class="form-desc" style="margin-top:-8px;">🎖️ สะสมแต้มความดีให้มากที่สุด เพื่อรับเกียรติบัตรจากโรงเรียน!</p>
+      </div>
+      <button class="export-btn" onclick="exportLeaderboardPDF()">🖨️ ส่งออกเป็น PDF</button>
+    </div>
+    <div id="pointsLoading" class="loading">กำลังโหลดอันดับ...</div>
+    <div id="pointsList"></div>
+    <div id="pointsEmpty" class="empty-note" style="display:none;">ยังไม่มีใครสะสมแต้มความดี ลองเป็นคนแรกดูสิ!</div>
+  </section>
+
+  <!-- ================= HISTORY MODE ================= -->
+  <section class="panel" id="historyPanel" style="display:none;">
+    <div class="panel-toolbar">
+      <div>
+        <h2 class="form-title">ประวัติการรับของคืน</h2>
+        <p class="form-desc">รายการของที่มีเจ้าของมารับคืนเรียบร้อยแล้ว เรียงจากรายการล่าสุดไปเก่าสุด</p>
+      </div>
+      <button class="export-btn" onclick="exportHistoryPDF()">🖨️ ส่งออกเป็น PDF</button>
+    </div>
+
+    <div class="browse-top">
+      <input type="text" class="search-box" id="historySearchBox" placeholder="ค้นหาชื่อของ หรือชื่อผู้มารับคืน..." oninput="onHistorySearchInput()">
+    </div>
+
+    <div id="historyCount" class="result-count"></div>
+    <div id="historyLoading" class="loading">กำลังโหลดประวัติการรับคืน...</div>
+    <div id="historyList"></div>
+    <div id="historyEmpty" class="empty-note" style="display:none;">ยังไม่มีประวัติการรับของคืน</div>
+  </section>
+
+  <!-- ================= ADMIN MODE ================= -->
+  <section class="panel" id="adminPanel" style="display:none;">
+    <div class="admin-toolbar">
+      <div>
+        <h2 class="form-title" style="margin-bottom:4px;">จัดการข้อมูลระบบ (ผู้ดูแล)</h2>
+        <p class="form-desc" style="margin-bottom:0;">ลบรายการของ หรือลบประวัติการรับคืน — การลบไม่สามารถย้อนกลับได้</p>
+      </div>
+      <button type="button" class="admin-logout-btn" onclick="logoutAdmin()">ออกจากระบบผู้ดูแล</button>
+    </div>
+
+    <div style="margin-top:22px;">
+      <h2 class="form-title" style="margin-bottom:4px;">🕓 รายการรอตรวจสอบ <span id="pendingCountBadge"></span></h2>
+      <p class="form-desc">ของที่แจ้งเข้ามาใหม่จะไม่แสดงต่อสาธารณะจนกว่าจะอนุมัติที่นี่ — ช่วยป้องกันการโพสต์กวนหรือข้อมูลปลอม</p>
+      <div id="pendingLoading" class="loading" style="display:none;">กำลังโหลดรายการรอตรวจสอบ...</div>
+      <div id="pendingList"></div>
+      <div id="pendingEmpty" class="empty-note" style="display:none;">ไม่มีรายการรอตรวจสอบตอนนี้ 🎉</div>
+    </div>
+
+    <div style="margin-top:34px;padding-top:22px;border-top:1px solid var(--line);">
+      <h2 class="form-title" style="margin-bottom:4px;">รายการทั้งหมด (อนุมัติแล้ว/ปฏิเสธแล้ว)</h2>
+      <div class="browse-top" style="margin-top:10px;">
+        <input type="text" class="search-box" id="adminSearchBox" placeholder="ค้นหารายการ..." oninput="onAdminSearchInput()">
+        <button type="button" class="admin-clear-btn" onclick="clearAllHistoryAdmin()">🗑️ ลบประวัติการรับคืนทั้งหมด</button>
+      </div>
+
+      <div id="adminCount" class="result-count"></div>
+      <div class="bulk-toolbar" id="adminBulkToolbar">
+        <label class="bulk-select-all">
+          <input type="checkbox" id="adminSelectAllBox" onchange="toggleSelectAllAdmin(this.checked)">
+          เลือกทั้งหมด
+        </label>
+        <button type="button" class="admin-clear-btn" id="adminBulkDeleteBtn" onclick="bulkDeleteAdmin()" disabled>🗑️ ลบที่เลือก (<span id="adminSelectedCount">0</span>)</button>
+      </div>
+      <div id="adminLoading" class="loading">กำลังโหลดข้อมูล...</div>
+      <div id="adminList"></div>
+      <div id="adminEmpty" class="empty-note" style="display:none;">ไม่มีข้อมูลในระบบ</div>
+    </div>
+
+    <div style="margin-top:34px;padding-top:22px;border-top:1px solid var(--line);">
+      <div class="panel-toolbar">
+        <div>
+          <h2 class="form-title" style="margin-bottom:4px;">จัดการแต้มความดี</h2>
+          <p class="form-desc">หักแต้มความดีของนักเรียนรายบุคคลได้ที่นี่ (เช่น กรณีให้แต้มผิดพลาด)</p>
+        </div>
+        <button type="button" class="admin-clear-btn" onclick="clearAllPointsAdmin()">🗑️ เคลียร์แต้มทั้งหมด</button>
+      </div>
+      <div id="adminPointsLoading" class="loading">กำลังโหลดข้อมูลแต้ม...</div>
+      <div id="adminPointsList"></div>
+      <div id="adminPointsEmpty" class="empty-note" style="display:none;">ยังไม่มีข้อมูลแต้มความดี</div>
+    </div>
+
+    <div style="margin-top:34px;padding-top:22px;border-top:1px solid var(--line);">
+      <h2 class="form-title" style="margin-bottom:4px;">📥 นำเข้ารายชื่อนักเรียน</h2>
+      <p class="form-desc">
+        ใช้สำหรับดึงชื่อนักเรียนมาเติมอัตโนมัติทุกครั้งที่มีคนกรอกเลขประจำตัวนักเรียนในระบบ (แจ้งของ / รับของคืน / แก้ไขข้อมูล)
+        เพื่อป้องกันการพิมพ์ชื่อผิดหรือไม่ตรงกับเลขประจำตัว ซึ่งเป็นสาเหตุหลักที่ทำให้แต้มความดีและเกียรติบัตรคลาดเคลื่อน
+      </p>
+      <p class="form-desc">วางรายชื่อบรรทัดละ 1 คน รูปแบบ: <b>เลขประจำตัว,ชื่อ-นามสกุล,ห้อง</b> (ช่องห้องจะใส่หรือไม่ใส่ก็ได้) เช่น:</p>
+      <p class="form-note" style="font-family:'IBM Plex Mono',monospace;">12345,ด.ช.สมชาย ใจดี,ป.4/1<br>12346,ด.ญ.สมหญิง ดีใจ,ป.4/1</p>
+      <textarea id="studentImportInput" rows="8" style="width:100%;font-family:'IBM Plex Mono',monospace;font-size:12.5px;padding:10px;border:1px solid var(--line);border-radius:9px;resize:vertical;" placeholder="12345,ด.ช.สมชาย ใจดี,ป.4/1&#10;12346,ด.ญ.สมหญิง ดีใจ,ป.4/1"></textarea>
+      <div style="display:flex;gap:12px;align-items:center;margin-top:10px;flex-wrap:wrap;">
+        <button class="export-btn" onclick="importStudentsFromTextarea()">📥 นำเข้ารายชื่อ</button>
+        <span id="studentImportStatus" class="form-note"></span>
+      </div>
+      <p class="form-note" style="margin-top:8px;">💡 นำเข้าซ้ำได้เรื่อยๆ ระบบจะอัปเดตชื่อ/ห้องให้อัตโนมัติถ้าเลขประจำตัวซ้ำกับที่มีอยู่แล้ว ไม่สร้างรายการซ้ำ</p>
+    </div>
+
+    <div style="margin-top:34px;padding-top:22px;border-top:1px solid var(--line);">
+      <h2 class="form-title" style="margin-bottom:4px;">🔑 จัดการบัญชีผู้ดูแล</h2>
+      <p class="form-desc">
+        เพิ่มบัญชีผู้ดูแลใหม่ หรือรีเซ็ตรหัสผ่านบัญชีที่มีอยู่แล้ว (กรอกชื่อผู้ใช้เดิม + รหัสผ่านใหม่ = เปลี่ยนรหัสผ่านให้บัญชีนั้น)
+        ล็อกอินอยู่ตอนนี้ในชื่อ: <b id="adminCurrentUserLabel">-</b>
+      </p>
+      <div class="field-row">
+        <div class="field">
+          <label class="req" for="newAdminUsername">ชื่อผู้ใช้</label>
+          <input type="text" id="newAdminUsername" placeholder="เช่น admin2">
+        </div>
+        <div class="field">
+          <label for="newAdminDisplayName">ชื่อที่แสดง</label>
+          <input type="text" id="newAdminDisplayName" placeholder="เช่น ครูสมชาย ฝ่ายปกครอง">
+        </div>
+      </div>
+      <div class="field">
+        <label class="req" for="newAdminPassword">รหัสผ่าน (อย่างน้อย 4 ตัวอักษร)</label>
+        <div class="password-field-wrap">
+          <input type="password" id="newAdminPassword" placeholder="ตั้งรหัสผ่านใหม่">
+          <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('newAdminPassword', this)" aria-label="แสดง/ซ่อนรหัสผ่าน">👁️</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+        <button type="button" class="export-btn" onclick="addAdminAccount()">➕ บันทึกบัญชีผู้ดูแล</button>
+        <span id="addAdminStatus" class="form-note"></span>
+      </div>
+      <p class="form-note" style="margin-top:8px;">🔒 รหัสผ่านทุกบัญชีถูกเข้ารหัส (hash) ก่อนบันทึกลงชีต Admins ไม่ได้เก็บเป็นข้อความธรรมดา</p>
+    </div>
+
+    <div style="margin-top:34px;padding-top:22px;border-top:1px solid var(--line);">
+      <h2 class="form-title" style="margin-bottom:4px;">🔒 เกณฑ์การมอบเกียรติบัตร (สำหรับผู้ดูแลเท่านั้น)</h2>
+      <p class="form-desc">ข้อมูลนี้ไม่แสดงต่อนักเรียนหรือสาธารณะ — ใช้เป็นแนวทางในการจัดพิมพ์/มอบเกียรติบัตรให้ตรงกับป้ายระดับที่ระบบแสดงในกระดานสะสมแต้ม</p>
+      <div class="history-row" style="align-items:flex-start;">
+        <div class="history-thumb-placeholder">🎖️</div>
+        <div class="history-body">
+          <p class="history-meta"><span class="cert-badge cert-bronze">🎖️ ระดับทองแดง</span> — 1–50 แต้ม: มอบ<b>เกียรติบัตรออนไลน์</b>ของโรงเรียน</p>
+          <p class="history-meta"><span class="cert-badge cert-silver">🎖️ ระดับเงิน</span> — 51–99 แต้ม: มอบ<b>เกียรติบัตรแบบกระดาษ</b>ของโรงเรียน</p>
+          <p class="history-meta"><span class="cert-badge cert-gold">🎖️ ระดับทอง</span> — 100 แต้มขึ้นไป: มอบ<b>เกียรติบัตรใส่กรอบ</b> จากผู้บริหารหรือหัวหน้าฝ่าย</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="site-footer">จัดทำโดย นาย ปรีติ ดอกมะขาม</p>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img alt="รูปภาพขยาย" id="lightboxImg">
+  <div class="lightbox-spinner" aria-hidden="true"></div>
+  <div class="lightbox-error">⚠️ โหลดรูปไม่สำเร็จ แตะเพื่อปิด</div>
+</div>
+
+<div class="claim-modal" id="claimModal">
+  <div class="claim-modal-box">
+    <h3>ยืนยันการรับของคืน</h3>
+    <p>กรุณากรอกชื่อและเลขประจำตัวนักเรียนของผู้มารับของ เพื่อบันทึกเป็นหลักฐาน</p>
+    <div class="claim-error" id="claimError">⚠️ กรุณากรอกชื่อและเลขประจำตัวนักเรียนให้ครบ</div>
+    <div class="field">
+      <label class="req" for="claimStudentId">เลขประจำตัวนักเรียน</label>
+      <input type="text" id="claimStudentId" placeholder="เช่น 12345" inputmode="numeric" oninput="scheduleStudentLookup('claimStudentId','claimName','claimStudentId-status')">
+      <p class="student-lookup-status" id="claimStudentId-status"></p>
+    </div>
+    <div class="field" style="margin-bottom:0;">
+      <label class="req" for="claimName">ชื่อผู้มารับของ</label>
+      <input type="text" id="claimName" placeholder="เช่น ด.ช.สมชาย ใจดี">
+    </div>
+    <div class="claim-modal-actions">
+      <button class="claim-cancel-btn" onclick="closeClaimModal()">ยกเลิก</button>
+      <button class="claim-confirm-btn" id="claimConfirmBtn" onclick="confirmClaim()">ยืนยันรับของ</button>
+    </div>
+  </div>
+</div>
+
+<div class="claim-modal" id="adminLoginModal">
+  <div class="claim-modal-box">
+    <h3>เข้าสู่ระบบผู้ดูแล</h3>
+    <p>กรอกชื่อผู้ใช้และรหัสผ่านสำหรับผู้ดูแลระบบเพื่อจัดการข้อมูล</p>
+    <div class="claim-error" id="adminLoginError">⚠️ ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง</div>
+    <div class="field">
+      <label class="req" for="adminUsername">ชื่อผู้ใช้</label>
+      <input type="text" id="adminUsername" placeholder="เช่น admin" autocomplete="username" onkeydown="if(event.key==='Enter'){ event.preventDefault(); document.getElementById('adminPassword').focus(); }">
+    </div>
+    <div class="field" style="margin-bottom:0;">
+      <label class="req" for="adminPassword">รหัสผ่าน</label>
+      <div class="password-field-wrap">
+        <input type="password" id="adminPassword" placeholder="กรอกรหัสผ่าน" autocomplete="current-password" onkeydown="if(event.key==='Enter'){ event.preventDefault(); adminLogin(); }">
+        <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('adminPassword', this)" aria-label="แสดง/ซ่อนรหัสผ่าน">👁️</button>
+      </div>
+    </div>
+    <div class="claim-modal-actions">
+      <button class="claim-cancel-btn" onclick="closeAdminLogin()">ยกเลิก</button>
+      <button class="claim-confirm-btn" id="adminLoginBtn" onclick="adminLogin()">เข้าสู่ระบบ</button>
+    </div>
+  </div>
+</div>
+
+<div class="claim-modal" id="editModal">
+  <div class="claim-modal-box" style="max-width:560px;max-height:88vh;overflow-y:auto;">
+    <h3>แก้ไขข้อมูลรายการ</h3>
+    <p>ปรับปรุงรายละเอียดของชิ้นนี้ หรือเปลี่ยนสถานะได้ตามต้องการ</p>
+    <div class="claim-error" id="editError">⚠️ กรุณากรอกช่องที่มี * ให้ครบ</div>
+
+    <div class="field-row">
+      <div class="field">
+        <label class="req" for="edit-name">ชื่อของ</label>
+        <input type="text" id="edit-name">
+      </div>
+      <div class="field">
+        <label class="req" for="edit-cat">หมวดหมู่</label>
+        <select id="edit-cat" onchange="toggleEditAmountField()">
+          <option>กระเป๋านักเรียน</option>
+          <option>กระเป๋าตังค์</option>
+          <option>รองเท้า</option>
+          <option>เสื้อผ้า</option>
+          <option>แว่นตา</option>
+          <option>เครื่องเขียน / สมุด</option>
+          <option>หนังสือ</option>
+          <option>มือถือ / ไอแพด / คอมพิวเตอร์</option>
+          <option>อุปกรณ์อิเล็กทรอนิกส์อื่นๆ</option>
+          <option>เครื่องประดับมูลค่าสูง (ทอง/เพชร/ไข่มุกแท้)</option>
+          <option>เครื่องประดับมูลค่าต่ำ (สร้อย แหวน กำไล ต่างหู พระ นาฬิกา)</option>
+          <option>อุปกรณ์กีฬา</option>
+          <option>ของใช้ส่วนตัว</option>
+          <option>เงิน / เงินสด</option>
+          <option>อื่นๆ</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field" id="editAmountField" style="display:none;">
+      <label for="edit-amount">จำนวนเงินโดยประมาณ (บาท)</label>
+      <input type="text" id="edit-amount" inputmode="numeric">
+    </div>
+
+    <div class="field">
+      <label for="edit-desc">รายละเอียดเพิ่มเติม</label>
+      <textarea id="edit-desc"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="edit-image">รูปภาพ (แนบไฟล์ใหม่เพื่อเปลี่ยนรูปเดิม)</label>
+      <label class="image-drop" for="edit-image">
+        <input type="file" id="edit-image" accept="image/*" onchange="handleEditImageSelect(event)">
+        <span class="image-drop-label" id="editImageDropText">แตะเพื่อ<b>เปลี่ยนรูปภาพ</b></span>
+      </label>
+      <div id="editPreviewWrap"></div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label class="req" for="edit-loc">จุดที่เก็บได้</label>
+        <input type="text" id="edit-loc">
+      </div>
+      <div class="field">
+        <label class="req" for="edit-date">วันที่เก็บได้</label>
+        <input type="date" id="edit-date">
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="edit-studentid">เลขประจำตัวนักเรียนผู้เก็บได้</label>
+        <input type="text" id="edit-studentid" inputmode="numeric" oninput="scheduleStudentLookup('edit-studentid','edit-finder','edit-studentid-status')">
+        <p class="student-lookup-status" id="edit-studentid-status"></p>
+      </div>
+      <div class="field">
+        <label for="edit-finder">ผู้เก็บได้</label>
+        <input type="text" id="edit-finder">
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="edit-contact">ติดต่อรับคืนได้ที่</label>
+        <input type="text" id="edit-contact">
+      </div>
+      <div class="field">
+        <label for="edit-findercontact">ช่องทางติดต่อผู้เก็บได้</label>
+        <input type="text" id="edit-findercontact">
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="req" for="edit-status">สถานะ</label>
+      <select id="edit-status" onchange="toggleEditClaimFields()">
+        <option value="pending">รอตรวจสอบ</option>
+        <option value="unclaimed">ยังไม่มีเจ้าของ</option>
+        <option value="claimed">รับคืนแล้ว</option>
+        <option value="rejected">ปฏิเสธแล้ว</option>
+      </select>
+    </div>
+
+    <div id="editClaimFields" style="display:none;">
+      <div class="field-row">
+        <div class="field">
+          <label for="edit-claimedstudentid">รหัสนักเรียนผู้มารับ</label>
+          <input type="text" id="edit-claimedstudentid" inputmode="numeric" oninput="scheduleStudentLookup('edit-claimedstudentid','edit-claimedname','edit-claimedstudentid-status')">
+          <p class="student-lookup-status" id="edit-claimedstudentid-status"></p>
+        </div>
+        <div class="field">
+          <label for="edit-claimedname">ชื่อผู้มารับคืน</label>
+          <input type="text" id="edit-claimedname">
+        </div>
+      </div>
+    </div>
+
+    <div class="claim-modal-actions">
+      <button class="claim-cancel-btn" onclick="closeEditModal()">ยกเลิก</button>
+      <button class="claim-confirm-btn" id="editSaveBtn" onclick="saveEditItem()">บันทึกการแก้ไข</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ⚠️ วาง Web App URL จาก Google Apps Script ที่ deploy แล้วตรงนี้
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwGsshMzuyVJ0H4N-kAMQICMdwJKX-cHcRyUkOVdOJBh7UUmICFpEfL8MzZWIv2zpFu/exec";
+
+let allItems = [];
+let selectedImageData = null;
+let currentMode = 'browse';
+let isAdmin = false;
+let adminToken = null;
+let adminDisplayName = '';
+let currentHistoryRows = [];
+let currentLeaderboardRows = [];
+let selectedAdminKeys = new Set();
+let studentLookupDebounce = {};
+
+// ---------- ความเร็ว: แคชข้อมูลจาก Apps Script ----------
+// แสดงข้อมูลเดิมทันทีที่สลับแท็บ แล้วค่อยดึงข้อมูลใหม่เบื้องหลัง
+const CACHE_TTL = 30000; // ภายใน 30 วินาทีจะไม่ดึงข้อมูลซ้ำ
+const PERSIST_ACTIONS = ['list', 'leaderboard']; // adminList ไม่เก็บลงเครื่อง เพราะมีข้อมูลส่วนตัว/จำนวนเงิน
+const memCache = {};
+const inflight = {};
+// ผูกแคชกับ URL ของ backend — ถ้าเปลี่ยนไปใช้ Apps Script ตัวใหม่ จะไม่เอาข้อมูลของตัวเก่ามาแสดง
+const CACHE_PREFIX = 'lf_cache_' + APPS_SCRIPT_URL.slice(-16) + '_';
+
+function readCache(action){
+  if(memCache[action]) return memCache[action];
+  if(PERSIST_ACTIONS.indexOf(action) === -1) return null;
+  try{
+    const raw = localStorage.getItem(CACHE_PREFIX + action);
+    if(raw){
+      const c = JSON.parse(raw);
+      if(c && c.data){ memCache[action] = c; return c; }
+    }
+  }catch(e){}
+  return null;
+}
+
+function writeCache(action, data){
+  const c = { t: Date.now(), data };
+  memCache[action] = c;
+  if(PERSIST_ACTIONS.indexOf(action) === -1) return;
+  try{ localStorage.setItem(CACHE_PREFIX + action, JSON.stringify(c)); }catch(e){}
+}
+
+function invalidateCache(){
+  Object.keys(memCache).forEach(k => delete memCache[k]);
+  PERSIST_ACTIONS.forEach(a => { try{ localStorage.removeItem(CACHE_PREFIX + a); }catch(e){} });
+}
+
+function isFresh(cached){
+  return cached && (Date.now() - cached.t) < CACHE_TTL;
+}
+
+// ดึงข้อมูลแบบ GET; ถ้ามีคำขอเดิมกำลังวิ่งอยู่จะใช้คำขอนั้นร่วมกัน ไม่ยิงซ้ำ
+function fetchAction(action){
+  if(inflight[action]) return inflight[action];
+  inflight[action] = (async () => {
+    try{
+      const res = await fetch(APPS_SCRIPT_URL + '?action=' + action);
+      const json = await res.json();
+      if(!json.ok) throw new Error(json.error || 'load failed');
+      writeCache(action, json);
+      return json;
+    }finally{
+      delete inflight[action];
+    }
+  })();
+  return inflight[action];
+}
+
+function debounce(fn, wait){
+  let t = null;
+  return function(){
+    const args = arguments;
+    clearTimeout(t);
+    t = setTimeout(() => fn.apply(null, args), wait);
+  };
+}
+
+const PAGE_SIZE = 24;
+let gridLimit = PAGE_SIZE;
+
+function onBrowseFilterChange(){
+  gridLimit = PAGE_SIZE;
+  renderGrid();
+}
+const onBrowseSearchInput = debounce(onBrowseFilterChange, 200);
+const onHistorySearchInput = debounce(() => renderHistory(), 200);
+const onAdminSearchInput = debounce(() => renderAdminList(), 200);
+
+function showMoreItems(){
+  gridLimit += PAGE_SIZE;
+  renderGrid();
+}
+
+// เรียกเมื่อพิมพ์เลขประจำตัวนักเรียนในช่องใดก็ได้ในระบบ — หน่วงเวลาสั้นๆ ก่อนค้นหาจริง (debounce)
+function scheduleStudentLookup(studentIdElId, nameElId, statusElId){
+  clearTimeout(studentLookupDebounce[studentIdElId]);
+  studentLookupDebounce[studentIdElId] = setTimeout(() => {
+    lookupStudentAndFill(studentIdElId, nameElId, statusElId);
+  }, 500);
+}
+
+// ดึงชื่อนักเรียนจากรายชื่ออ้างอิงมาเติมอัตโนมัติ เพื่อป้องกันการพิมพ์ชื่อผิด/ไม่ตรงกับเลขประจำตัว
+// (สาเหตุหลักของแต้มความดี/เกียรติบัตรคลาดเคลื่อน) — ถ้าไม่พบเลขนี้ ยังกรอกชื่อเองได้ตามปกติ
+async function lookupStudentAndFill(studentIdElId, nameElId, statusElId){
+  const sidEl = document.getElementById(studentIdElId);
+  const nameEl = document.getElementById(nameElId);
+  const statusEl = document.getElementById(statusElId);
+  if(!sidEl || !statusEl) return;
+
+  const sid = sidEl.value.trim();
+  if(!sid){
+    statusEl.textContent = '';
+    statusEl.className = 'student-lookup-status';
+    return;
+  }
+  if(!APPS_SCRIPT_URL || APPS_SCRIPT_URL.indexOf('http') !== 0) return;
+
+  statusEl.textContent = '🔎 กำลังค้นหา...';
+  statusEl.className = 'student-lookup-status show searching';
+
+  try{
+    const res = await fetch(APPS_SCRIPT_URL + '?action=lookupStudent&studentId=' + encodeURIComponent(sid));
+    const json = await res.json();
+    if(json.ok && json.student){
+      if(nameEl){
+        nameEl.value = json.student.name || '';
+        nameEl.classList.remove('lookup-filled');
+        void nameEl.offsetWidth; // บังคับ reflow เพื่อให้ animation เล่นซ้ำได้ทุกครั้ง
+        nameEl.classList.add('lookup-filled');
+      }
+      statusEl.textContent = `✅ ${json.student.name || ''}${json.student.room ? ' (' + json.student.room + ')' : ''}`;
+      statusEl.className = 'student-lookup-status show found';
+    } else {
+      statusEl.textContent = '⚠️ ไม่พบเลขประจำตัวนี้ในระบบนักเรียน กรอกชื่อได้ตามปกติ';
+      statusEl.className = 'student-lookup-status show notfound';
+    }
+  }catch(e){
+    statusEl.textContent = '';
+    statusEl.className = 'student-lookup-status';
+  }
+}
+
+// เรียก action ที่ต้องใช้สิทธิ์ผู้ดูแลผ่าน endpoint เดียวกันนี้เสมอ — แนบ token แนบอัตโนมัติ
+// ถ้าเซสชันหมดอายุ/ไม่ถูกต้อง (unauthorized) จะบังคับออกจากระบบผู้ดูแลและแจ้งเตือนให้ล็อกอินใหม่
+async function adminFetch(body){
+  const res = await fetch(APPS_SCRIPT_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(Object.assign({}, body, { token: adminToken }))
+  });
+  const json = await res.json();
+  if(json.ok) invalidateCache(); // ข้อมูลเปลี่ยนแล้ว → ล้างแคชเพื่อให้ครั้งต่อไปโหลดของใหม่
+  if(!json.ok && /unauthorized/i.test(json.error || '')){
+    forceAdminLogout();
+    alert('⚠️ เซสชันผู้ดูแลหมดอายุหรือไม่ถูกต้อง กรุณาเข้าสู่ระบบผู้ดูแลใหม่อีกครั้ง');
+  }
+  return json;
+}
+
+function switchMode(mode){
+  if(mode === 'admin' && !isAdmin){ mode = 'browse'; }
+  if(mode === 'history' && !isAdmin){ mode = 'browse'; }
+  currentMode = mode;
+  document.getElementById('reportPanel').style.display = mode === 'report' ? 'block' : 'none';
+  document.getElementById('browsePanel').style.display = mode === 'browse' ? 'block' : 'none';
+  document.getElementById('pointsPanel').style.display = mode === 'points' ? 'block' : 'none';
+  document.getElementById('historyPanel').style.display = mode === 'history' ? 'block' : 'none';
+  document.getElementById('adminPanel').style.display = mode === 'admin' ? 'block' : 'none';
+  document.getElementById('tabReportBtn').classList.toggle('active', mode === 'report');
+  document.getElementById('tabBrowseBtn').classList.toggle('active', mode === 'browse');
+  document.getElementById('tabPointsBtn').classList.toggle('active', mode === 'points');
+  document.getElementById('tabHistoryBtn').classList.toggle('active', mode === 'history');
+  document.getElementById('tabAdminBtn').classList.toggle('active', mode === 'admin');
+  if(mode === 'browse') loadItems();
+  if(mode === 'points') loadLeaderboard();
+  if(mode === 'history') loadItems();
+  if(mode === 'admin'){
+    loadItems();
+    loadAdminPoints();
+    const label = document.getElementById('adminCurrentUserLabel');
+    if(label) label.textContent = adminDisplayName || '-';
+  }
+}
+
+function togglePasswordVisibility(inputId, btn){
+  const input = document.getElementById(inputId);
+  if(!input) return;
+  const isHidden = input.type === 'password';
+  input.type = isHidden ? 'text' : 'password';
+  btn.textContent = isHidden ? '🙈' : '👁️';
+}
+
+function openAdminLogin(){
+  document.getElementById('adminUsername').value = '';
+  document.getElementById('adminPassword').value = '';
+  document.getElementById('adminLoginError').classList.remove('show');
+  document.getElementById('adminLoginModal').classList.add('show');
+  setTimeout(() => document.getElementById('adminUsername').focus(), 50);
+}
+
+function closeAdminLogin(){
+  document.getElementById('adminLoginModal').classList.remove('show');
+}
+
+async function adminLogin(){
+  const username = document.getElementById('adminUsername').value.trim();
+  const password = document.getElementById('adminPassword').value;
+  const errorEl = document.getElementById('adminLoginError');
+  const btn = document.getElementById('adminLoginBtn');
+
+  if(!username || !password){
+    errorEl.textContent = '⚠️ กรุณากรอกชื่อผู้ใช้และรหัสผ่าน';
+    errorEl.classList.add('show');
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'กำลังเข้าสู่ระบบ...';
+  errorEl.classList.remove('show');
+
+  try{
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'adminLogin', username: username, password: password })
+    });
+    const json = await res.json();
+    if(!json.ok) throw new Error(json.error || 'login failed');
+
+    isAdmin = true;
+    adminToken = json.token;
+    adminDisplayName = json.displayName || username;
+    document.getElementById('tabAdminBtn').style.display = 'inline-flex';
+    document.getElementById('tabHistoryBtn').style.display = 'inline-flex';
+    closeAdminLogin();
+    switchMode('admin');
+  }catch(e){
+    errorEl.textContent = '⚠️ ' + (e.message || 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง').replace(/^unauthorized:\s*/i, '');
+    errorEl.classList.add('show');
+  }finally{
+    btn.disabled = false;
+    btn.textContent = 'เข้าสู่ระบบ';
+  }
+}
+
+function logoutAdmin(){
+  if(adminToken){
+    // แจ้ง backend ให้ยกเลิกเซสชันด้วย (ไม่ต้องรอผลลัพธ์)
+    fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'adminLogout', token: adminToken })
+    }).catch(() => {});
+  }
+  forceAdminLogout();
+  switchMode('browse');
+}
+
+// เหมือน logoutAdmin() แต่ไม่ยิงคำขอออกจากระบบไปที่ backend (ใช้ตอนเซสชันหมดอายุไปแล้วเอง)
+function forceAdminLogout(){
+  isAdmin = false;
+  adminToken = null;
+  adminDisplayName = '';
+  document.getElementById('tabAdminBtn').style.display = 'none';
+  document.getElementById('tabHistoryBtn').style.display = 'none';
+  if(currentMode === 'admin' || currentMode === 'history'){
+    switchMode('browse');
+  }
+}
+
+function escapeHtml(str){
+  const div = document.createElement('div');
+  div.textContent = str || '';
+  return div.innerHTML;
+}
+
+function formatDateThai(dateStr){
+  if(!dateStr) return '';
+  try{
+    let d;
+    if(typeof dateStr === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(dateStr)){
+      // ค่าจากฟอร์ม (input type=date) เช่น "2024-01-15" ยังไม่มีเวลาแนบมา
+      d = new Date(dateStr + 'T00:00:00');
+    } else {
+      // ค่าที่โหลดกลับมาจาก Google Sheets มักเป็น ISO string เต็มรูปแบบอยู่แล้ว
+      d = new Date(dateStr);
+    }
+    if(isNaN(d.getTime())) return String(dateStr);
+    return d.toLocaleDateString('th-TH', { day:'numeric', month:'short', year:'numeric' });
+  }catch(e){ return String(dateStr); }
+}
+
+function formatDateTimeThai(value){
+  if(!value) return '';
+  try{
+    const d = new Date(value);
+    if(isNaN(d.getTime())) return String(value);
+    return d.toLocaleString('th-TH', { day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
+  }catch(e){ return String(value); }
+}
+
+function compressImage(file, maxDim, quality){
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.width, h = img.height;
+        if(w > h && w > maxDim){ h = Math.round(h * maxDim / w); w = maxDim; }
+        else if(h > maxDim){ w = Math.round(w * maxDim / h); h = maxDim; }
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = () => reject(new Error('อ่านรูปภาพไม่สำเร็จ'));
+      img.src = e.target.result;
+    };
+    reader.onerror = () => reject(new Error('อ่านไฟล์ไม่สำเร็จ'));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function handleImageSelect(event){
+  const file = event.target.files[0];
+  const previewWrap = document.getElementById('previewWrap');
+  const dropText = document.getElementById('imageDropText');
+  if(!file) return;
+  if(!file.type.startsWith('image/')){
+    alert('กรุณาเลือกไฟล์รูปภาพเท่านั้น');
+    event.target.value = '';
+    return;
+  }
+  dropText.innerHTML = 'กำลังประมวลผลรูปภาพ...';
+  try{
+    let dataUrl = await compressImage(file, 900, 0.72);
+    if(dataUrl.length > 1400000){
+      dataUrl = await compressImage(file, 640, 0.6);
+    }
+    selectedImageData = dataUrl;
+    previewWrap.innerHTML = `
+      <div class="preview-wrap">
+        <img src="${dataUrl}" class="preview-img" alt="ตัวอย่างรูปภาพ">
+        <button type="button" class="remove-img-btn" onclick="removeImage()" aria-label="ลบรูปภาพ">✕</button>
+      </div>
+      <div class="compress-note">แนบรูปแล้ว ✓</div>
+    `;
+    dropText.innerHTML = 'แตะเพื่อ<b>เปลี่ยนรูปภาพ</b>';
+  }catch(e){
+    alert('เพิ่มรูปภาพไม่สำเร็จ ลองใหม่อีกครั้ง');
+    dropText.innerHTML = 'แตะเพื่อ<b>เลือกรูปภาพ</b> หรือถ่ายรูป';
+  }
+}
+
+function removeImage(){
+  selectedImageData = null;
+  document.getElementById('previewWrap').innerHTML = '';
+  document.getElementById('f-image').value = '';
+  document.getElementById('imageDropText').innerHTML = 'แตะเพื่อ<b>เลือกรูปภาพ</b> หรือถ่ายรูป';
+}
+
+const MONEY_CATEGORY = 'เงิน / เงินสด';
+
+const CATEGORY_POINTS = {
+  'กระเป๋านักเรียน': 30,
+  'กระเป๋าตังค์': 50,
+  'รองเท้า': 10,
+  'เสื้อผ้า': 10,
+  'แว่นตา': 30,
+  'เครื่องเขียน / สมุด': 10,
+  'หนังสือ': 10,
+  'มือถือ / ไอแพด / คอมพิวเตอร์': 50,
+  'อุปกรณ์อิเล็กทรอนิกส์อื่นๆ': 10,
+  'เครื่องประดับมูลค่าสูง (ทอง/เพชร/ไข่มุกแท้)': 100,
+  'เครื่องประดับมูลค่าต่ำ (สร้อย แหวน กำไล ต่างหู พระ นาฬิกา)': 30,
+  'อุปกรณ์กีฬา': 10,
+  'ของใช้ส่วนตัว': 10,
+  'อื่นๆ': 10
+  // หมายเหตุ: หมวด "เงิน / เงินสด" ไม่ได้อยู่ในตารางนี้ เพราะแต้มขึ้นอยู่กับจำนวนเงิน — ดู moneyPoints()
+};
+
+// แต้มความดีของหมวด "เงิน / เงินสด" อิงตามจำนวนเงินที่พบ (บาท)
+function moneyPoints(amount){
+  const amt = Number(amount) || 0;
+  if(amt <= 20) return 10;   // 1-20 บาท
+  if(amt <= 50) return 20;   // 21-50 บาท
+  if(amt <= 100) return 30;  // 51-100 บาท
+  if(amt <= 500) return 40;  // 101-500 บาท
+  if(amt <= 1000) return 60; // 501-1000 บาท
+  return 100;                // มากกว่า 1000 บาท
+}
+
+function pointsForCategory(category, amount){
+  if(category === MONEY_CATEGORY) return moneyPoints(amount);
+  return CATEGORY_POINTS.hasOwnProperty(category) ? CATEGORY_POINTS[category] : 10;
+}
+
+function updatePointsPreview(){
+  const category = document.getElementById('f-cat').value;
+  const preview = document.getElementById('pointsPreview');
+
+  if(!category){
+    preview.textContent = '';
+    preview.classList.remove('show');
+    return;
+  }
+
+  if(category === MONEY_CATEGORY){
+    const amount = document.getElementById('f-amount').value.trim();
+    if(!amount){
+      preview.textContent = '🏅 กรอกจำนวนเงินโดยประมาณด้านล่าง เพื่อดูแต้มความดีที่จะได้รับ';
+      preview.classList.add('show');
+      return;
+    }
+    preview.textContent = `🏅 คุณจะได้รับ ${pointsForCategory(category, amount)} แต้มความดี เมื่อผู้ดูแลอนุมัติรายการนี้ (ตามจำนวนเงินที่ระบุ ต้องกรอกเลขประจำตัวนักเรียนด้วย)`;
+    preview.classList.add('show');
+    return;
+  }
+
+  preview.textContent = `🏅 คุณจะได้รับ ${pointsForCategory(category)} แต้มความดี เมื่อผู้ดูแลอนุมัติรายการนี้ (ต้องกรอกเลขประจำตัวนักเรียนด้านล่างด้วย)`;
+  preview.classList.add('show');
+}
+
+function toggleAmountField(){
+  const category = document.getElementById('f-cat').value;
+  const isMoney = category === MONEY_CATEGORY;
+  document.getElementById('amountField').style.display = isMoney ? 'block' : 'none';
+  document.getElementById('imageMoneyNote').style.display = isMoney ? 'block' : 'none';
+  updatePointsPreview();
+}
+
+// ---------- รูปภาพ: แสดงโครงกระพริบระหว่างโหลด และข้อความเมื่อโหลดไม่สำเร็จ ----------
+function photoHtml(it, imgClass){
+  const frameClass = imgClass === 'item-photo' ? 'photo-frame-card' : 'photo-frame-thumb';
+  return `
+    <div class="photo-frame ${frameClass}">
+      <img src="${escapeHtml(it.imageData)}" class="${imgClass}" loading="lazy" decoding="async"
+        alt="รูปของ ${escapeHtml(it.itemName)}"
+        onload="onPhotoLoad(this)" onerror="onPhotoError(this)" onclick="openLightbox(this.src)">
+      <button type="button" class="photo-fallback" onclick="retryPhoto(this, event)" aria-label="โหลดรูปไม่สำเร็จ แตะเพื่อลองใหม่">
+        <span class="photo-fallback-icon">🖼️</span>
+        <span class="photo-fallback-text">โหลดรูปไม่สำเร็จ<br><b>แตะเพื่อลองใหม่</b></span>
+      </button>
+    </div>`;
+}
+
+function onPhotoLoad(img){
+  const frame = img.parentNode;
+  frame.classList.remove('is-error');
+  frame.classList.add('is-loaded');
+}
+
+function onPhotoError(img){
+  const frame = img.parentNode;
+  frame.classList.remove('is-loaded');
+  // Google Drive บางครั้งปฏิเสธเมื่อขอรูปพร้อมกันหลายรูป → ลองใหม่อัตโนมัติ 1 ครั้งก่อนขึ้นข้อความ
+  if(!img.dataset.autoRetried){
+    img.dataset.autoRetried = '1';
+    setTimeout(() => reloadPhoto(img), 1200 + Math.random() * 1500);
+    return;
+  }
+  frame.classList.add('is-error');
+}
+
+// ต่อท้าย query เพื่อบังคับให้เบราว์เซอร์โหลดใหม่ (ใช้ไม่ได้กับรูปแบบ data:)
+function reloadPhoto(img){
+  const src = img.getAttribute('src').replace(/([?&])_r=\d+/, '');
+  img.src = src.indexOf('data:') === 0 ? src : src + (src.indexOf('?') === -1 ? '?' : '&') + '_r=' + Date.now();
+}
+
+function retryPhoto(btn, event){
+  event.stopPropagation();
+  const frame = btn.parentNode;
+  frame.classList.remove('is-error');
+  reloadPhoto(frame.querySelector('img'));
+}
+
+function openLightbox(src){
+  const box = document.getElementById('lightbox');
+  const img = document.getElementById('lightboxImg');
+  box.classList.remove('is-error');
+  box.classList.add('is-loading');
+  img.onload = () => box.classList.remove('is-loading');
+  img.onerror = () => { box.classList.remove('is-loading'); box.classList.add('is-error'); };
+  img.src = src;
+  box.classList.add('show');
+}
+function closeLightbox(){
+  const box = document.getElementById('lightbox');
+  const img = document.getElementById('lightboxImg');
+  img.onload = null;
+  img.onerror = null;
+  box.classList.remove('show', 'is-loading', 'is-error');
+  img.removeAttribute('src');
+}
+
+async function loadItems(){
+  const loadingMsg = document.getElementById('loadingMsg');
+  const grid = document.getElementById('grid');
+  const historyLoading = document.getElementById('historyLoading');
+  const historyList = document.getElementById('historyList');
+  const adminLoading = document.getElementById('adminLoading');
+  const adminList = document.getElementById('adminList');
+  const mode = currentMode;
+  const isHistory = mode === 'history';
+  const isAdminMode = mode === 'admin';
+  const listAction = (isAdminMode || isHistory) ? 'adminList' : 'list';
+
+  // มีข้อมูลในแคช → แสดงทันที ไม่ต้องรอ
+  const cached = readCache(listAction);
+  if(cached){
+    loadingMsg.style.display = 'none';
+    historyLoading.style.display = 'none';
+    adminLoading.style.display = 'none';
+    applyItems(cached.data, mode);
+    if(isFresh(cached)) return;
+  } else if(isHistory){
+    historyLoading.style.display = 'block';
+    historyList.innerHTML = '';
+    document.getElementById('historyEmpty').style.display = 'none';
+  } else if(isAdminMode){
+    adminLoading.style.display = 'block';
+    adminList.innerHTML = '';
+    document.getElementById('adminEmpty').style.display = 'none';
+  } else {
+    loadingMsg.style.display = 'block';
+    grid.innerHTML = '';
+  }
+
+  if(!APPS_SCRIPT_URL || APPS_SCRIPT_URL.indexOf('http') !== 0){
+    loadingMsg.style.display = 'none';
+    historyLoading.style.display = 'none';
+    adminLoading.style.display = 'none';
+    const msg = '<div class="empty-note">⚠️ ยังไม่ได้ตั้งค่า APPS_SCRIPT_URL ในไฟล์ — ดูวิธีตั้งค่าในคำแนะนำที่ให้มาพร้อมไฟล์นี้</div>';
+    if(isHistory) historyList.innerHTML = msg; else if(isAdminMode) adminList.innerHTML = msg; else grid.innerHTML = msg;
+    return;
+  }
+
+  try{
+    const json = await fetchAction(listAction);
+    // ถ้าผู้ใช้สลับแท็บไปแล้วระหว่างรอ ไม่ต้อง render ทับ
+    if(currentMode !== mode) return;
+    applyItems(json, mode);
+  }catch(e){
+    if(cached || currentMode !== mode) return; // มีข้อมูลเดิมแสดงอยู่แล้ว ไม่ต้องขึ้น error
+    const msg = isHistory
+      ? '<div class="empty-note">⚠️ โหลดประวัติไม่สำเร็จ ตรวจสอบการเชื่อมต่อ Google Sheet แล้วลองรีเฟรชอีกครั้ง</div>'
+      : '<div class="empty-note">⚠️ โหลดรายการไม่สำเร็จ ตรวจสอบการเชื่อมต่อ Google Sheet แล้วลองรีเฟรชอีกครั้ง</div>';
+    if(isHistory) historyList.innerHTML = msg; else if(isAdminMode) adminList.innerHTML = msg; else grid.innerHTML = msg;
+  }finally{
+    loadingMsg.style.display = 'none';
+    historyLoading.style.display = 'none';
+    adminLoading.style.display = 'none';
+  }
+}
+
+function applyItems(json, mode){
+  const isHistory = mode === 'history';
+  const isAdminMode = mode === 'admin';
+  allItems = (json.items || []).map(row => ({
+      _key: row.id,
+      itemName: row.itemName,
+      category: row.category,
+      description: row.description,
+      locationFound: row.locationFound,
+      dateFound: row.dateFound,
+      finder: row.finder,
+      studentId: row.studentId,
+      contact: row.contact,
+      finderContact: row.finderContact,
+      amount: row.amount,
+      status: row.status || 'unclaimed',
+      timestamp: Number(row.timestamp) || 0,
+      claimedAt: row.claimedAt,
+      claimedByName: row.claimedByName,
+      claimedByStudentId: row.claimedByStudentId,
+      imageData: row.imageUrl || null
+    })).sort((a,b) => (b.timestamp||0) - (a.timestamp||0));
+  if(isHistory) renderHistory(); else if(isAdminMode){ renderAdminList(); renderPendingList(); } else renderGrid();
+}
+
+function renderHistory(){
+  const search = document.getElementById('historySearchBox').value.trim().toLowerCase();
+  const countEl = document.getElementById('historyCount');
+  const listEl = document.getElementById('historyList');
+  const emptyEl = document.getElementById('historyEmpty');
+
+  let claimed = allItems.filter(it => (it.status || 'unclaimed') === 'claimed');
+
+  if(search){
+    claimed = claimed.filter(it => {
+      const hay = [it.itemName, it.claimedByName, it.claimedByStudentId, it.locationFound, it.category].join(' ').toLowerCase();
+      return hay.includes(search);
+    });
+  }
+
+  claimed.sort((a,b) => {
+    const ta = a.claimedAt ? new Date(a.claimedAt).getTime() : 0;
+    const tb = b.claimedAt ? new Date(b.claimedAt).getTime() : 0;
+    if(tb !== ta) return tb - ta;
+    return (b.timestamp||0) - (a.timestamp||0);
+  });
+
+  countEl.textContent = `พบ ${claimed.length} รายการ`;
+  currentHistoryRows = claimed;
+
+  if(claimed.length === 0){
+    listEl.innerHTML = '';
+    emptyEl.style.display = 'block';
+    return;
+  }
+  emptyEl.style.display = 'none';
+
+  listEl.innerHTML = claimed.map(it => `
+    <div class="history-row">
+      ${it.imageData
+        ? photoHtml(it, 'history-thumb')
+        : `<div class="history-thumb-placeholder">📦</div>`}
+      <div class="history-body">
+        <p class="history-item-name">${escapeHtml(it.itemName)}</p>
+        <p class="history-meta">🙋 รับคืนโดย: <b>${escapeHtml(it.claimedByName || '-')}</b>${it.claimedByStudentId ? ` (รหัส ${escapeHtml(String(it.claimedByStudentId))})` : ''}</p>
+        <p class="history-meta">📍 พบที่: <b>${escapeHtml(it.locationFound || '-')}</b></p>
+      </div>
+      <span class="history-when">${formatDateTimeThai(it.claimedAt) || '-'}</span>
+    </div>
+  `).join('');
+}
+
+function renderGrid(){
+  const search = document.getElementById('searchBox').value.trim().toLowerCase();
+  const cat = document.getElementById('filterCat').value;
+
+  let filtered = allItems.filter(it => {
+    if(cat && it.category !== cat) return false;
+    if(search){
+      const hay = [it.itemName, it.description, it.locationFound, it.category].join(' ').toLowerCase();
+      if(!hay.includes(search)) return false;
+    }
+    return true;
+  });
+
+  const grid = document.getElementById('grid');
+  const emptyMsg = document.getElementById('emptyMsg');
+  const resultCount = document.getElementById('resultCount');
+
+  const loadMoreWrap = document.getElementById('loadMoreWrap');
+
+  resultCount.textContent = `พบ ${filtered.length} รายการ`;
+
+  if(filtered.length === 0){
+    grid.innerHTML = '';
+    loadMoreWrap.innerHTML = '';
+    emptyMsg.style.display = 'block';
+    return;
+  }
+  emptyMsg.style.display = 'none';
+
+  // แสดงทีละหน้า เพื่อไม่ให้ต้องสร้างการ์ดและโหลดรูปทั้งหมดพร้อมกัน
+  const remaining = filtered.length - gridLimit;
+  loadMoreWrap.innerHTML = remaining > 0
+    ? `<button type="button" class="load-more-btn" onclick="showMoreItems()">แสดงเพิ่ม (อีก ${remaining} รายการ)</button>`
+    : '';
+
+  grid.innerHTML = filtered.slice(0, gridLimit).map(it => {
+    const isClaimed = (it.status || 'unclaimed') === 'claimed';
+    const isMoney = it.category === MONEY_CATEGORY;
+    return `
+      <div class="item-card">
+        ${it.imageData
+          ? photoHtml(it, 'item-photo')
+          : (isMoney ? `<div class="item-photo money-hidden">🔒 ปิดรูปภาพไว้เพื่อยืนยันตัวเจ้าของ</div>` : '')}
+        <div class="item-body">
+          <span class="item-cat">${escapeHtml(it.category || 'อื่นๆ')}</span>
+          <h3 class="item-name">${escapeHtml(it.itemName)}</h3>
+          ${isMoney ? `<p class="item-desc">🔒 จำนวนเงินไม่แสดงต่อสาธารณะ กรุณาติดต่อผู้เก็บหรือผู้ดูแลเพื่อยืนยันจำนวนที่ถูกต้อง</p>` : ''}
+          ${it.description ? `<p class="item-desc">${escapeHtml(it.description)}</p>` : ''}
+          <p class="item-meta">📍 พบที่: <b>${escapeHtml(it.locationFound)}</b></p>
+          <p class="item-meta">📅 วันที่: <b>${formatDateThai(it.dateFound)}</b></p>
+          ${it.finder ? `<p class="item-meta">🙋 ผู้เก็บได้: <b>${escapeHtml(it.finder)}</b>${it.studentId ? ` (รหัส ${escapeHtml(it.studentId)})` : ''}</p>` : ''}
+          ${it.finderContact ? `<p class="item-meta">📱 ช่องทางติดต่อผู้เก็บ: <b>${escapeHtml(it.finderContact)}</b></p>` : ''}
+          ${it.contact ? `<p class="item-meta">📞 ติดต่อรับที่: <b>${escapeHtml(it.contact)}</b></p>` : ''}
+          <div class="item-footer">
+            <span class="status-chip ${isClaimed ? 'status-claimed' : 'status-unclaimed'}">
+              ${isClaimed ? 'รับคืนแล้ว' : 'ยังไม่มีเจ้าของ'}
+            </span>
+            ${!isClaimed ? `<button class="claim-btn" onclick="openClaimModal('${it._key}')">นี่ของฉัน ✓</button>` : ''}
+          </div>
+          ${isClaimed && it.claimedByName ? `<p class="claimed-by">รับคืนโดย ${escapeHtml(it.claimedByName)}${it.claimedByStudentId ? ` (รหัส ${escapeHtml(String(it.claimedByStudentId))})` : ''}</p>` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderAdminList(){
+  const search = document.getElementById('adminSearchBox').value.trim().toLowerCase();
+  const listEl = document.getElementById('adminList');
+  const emptyEl = document.getElementById('adminEmpty');
+  const countEl = document.getElementById('adminCount');
+
+  let items = allItems.filter(it => (it.status || 'unclaimed') !== 'pending')
+    .sort((a,b) => (b.timestamp||0) - (a.timestamp||0));
+  if(search){
+    items = items.filter(it => {
+      const hay = [it.itemName, it.description, it.locationFound, it.category, it.claimedByName].join(' ').toLowerCase();
+      return hay.includes(search);
+    });
+  }
+
+  countEl.textContent = `ทั้งหมด ${items.length} รายการ`;
+
+  // เอารายการที่ถูกกรองออกไปแล้ว (เช่น จากการค้นหา) ออกจากรายการที่เลือกไว้ด้วย
+  const visibleKeys = new Set(items.map(it => it._key));
+  Array.from(selectedAdminKeys).forEach(k => { if(!visibleKeys.has(k)) selectedAdminKeys.delete(k); });
+
+  if(items.length === 0){
+    listEl.innerHTML = '';
+    emptyEl.style.display = 'block';
+    updateAdminBulkToolbar();
+    return;
+  }
+  emptyEl.style.display = 'none';
+
+  listEl.innerHTML = items.map(it => {
+    const status = it.status || 'unclaimed';
+    const isClaimed = status === 'claimed';
+    const isRejected = status === 'rejected';
+    const statusLabel = isClaimed ? 'รับคืนแล้ว' : isRejected ? 'ปฏิเสธแล้ว' : 'ยังไม่มีเจ้าของ';
+    const checked = selectedAdminKeys.has(it._key) ? 'checked' : '';
+    return `
+      <div class="history-row">
+        <input type="checkbox" class="admin-row-checkbox" data-key="${it._key}" ${checked} onchange="toggleAdminSelect('${it._key}', this.checked)">
+        ${it.imageData
+          ? photoHtml(it, 'history-thumb')
+          : `<div class="history-thumb-placeholder">📦</div>`}
+        <div class="history-body">
+          <p class="history-item-name">${escapeHtml(it.itemName)}</p>
+          <p class="history-meta">📍 <b>${escapeHtml(it.locationFound || '-')}</b> · 📅 ${formatDateThai(it.dateFound)}</p>
+          <p class="history-meta">สถานะ: <b>${statusLabel}</b>${isClaimed && it.claimedByName ? ` — รับคืนโดย ${escapeHtml(it.claimedByName)}` : ''}</p>
+          ${it.category === MONEY_CATEGORY && it.amount ? `<p class="history-meta">💰 จำนวนเงิน: <b>${escapeHtml(String(it.amount))} บาท</b></p>` : ''}
+        </div>
+        <div class="admin-row-actions">
+          ${isRejected ? `<button class="claim-btn" style="border-color:var(--success);color:var(--success);" onclick="approveItemAdmin('${it._key}')">อนุมัติใหม่</button>` : ''}
+          ${isClaimed ? `<button class="claim-btn" style="border-color:var(--gold-600);color:var(--gold-700);" onclick="unclaimItemAdmin('${it._key}')">↩️ ยกเลิกการรับคืน (คืนของกลับเข้าระบบ)</button>` : ''}
+          <button class="claim-btn" onclick="openEditModal('${it._key}')">✏️ แก้ไข</button>
+          <button class="claim-btn" style="border-color:var(--danger);color:var(--danger);" onclick="deleteItemAdmin('${it._key}')">ลบรายการนี้</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+  updateAdminBulkToolbar();
+}
+
+function renderPendingList(){
+  const listEl = document.getElementById('pendingList');
+  const emptyEl = document.getElementById('pendingEmpty');
+  const badge = document.getElementById('pendingCountBadge');
+
+  const pending = allItems.filter(it => (it.status || 'unclaimed') === 'pending')
+    .sort((a,b) => (b.timestamp||0) - (a.timestamp||0));
+
+  badge.textContent = pending.length > 0 ? `(${pending.length})` : '';
+
+  if(pending.length === 0){
+    listEl.innerHTML = '';
+    emptyEl.style.display = 'block';
+    return;
+  }
+  emptyEl.style.display = 'none';
+
+  listEl.innerHTML = pending.map(it => `
+    <div class="history-row" style="background:var(--sky-50);border-color:var(--sky-200);">
+      ${it.imageData
+        ? photoHtml(it, 'history-thumb')
+        : `<div class="history-thumb-placeholder">📦</div>`}
+      <div class="history-body">
+        <p class="history-item-name">${escapeHtml(it.itemName)} <span class="item-cat" style="margin-left:6px;">${escapeHtml(it.category || 'อื่นๆ')}</span></p>
+        ${it.description ? `<p class="history-meta">${escapeHtml(it.description)}</p>` : ''}
+        <p class="history-meta">📍 <b>${escapeHtml(it.locationFound || '-')}</b> · 📅 ${formatDateThai(it.dateFound)}</p>
+        <p class="history-meta">🙋 ผู้แจ้ง: <b>${escapeHtml(it.finder || 'ไม่ระบุ')}</b>${it.studentId ? ` (รหัส ${escapeHtml(String(it.studentId))})` : ''}</p>
+        ${it.finderContact ? `<p class="history-meta">📱 ติดต่อ: <b>${escapeHtml(it.finderContact)}</b></p>` : ''}
+        ${it.category === MONEY_CATEGORY && it.amount ? `<p class="history-meta">💰 จำนวนเงิน (เฉพาะแอดมินเห็น): <b>${escapeHtml(String(it.amount))} บาท</b></p>` : ''}
+      </div>
+      <div class="admin-row-actions">
+        <button class="claim-btn" style="border-color:var(--success);color:var(--success);" onclick="approveItemAdmin('${it._key}')">✅ อนุมัติ</button>
+        <button class="claim-btn" onclick="openEditModal('${it._key}')">✏️ แก้ไข</button>
+        <button class="claim-btn" style="border-color:var(--danger);color:var(--danger);" onclick="rejectItemAdmin('${it._key}')">❌ ปฏิเสธ</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+async function approveItemAdmin(key){
+  try{
+    const json = await adminFetch({ action: 'approve', id: key });
+    if(!json.ok) throw new Error(json.error || 'approve failed');
+    const item = allItems.find(it => it._key === key);
+    if(item) item.status = 'unclaimed';
+    renderPendingList();
+    renderAdminList();
+  }catch(e){
+    if(!/unauthorized/i.test(e.message || '')) alert('อนุมัติไม่สำเร็จ: ' + (e.message || 'ลองใหม่อีกครั้ง'));
+  }
+}
+
+async function rejectItemAdmin(key){
+  if(!confirm('ยืนยันปฏิเสธรายการนี้? รายการจะไม่แสดงต่อสาธารณะ')) return;
+  try{
+    const json = await adminFetch({ action: 'reject', id: key });
+    if(!json.ok) throw new Error(json.error || 'reject failed');
+    const item = allItems.find(it => it._key === key);
+    if(item) item.status = 'rejected';
+    renderPendingList();
+    renderAdminList();
+  }catch(e){
+    if(!/unauthorized/i.test(e.message || '')) alert('ปฏิเสธไม่สำเร็จ: ' + (e.message || 'ลองใหม่อีกครั้ง'));
+  }
+}
+
+async function deleteItemAdmin(key){
+  if(!confirm('ยืนยันลบรายการนี้ออกจากระบบ? การลบไม่สามารถย้อนกลับได้')) return;
+  try{
+    const json = await adminFetch({ action: 'delete', id: key });
+    if(!json.ok) throw new Error(json.error || 'delete failed');
+    allItems = allItems.filter(it => it._key !== key);
+    selectedAdminKeys.delete(key);
+    renderAdminList();
+  }catch(e){
+    if(!/unauthorized/i.test(e.message || '')) alert('ลบไม่สำเร็จ: ' + (e.message || 'ลองใหม่อีกครั้ง'));
+  }
+}
+
+function toggleAdminSelect(key, checked){
+  if(checked) selectedAdminKeys.add(key); else selectedAdminKeys.delete(key);
+  updateAdminBulkToolbar();
+}
+
+function toggleSelectAllAdmin(checked){
+  document.querySelectorAll('#adminList .admin-row-checkbox').forEach(box => {
+    box.checked = checked;
+    if(checked) selectedAdminKeys.add(box.dataset.key); else selectedAdminKeys.delete(box.dataset.key);
+  });
+  updateAdminBulkToolbar();
+}
+
+function updateAdminBulkToolbar(){
+  const count = selectedAdminKeys.size;
+  const countEl = document.getElementById('adminSelectedCount');
+  const btn = document.getElementById('adminBulkDeleteBtn');
+  if(!countEl || !btn) return;
+  countEl.textContent = count;
+  btn.disabled = count === 0;
+
+  const boxes = document.querySelectorAll('#adminList .admin-row-checkbox');
+  const selectAllBox = document.getElementById('adminSelectAllBox');
+  if(selectAllBox){
+    selectAllBox.checked = boxes.length > 0 && count === boxes.length;
+    selectAllBox.indeterminate = count > 0 && count < boxes.length;
+  }
+}
+
+async function bulkDeleteAdmin(){
+  const ids = Array.from(selectedAdminKeys);
+  if(ids.length === 0) return;
+  if(!confirm(`ยืนยันลบ ${ids.length} รายการที่เลือกออกจากระบบ? การลบไม่สามารถย้อนกลับได้`)) return;
+
+  const btn = document.getElementById('adminBulkDeleteBtn');
+  btn.disabled = true;
+  btn.textContent = 'กำลังลบ...';
+
+  try{
+    const json = await adminFetch({ action: 'deleteMultiple', ids: ids });
+    if(!json.ok) throw new Error(json.error || 'bulk delete failed');
+    const deletedSet = new Set(ids);
+    allItems = allItems.filter(it => !deletedSet.has(it._key));
+    selectedAdminKeys.clear();
+    renderAdminList();
+  }catch(e){
+    if(!/unauthorized/i.test(e.message || '')) alert('ลบรายการที่เลือกไม่สำเร็จ: ' + (e.message || 'ลองใหม่อีกครั้ง'));
+  }finally{
+    btn.innerHTML = '🗑️ ลบที่เลือก (<span id="adminSelectedCount">0</span>)';
+    updateAdminBulkToolbar();
+  }
+}
+
+async function unclaimItemAdmin(key){
+  if(!confirm('ยืนยันลบประวัติการรับคืนของรายการนี้? สถานะจะกลับเป็น "ยังไม่มีเจ้าของ"')) return;
+  try{
+    const json = await adminFetch({ action: 'unclaim', id: key });
+    if(!json.ok) throw new Error(json.error || 'unclaim failed');
+    const item = allItems.find(it => it._key === key);
+    if(item){
+      item.status = 'unclaimed';
+      item.claimedAt = null;
+      item.claimedByName = null;
+      item.claimedByStudentId = null;
+    }
+    renderAdminList();
+  }catch(e){
+    if(!/unauthorized/i.test(e.message || '')) alert('ลบประวัติไม่สำเร็จ: ' + (e.message || 'ลองใหม่อีกครั้ง'));
+  }
+}
+
+let editTargetKey = null;
+let editSelectedImageData = undefined; // undefined = no change, null = remove image, string = new image
+
+function openEditModal(key){
+  const item = allItems.find(it => it._key === key);
+  if(!item) return;
+  editTargetKey = key;
+  editSelectedImageData = undefined;
+  document.getElementById('edit-studentid-status').textContent = '';
+  document.getElementById('edit-studentid-status').className = 'student-lookup-status';
+  document.getElementById('edit-claimedstudentid-status').textContent = '';
+  document.getElementById('edit-claimedstudentid-status').className = 'student-lookup-status';
+
+  document.getElementById('editError').classList.remove('show');
+  document.getElementById('edit-name').value = item.itemName || '';
+  document.getElementById('edit-cat').value = item.category || 'อื่นๆ';
+  document.getElementById('edit-amount').value = item.amount || '';
+  document.getElementById('edit-desc').value = item.description || '';
+  document.getElementById('edit-loc').value = item.locationFound || '';
+  document.getElementById('edit-date').value = item.dateFound || '';
+  document.getElementById('edit-finder').value = item.finder || '';
+  document.getElementById('edit-studentid').value = item.studentId || '';
+  document.getElementById('edit-contact').value = item.contact || '';
+  document.getElementById('edit-findercontact').value = item.finderContact || '';
+  document.getElementById('edit-status').value = item.status || 'unclaimed';
+  document.getElementById('edit-claimedname').value = item.claimedByName || '';
+  document.getElementById('edit-claimedstudentid').value = item.claimedByStudentId || '';
+  document.getElementById('editImageDropText').innerHTML = 'แตะเพื่อ<b>เปลี่ยนรูปภาพ</b>';
+  document.getElementById('edit-image').value = '';
+
+  const previewWrap = document.getElementById('editPreviewWrap');
+  previewWrap.innerHTML = item.imageData ? `
+    <div class="preview-wrap">
+      <img src="${item.imageData}" class="preview-img" alt="รูปปัจจุบัน">
+      <button type="button" class="remove-img-btn" onclick="removeEditImage()" aria-label="ลบรูปภาพ">✕</button>
+    </div>
+  ` : '';
+
+  toggleEditAmountField();
+  toggleEditClaimFields();
+  document.getElementById('editModal').classList.add('show');
+}
+
+function closeEditModal(){
+  document.getElementById('editModal').classList.remove('show');
+  editTargetKey = null;
+}
+
+function toggleEditAmountField(){
+  const isMoney = document.getElementById('edit-cat').value === MONEY_CATEGORY;
+  document.getElementById('editAmountField').style.display = isMoney ? 'block' : 'none';
+}
+
+function toggleEditClaimFields(){
+  document.getElementById('editClaimFields').style.display =
+    document.getElementById('edit-status').value === 'claimed' ? 'block' : 'none';
+}
+
+async function handleEditImageSelect(event){
+  const file = event.target.files[0];
+  const previewWrap = document.getElementById('editPreviewWrap');
+  const dropText = document.getElementById('editImageDropText');
+  if(!file) return;
+  if(!file.type.startsWith('image/')){
+    alert('กรุณาเลือกไฟล์รูปภาพเท่านั้น');
+    event.target.value = '';
+    return;
+  }
+  dropText.innerHTML = 'กำลังประมวลผลรูปภาพ...';
+  try{
+    let dataUrl = await compressImage(file, 900, 0.72);
+    if(dataUrl.length > 1400000){
+      dataUrl = await compressImage(file, 640, 0.6);
+    }
+    editSelectedImageData = dataUrl;
+    previewWrap.innerHTML = `
+      <div class="preview-wrap">
+        <img src="${dataUrl}" class="preview-img" alt="ตัวอย่างรูปภาพใหม่">
+        <button type="button" class="remove-img-btn" onclick="removeEditImage()" aria-label="ลบรูปภาพ">✕</button>
+      </div>
+      <div class="compress-note">แนบรูปใหม่แล้ว ✓</div>
+    `;
+    dropText.innerHTML = 'แตะเพื่อ<b>เปลี่ยนรูปภาพ</b>';
+  }catch(e){
+    alert('เพิ่มรูปภาพไม่สำเร็จ ลองใหม่อีกครั้ง');
+  }
+}
+
+function removeEditImage(){
+  editSelectedImageData = null;
+  document.getElementById('editPreviewWrap').innerHTML = '';
+  document.getElementById('edit-image').value = '';
+}
+
+async function saveEditItem(){
+  const key = editTargetKey;
+  const item = allItems.find(it => it._key === key);
+  if(!item){ closeEditModal(); return; }
+
+  const itemName = document.getElementById('edit-name').value.trim();
+  const category = document.getElementById('edit-cat').value;
+  const locationFound = document.getElementById('edit-loc').value.trim();
+  const dateFound = document.getElementById('edit-date').value;
+  const status = document.getElementById('edit-status').value;
+  const errorBox = document.getElementById('editError');
+
+  if(!itemName || !category || !locationFound || !dateFound){
+    errorBox.textContent = '⚠️ กรุณากรอกช่องที่มี * ให้ครบ';
+    errorBox.classList.add('show');
+    return;
+  }
+  errorBox.classList.remove('show');
+
+  const data = {
+    itemName, category, locationFound, dateFound, status,
+    description: document.getElementById('edit-desc').value.trim(),
+    finder: document.getElementById('edit-finder').value.trim(),
+    studentId: document.getElementById('edit-studentid').value.trim(),
+    contact: document.getElementById('edit-contact').value.trim(),
+    finderContact: document.getElementById('edit-findercontact').value.trim(),
+    amount: category === MONEY_CATEGORY ? document.getElementById('edit-amount').value.trim() : '',
+    claimedByName: status === 'claimed' ? document.getElementById('edit-claimedname').value.trim() : '',
+    claimedByStudentId: status === 'claimed' ? document.getElementById('edit-claimedstudentid').value.trim() : ''
+  };
+  if(editSelectedImageData !== undefined){
+    data.imageData = editSelectedImageData; // string = new image, null = remove image
+  }
+
+  const btn = document.getElementById('editSaveBtn');
+  btn.disabled = true;
+  btn.textContent = 'กำลังบันทึก...';
+
+  try{
+    const json = await adminFetch({ action: 'update', id: key, data });
+    if(!json.ok) throw new Error(json.error || 'update failed');
+
+    Object.assign(item, data);
+    if(status !== 'claimed'){
+      item.claimedAt = null;
+      item.claimedByName = null;
+      item.claimedByStudentId = null;
+    } else if(!item.claimedAt){
+      item.claimedAt = new Date().getTime();
+    }
+    if(editSelectedImageData !== undefined){
+      item.imageData = (json.item && json.item.imageUrl) || editSelectedImageData || null;
+    }
+    renderAdminList();
+    renderPendingList();
+    renderHistory();
+    closeEditModal();
+  }catch(e){
+    errorBox.textContent = '⚠️ บันทึกไม่สำเร็จ: ' + (e.message || 'ลองใหม่อีกครั้ง');
+    errorBox.classList.add('show');
+  }finally{
+    btn.disabled = false;
+    btn.textContent = 'บันทึกการแก้ไข';
+  }
+}
+
+async function importStudentsFromTextarea(){
+  const input = document.getElementById('studentImportInput');
+  const statusEl = document.getElementById('studentImportStatus');
+  const raw = input.value.trim();
+
+  if(!raw){
+    statusEl.textContent = '⚠️ กรุณาวางรายชื่อก่อนนำเข้า';
+    return;
+  }
+
+  const lines = raw.split('\n').map(l => l.trim().replace(/\r$/, '')).filter(Boolean);
+  let skipped = 0;
+  const students = lines.map(line => {
+    const parts = line.split(',').map(p => p.trim());
+    return { studentId: parts[0] || '', name: parts[1] || '', room: parts[2] || '' };
+  }).filter(s => {
+    // กันเผลอวางแถวหัวตาราง (เช่น "รหัสนักเรียน,ชื่อ-นามสกุล,ห้อง") หรือแถวที่เลขประจำตัวไม่ใช่ตัวเลข
+    const isValid = !!s.studentId && /^[0-9]+$/.test(s.studentId);
+    if(!isValid) skipped++;
+    return isValid;
+  });
+
+  if(students.length === 0){
+    statusEl.textContent = '⚠️ ไม่พบข้อมูลที่ถูกต้อง ตรวจสอบรูปแบบอีกครั้ง (เลขประจำตัว,ชื่อ-นามสกุล,ห้อง) — เลขประจำตัวต้องเป็นตัวเลขเท่านั้น';
+    return;
+  }
+
+  statusEl.textContent = `⏳ กำลังนำเข้า ${students.length} รายการ${skipped ? ` (ข้าม ${skipped} บรรทัดที่รูปแบบไม่ถูกต้อง)` : ''}...`;
+
+  try{
+    const json = await adminFetch({ action: 'importStudents', students });
+    if(!json.ok) throw new Error(json.error || 'import failed');
+    statusEl.textContent = `✅ นำเข้าสำเร็จ — เพิ่มใหม่ ${json.added} คน, อัปเดต ${json.updated} คน`;
+    input.value = '';
+  }catch(e){
+    statusEl.textContent = '⚠️ นำเข้าไม่สำเร็จ: ' + (e.message || 'ลองใหม่อีกครั้ง');
+  }
+}
+
+// ใช้สำหรับการกระทำที่ทำลายข้อมูลถาวรและกู้คืนไม่ได้ — ถามยืนยัน 2 ขั้นตอน
+// ขั้นที่ 1 เป็น confirm() ปกติ ขั้นที่ 2 ต้องพิมพ์คำที่กำหนดให้ตรงเป๊ะถึงจะดำเนินการต่อ (กันกดพลาด/กดเร็วเกินไป)
+function doubleConfirm(firstMessage, requiredWord, secondHint){
+  if(!confirm(firstMessage)) return false;
+  const typed = prompt(`${secondHint}\n\nพิมพ์คำว่า "${requiredWord}" ให้ตรงเป๊ะ แล้วกด OK เพื่อยืนยันการดำเนินการจริง (กด Cancel เพื่อยกเลิก)`);
+  if(typed === null) return false;
+  if(typed.trim() !== requiredWord){
+    alert(`ข้อความยืนยันไม่ตรงกับ "${requiredWord}" — ยกเลิกการดำเนินการเพื่อความปลอดภัย`);
+    return false;
+  }
+  return true;
+}
+
+async function clearAllHistoryAdmin(){
+  const claimedItems = allItems.filter(it => (it.status || 'unclaimed') === 'claimed');
+  if(claimedItems.length === 0){ alert('ไม่มีประวัติการรับคืนให้ลบ'); return; }
+
+  const ok = doubleConfirm(
+    `ยืนยันครั้งที่ 1: ต้องการลบประวัติการรับคืนทั้งหมด ${claimedItems.length} รายการใช่หรือไม่?\nรายการเหล่านี้จะถูกลบออกจากระบบถาวร (ไม่ใช่แค่เปลี่ยนสถานะ และจะไม่กลับไปแสดงในหน้า "ตามหาของหาย") การกระทำนี้ไม่สามารถย้อนกลับได้`,
+    'ลบประวัติ',
+    'ยืนยันครั้งที่ 2 (ป้องกันการกดพลาด)'
+  );
+  if(!ok) return;
+
+  try{
+    const json = await adminFetch({ action: 'clearHistory' });
+    if(!json.ok) throw new Error(json.error || 'clear failed');
+    allItems = allItems.filter(it => (it.status || 'unclaimed') !== 'claimed');
+    selectedAdminKeys.clear();
+    renderAdminList();
+    currentHistoryRows = [];
+    if(currentMode === 'history') renderHistory();
+    alert(`✅ ลบประวัติการรับคืนทั้งหมด ${json.deleted || claimedItems.length} รายการเรียบร้อยแล้ว`);
+  }catch(e){
+    alert('ลบประวัติไม่สำเร็จ: ' + (e.message || 'ลองใหม่อีกครั้ง'));
+  }
+}
+
+async function clearAllPointsAdmin(){
+  const ok = doubleConfirm(
+    `ยืนยันครั้งที่ 1: ต้องการเคลียร์แต้มความดีของนักเรียนทุกคนทั้งหมดใช่หรือไม่?\nแต้มของทุกคนจะกลับเป็น 0 (เช่น ใช้ตอนเริ่มเทอม/ปีการศึกษาใหม่) และการกระทำนี้ไม่สามารถย้อนกลับได้`,
+    'เคลียร์แต้ม',
+    'ยืนยันครั้งที่ 2 (ป้องกันการกดพลาด)'
+  );
+  if(!ok) return;
+
+  try{
+    const json = await adminFetch({ action: 'clearAllPoints' });
+    if(!json.ok) throw new Error(json.error || 'clear failed');
+    adminPointsRows = [];
+    renderAdminPoints();
+    currentLeaderboardRows = [];
+    if(currentMode === 'points') loadLeaderboard();
+    alert('✅ เคลียร์แต้มความดีของนักเรียนทุกคนเรียบร้อยแล้ว');
+  }catch(e){
+    alert('เคลียร์แต้มไม่สำเร็จ: ' + (e.message || 'ลองใหม่อีกครั้ง'));
+  }
+}
+
+// ระดับเกียรติบัตรตามแต้มความดีสะสม (เกณฑ์จริงไม่แสดงต่อผู้ใช้ทั่วไป — ดูรายละเอียดได้ในแผงผู้ดูแลเท่านั้น)
+function getCertificateTier(points){
+  const p = Number(points) || 0;
+  if(p >= 100) return { cls: 'cert-gold', icon: '🎖️', label: 'ระดับทอง' };
+  if(p >= 51)  return { cls: 'cert-silver', icon: '🎖️', label: 'ระดับเงิน' };
+  if(p >= 1)   return { cls: 'cert-bronze', icon: '🎖️', label: 'ระดับทองแดง' };
+  return null;
+}
+
+async function loadLeaderboard(){
+  const loadingMsg = document.getElementById('pointsLoading');
+  const list = document.getElementById('pointsList');
+  const empty = document.getElementById('pointsEmpty');
+
+  const cached = readCache('leaderboard');
+  if(cached){
+    loadingMsg.style.display = 'none';
+    renderLeaderboard(cached.data);
+    if(isFresh(cached)) return;
+  } else {
+    loadingMsg.style.display = 'block';
+    list.innerHTML = '';
+    empty.style.display = 'none';
+  }
+
+  if(!APPS_SCRIPT_URL || APPS_SCRIPT_URL.indexOf('http') !== 0){
+    loadingMsg.style.display = 'none';
+    list.innerHTML = '<div class="empty-note">⚠️ ยังไม่ได้ตั้งค่า APPS_SCRIPT_URL ในไฟล์</div>';
+    return;
+  }
+
+  try{
+    const json = await fetchAction('leaderboard');
+    renderLeaderboard(json);
+  }catch(e){
+    if(!cached) list.innerHTML = '<div class="empty-note">⚠️ โหลดอันดับไม่สำเร็จ ลองรีเฟรชอีกครั้ง</div>';
+  }finally{
+    loadingMsg.style.display = 'none';
+  }
+}
+
+function renderLeaderboard(json){
+  const list = document.getElementById('pointsList');
+  const empty = document.getElementById('pointsEmpty');
+  const rows = json.points || [];
+  currentLeaderboardRows = rows;
+  empty.style.display = 'none';
+  {
+    if(rows.length === 0){
+      list.innerHTML = '';
+      empty.style.display = 'block';
+    } else {
+      list.innerHTML = rows.map((r, idx) => {
+        const rank = idx + 1;
+        const rankClass = rank === 1 ? 'top1' : rank === 2 ? 'top2' : rank === 3 ? 'top3' : '';
+        const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : rank;
+        const tier = getCertificateTier(r.totalPoints);
+        return `
+          <div class="rank-row ${rankClass}">
+            <div class="rank-num">${medal}</div>
+            <div class="rank-name">${escapeHtml(r.name || 'ไม่ระบุชื่อ')}<span class="rank-id">รหัส ${escapeHtml(String(r.studentId))}</span></div>
+            ${tier ? `<span class="cert-badge ${tier.cls}">${tier.icon} ${tier.label}</span>` : ''}
+            <div class="rank-points">${Number(r.totalPoints) || 0} แต้ม</div>
+          </div>
+        `;
+      }).join('');
+    }
+  }
+}
+
+// สร้างไฟล์ PDF ตารางโดยใช้หน้าต่างพิมพ์ของเบราว์เซอร์ (รองรับภาษาไทยได้สมบูรณ์ ไม่ต้องพึ่งไลบรารีภายนอก)
+// ผู้ใช้เลือก "บันทึกเป็น PDF" ในหน้าต่างพิมพ์ที่เปิดขึ้นมาได้เลย
+function exportTableToPDF(title, subtitle, columns, rows){
+  if(!rows || rows.length === 0){
+    alert('ไม่มีข้อมูลสำหรับส่งออกในขณะนี้');
+    return;
+  }
+
+  const frame = document.createElement('iframe');
+  frame.style.position = 'fixed';
+  frame.style.right = '0';
+  frame.style.bottom = '0';
+  frame.style.width = '0';
+  frame.style.height = '0';
+  frame.style.border = '0';
+  document.body.appendChild(frame);
+
+  const dateStr = new Date().toLocaleString('th-TH', { dateStyle: 'long', timeStyle: 'short' });
+  const theadHtml = `<tr>${columns.map(c => `<th>${escapeHtml(c)}</th>`).join('')}</tr>`;
+  const tbodyHtml = rows.map(r => `<tr>${r.map(cell => `<td>${escapeHtml(cell === null || cell === undefined || cell === '' ? '-' : String(cell))}</td>`).join('')}</tr>`).join('');
+
+  const doc = frame.contentWindow.document;
+  doc.open();
+  doc.write(`
+    <!DOCTYPE html>
+    <html lang="th">
+    <head>
+    <meta charset="UTF-8">
+    <title>${escapeHtml(title)}</title>
+    <style>
+      @page{ size:A4 landscape; margin:14mm; }
+      *{ box-sizing:border-box; }
+      body{ font-family:'Sarabun','TH Sarabun New','Noto Sans Thai',sans-serif; color:#0b2d4d; margin:0; padding:0; }
+      h1{ font-size:19px; margin:0 0 2px; }
+      .meta{ font-size:12px; color:#5b6570; margin:0 0 16px; }
+      table{ width:100%; border-collapse:collapse; font-size:11.5px; }
+      th,td{ border:1px solid #cfd8e3; padding:7px 9px; text-align:left; vertical-align:top; }
+      th{ background:#0b2d4d; color:#fff; font-weight:600; }
+      tr:nth-child(even) td{ background:#f6f9fc; }
+      .footer{ margin-top:12px; font-size:10px; color:#94a0ab; text-align:right; }
+    </style>
+    </head>
+    <body>
+      <h1>${escapeHtml(title)}</h1>
+      <p class="meta">${escapeHtml(subtitle)} • พิมพ์เมื่อ ${dateStr} • ทั้งหมด ${rows.length} รายการ</p>
+      <table>
+        <thead>${theadHtml}</thead>
+        <tbody>${tbodyHtml}</tbody>
+      </table>
+      <p class="footer">ระบบแจ้งของหายและติดตามของที่เก็บได้ของโรงเรียน</p>
+    </body>
+    </html>
+  `);
+  doc.close();
+
+  setTimeout(() => {
+    frame.contentWindow.focus();
+    frame.contentWindow.print();
+    setTimeout(() => { if(frame.parentNode) document.body.removeChild(frame); }, 1000);
+  }, 300);
+}
+
+function exportHistoryPDF(){
+  const columns = ['ชื่อของ', 'ผู้ฝาก (ผู้เก็บได้)', 'รหัสนักเรียนผู้ฝาก', 'รับคืนโดย', 'รหัสนักเรียนผู้รับ', 'พบที่', 'วันเวลาที่รับคืน'];
+  const rows = currentHistoryRows.map(it => [
+    it.itemName,
+    it.finder,
+    it.studentId,
+    it.claimedByName,
+    it.claimedByStudentId,
+    it.locationFound,
+    formatDateTimeThai(it.claimedAt)
+  ]);
+  exportTableToPDF('ประวัติการรับของคืน', 'รายการของที่มีเจ้าของมารับคืนแล้ว พร้อมข้อมูลผู้ฝากและผู้รับคืน', columns, rows);
+}
+
+function exportLeaderboardPDF(){
+  const columns = ['อันดับ', 'ชื่อ', 'รหัสนักเรียน', 'แต้มสะสม'];
+  const rows = currentLeaderboardRows.map((r, idx) => [
+    idx + 1,
+    r.name,
+    r.studentId,
+    Number(r.totalPoints) || 0
+  ]);
+  exportTableToPDF('กระดานสะสมแต้มความดี', 'อันดับนักเรียนตามแต้มความดีสะสม', columns, rows);
+}
+
+let claimTargetKey = null;
+
+let adminPointsRows = [];
+
+async function loadAdminPoints(){
+  const loading = document.getElementById('adminPointsLoading');
+  const list = document.getElementById('adminPointsList');
+  const empty = document.getElementById('adminPointsEmpty');
+
+  const cached = readCache('leaderboard');
+  if(cached){
+    adminPointsRows = cached.data.points || [];
+    renderAdminPoints();
+    loading.style.display = 'none';
+    if(isFresh(cached)) return;
+  } else {
+    loading.style.display = 'block';
+    list.innerHTML = '';
+    empty.style.display = 'none';
+  }
+
+  if(!APPS_SCRIPT_URL || APPS_SCRIPT_URL.indexOf('http') !== 0){
+    loading.style.display = 'none';
+    list.innerHTML = '<div class="empty-note">⚠️ ยังไม่ได้ตั้งค่า APPS_SCRIPT_URL ในไฟล์</div>';
+    return;
+  }
+
+  try{
+    const json = await fetchAction('leaderboard');
+    adminPointsRows = json.points || [];
+    renderAdminPoints();
+  }catch(e){
+    if(!cached) list.innerHTML = '<div class="empty-note">⚠️ โหลดข้อมูลแต้มไม่สำเร็จ ลองรีเฟรชอีกครั้ง</div>';
+  }finally{
+    loading.style.display = 'none';
+  }
+}
+
+function renderAdminPoints(){
+  const list = document.getElementById('adminPointsList');
+  const empty = document.getElementById('adminPointsEmpty');
+
+  if(!adminPointsRows.length){
+    list.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  list.innerHTML = adminPointsRows.map(r => {
+    const sid = escapeHtml(String(r.studentId));
+    const tier = getCertificateTier(r.totalPoints);
+    return `
+      <div class="history-row">
+        <div class="history-body">
+          <p class="history-item-name">${escapeHtml(r.name || 'ไม่ระบุชื่อ')} <span class="rank-id">รหัส ${sid}</span></p>
+          <p class="history-meta">แต้มปัจจุบัน: <b>${Number(r.totalPoints) || 0} แต้ม</b>${tier ? ` — <span class="cert-badge ${tier.cls}">${tier.icon} ${tier.label}</span>` : ''}</p>
+        </div>
+        <div class="admin-row-actions" style="flex-direction:row;align-items:center;">
+          <input type="number" class="admin-points-input" id="ptsInput-${sid}" value="10" min="1">
+          <button class="claim-btn" style="border-color:var(--danger);color:var(--danger);" onclick="deductPointsAdmin('${sid}')">หักแต้ม</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+async function addAdminAccount(){
+  const username = document.getElementById('newAdminUsername').value.trim();
+  const password = document.getElementById('newAdminPassword').value;
+  const displayName = document.getElementById('newAdminDisplayName').value.trim();
+  const statusEl = document.getElementById('addAdminStatus');
+
+  if(!username){
+    statusEl.textContent = '⚠️ กรุณากรอกชื่อผู้ใช้';
+    return;
+  }
+  if(!password || password.length < 4){
+    statusEl.textContent = '⚠️ รหัสผ่านต้องมีอย่างน้อย 4 ตัวอักษร';
+    return;
+  }
+
+  statusEl.textContent = '⏳ กำลังบันทึก...';
+
+  try{
+    const json = await adminFetch({ action: 'addAdminAccount', username, password, displayName });
+    if(!json.ok) throw new Error(json.error || 'save failed');
+    invalidateCache();
+    statusEl.textContent = `✅ บันทึกบัญชี "${username}" เรียบร้อยแล้ว`;
+    document.getElementById('newAdminUsername').value = '';
+    document.getElementById('newAdminPassword').value = '';
+    document.getElementById('newAdminDisplayName').value = '';
+  }catch(e){
+    if(!/unauthorized/i.test(e.message || '')){
+      statusEl.textContent = '⚠️ บันทึกไม่สำเร็จ: ' + (e.message || 'ลองใหม่อีกครั้ง');
+    }
+  }
+}
+
+async function deductPointsAdmin(studentId){
+  const input = document.getElementById('ptsInput-' + studentId);
+  const amount = Number(input.value);
+  if(!amount || amount <= 0){
+    alert('กรุณากรอกจำนวนแต้มที่จะหักให้ถูกต้อง');
+    return;
+  }
+  if(!confirm(`ยืนยันหักแต้มความดี ${amount} แต้ม จากรหัสนักเรียน ${studentId}?`)) return;
+
+  try{
+    const json = await adminFetch({ action: 'adjustPoints', studentId: studentId, delta: -Math.abs(amount) });
+    if(!json.ok) throw new Error(json.error || 'adjust failed');
+    const row = adminPointsRows.find(r => String(r.studentId) === String(studentId));
+    if(row){
+      row.totalPoints = json.totalPoints !== undefined
+        ? json.totalPoints
+        : Math.max(0, (Number(row.totalPoints) || 0) - amount);
+    }
+    renderAdminPoints();
+  }catch(e){
+    alert('หักแต้มไม่สำเร็จ: ' + (e.message || 'ลองใหม่อีกครั้ง'));
+  }
+}
+
+function openClaimModal(key){
+  claimTargetKey = key;
+  document.getElementById('claimName').value = '';
+  document.getElementById('claimStudentId').value = '';
+  document.getElementById('claimStudentId-status').textContent = '';
+  document.getElementById('claimStudentId-status').className = 'student-lookup-status';
+  document.getElementById('claimError').classList.remove('show');
+  document.getElementById('claimModal').classList.add('show');
+}
+
+function closeClaimModal(){
+  document.getElementById('claimModal').classList.remove('show');
+  claimTargetKey = null;
+}
+
+async function confirmClaim(){
+  const key = claimTargetKey;
+  const item = allItems.find(it => it._key === key);
+  if(!item) { closeClaimModal(); return; }
+
+  const claimName = document.getElementById('claimName').value.trim();
+  const claimStudentId = document.getElementById('claimStudentId').value.trim();
+  const errorBox = document.getElementById('claimError');
+
+  if(!claimName || !claimStudentId){
+    errorBox.classList.add('show');
+    return;
+  }
+  errorBox.classList.remove('show');
+
+  const btn = document.getElementById('claimConfirmBtn');
+  btn.disabled = true;
+  btn.textContent = 'กำลังบันทึก...';
+
+  try{
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'claim', id: key, claimedByName: claimName, claimedByStudentId: claimStudentId })
+    });
+    const json = await res.json();
+    if(!json.ok) throw new Error(json.error || 'claim failed');
+    invalidateCache();
+    item.status = 'claimed';
+    item.claimedByName = claimName;
+    item.claimedByStudentId = claimStudentId;
+    item.claimedAt = (json.item && json.item.claimedAt) || new Date().toISOString();
+    renderGrid();
+    closeClaimModal();
+  }catch(e){
+    alert('อัปเดตสถานะไม่สำเร็จ ลองใหม่อีกครั้ง');
+  }finally{
+    btn.disabled = false;
+    btn.textContent = 'ยืนยันรับของ';
+  }
+}
+
+async function handleSubmit(e){
+  e.preventDefault();
+  const successBanner = document.getElementById('reportSuccess');
+  const errorBanner = document.getElementById('reportError');
+  successBanner.classList.remove('show');
+  errorBanner.classList.remove('show');
+
+  const itemName = document.getElementById('f-name').value.trim();
+  const category = document.getElementById('f-cat').value;
+  const amount = document.getElementById('f-amount').value.trim();
+  const description = document.getElementById('f-desc').value.trim();
+  const locationFound = document.getElementById('f-loc').value.trim();
+  const dateFound = document.getElementById('f-date').value;
+  const finder = document.getElementById('f-finder').value.trim();
+  const studentId = document.getElementById('f-studentid').value.trim();
+  const contact = document.getElementById('f-contact').value.trim();
+  const finderContact = document.getElementById('f-findercontact').value.trim();
+
+  if(!itemName || !category || !locationFound || !dateFound){
+    errorBanner.textContent = '⚠️ กรุณากรอกช่องที่มี * ให้ครบ';
+    errorBanner.classList.add('show');
+    return false;
+  }
+
+  const data = {
+    itemName, category, amount, description, locationFound, dateFound,
+    finder, studentId, contact, finderContact, imageData: selectedImageData || null
+  };
+
+  const submitBtn = document.getElementById('submitBtn');
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'กำลังบันทึก...';
+
+  try{
+    if(!APPS_SCRIPT_URL || APPS_SCRIPT_URL.indexOf('http') !== 0){
+      throw new Error('APPS_SCRIPT_URL ยังไม่ได้ตั้งค่า');
+    }
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'add', data: data })
+    });
+    const json = await res.json();
+    if(!json.ok) throw new Error(json.error || 'save failed');
+    invalidateCache();
+    successBanner.textContent = studentId
+      ? `✅ ส่งเรื่องเรียบร้อย รอผู้ดูแลระบบตรวจสอบก่อนแสดงผลสาธารณะ — เมื่อได้รับการอนุมัติจะได้รับ ${pointsForCategory(category, amount)} แต้มความดีอัตโนมัติ 🎉`
+      : '✅ ส่งเรื่องเรียบร้อย รอผู้ดูแลระบบตรวจสอบก่อนแสดงผลสาธารณะ';
+    successBanner.classList.add('show');
+    document.getElementById('reportForm').reset();
+    toggleAmountField();
+    removeImage();
+    document.getElementById('f-studentid-status').textContent = '';
+    document.getElementById('f-studentid-status').className = 'student-lookup-status';
+  }catch(e){
+    errorBanner.textContent = '⚠️ บันทึกไม่สำเร็จ: ' + (e.message || 'ลองใหม่อีกครั้ง');
+    errorBanner.classList.add('show');
+  }finally{
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'บันทึกรายการของที่เก็บได้';
+  }
+  return false;
+}
+
+// init
+switchMode('browse');
+</script>
+</body>
+</html>
