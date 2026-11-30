@@ -22,6 +22,17 @@
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
   })();
 </script>
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<script>
+  // เริ่มดึงข้อมูลทันทีที่เปิดหน้า (ก่อนโหลดฟอนต์/สคริปต์อื่น) — URL ต้องตรงกับ APPS_SCRIPT_URL ด้านล่าง
+  try{
+    if(navigator.onLine !== false){
+      window.__lfBoot = fetch('https://script.google.com/macros/s/AKfycbwGsshMzuyVJ0H4N-kAMQICMdwJKX-cHcRyUkOVdOJBh7UUmICFpEfL8MzZWIv2zpFu/exec?action=bootstrap');
+      window.__lfBoot.catch(function(){});
+    }
+  }catch(e){}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@600;700;800&family=Sarabun:wght@400;600;700&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
@@ -1803,10 +1814,44 @@ function isFresh(cached){
 }
 
 // ดึงข้อมูลแบบ GET; ถ้ามีคำขอเดิมกำลังวิ่งอยู่จะใช้คำขอนั้นร่วมกัน ไม่ยิงซ้ำ
+// ข้อมูลสาธารณะทั้ง 3 ชุด (ของที่เก็บได้ / อันดับ / ประกาศตามหา) ดึงในคำขอเดียว
+// คำขอแรกใช้ตัวที่เริ่มยิงไว้ตั้งแต่ <head> ถ้ามี — สลับแท็บทีหลังจึงไม่ต้องรอเซิร์ฟเวอร์อีก
+let bootPromise = null;
+function fetchBootstrap(){
+  if(bootPromise) return bootPromise;
+  bootPromise = (async () => {
+    try{
+      let res = null;
+      const early = window.__lfBoot;
+      window.__lfBoot = null;
+      if(early){ try{ res = await early; }catch(e){ res = null; } }
+      if(!res || !res.ok) res = await apiFetch(APPS_SCRIPT_URL + '?action=bootstrap');
+      const json = await res.json();
+      if(!json.ok) throw new Error(json.error || 'load failed');
+      writeCache('list', { ok:true, items: json.items || [] });
+      writeCache('leaderboard', { ok:true, points: json.points || [] });
+      writeCache('lostList', { ok:true, reports: json.reports || [] });
+      return json;
+    }finally{
+      bootPromise = null;
+    }
+  })();
+  return bootPromise;
+}
+
 function fetchAction(action){
   if(inflight[action]) return inflight[action];
   inflight[action] = (async () => {
     try{
+      if(PERSIST_ACTIONS.indexOf(action) > -1){
+        try{
+          await fetchBootstrap();
+          return memCache[action].data;
+        }catch(e){
+          // backend รุ่นเก่ายังไม่มี bootstrap → ดึงทีละชุดแบบเดิม
+          if(!/unknown action/.test(String(e && e.message))) throw e;
+        }
+      }
       // adminList ต้องแนบ token ของผู้ดูแล — เซิร์ฟเวอร์จะปฏิเสธถ้าไม่ได้ล็อกอิน
       const tokenParam = (action === 'adminList' && adminToken) ? '&token=' + encodeURIComponent(adminToken) : '';
       const res = await apiFetch(APPS_SCRIPT_URL + '?action=' + action + tokenParam);
