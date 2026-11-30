@@ -905,8 +905,44 @@
   @keyframes highlight-pulse{50%{outline-color:transparent;}}
 
   /* ตัวกรองสี + ย่าน */
-  .lf-quick{display:flex;flex-direction:column;gap:8px;margin:0 0 12px;}
+  .lf-quick{display:flex;flex-direction:column;margin:0 0 12px;}
   .lf-quick:empty{display:none;}
+  /* แถบย่อ/ขยาย */
+  .qf-bar{display:flex;align-items:stretch;gap:6px;}
+  .qf-toggle{
+    flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px;cursor:pointer;text-align:left;
+    padding:9px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--white);color:var(--ink);
+    font-family:'Sarabun',sans-serif;font-size:13.5px;font-weight:600;
+    transition:border-color .15s ease, background-color .15s ease;
+  }
+  .qf-toggle:hover{border-color:var(--navy-600);}
+  .qf-toggle:focus-visible,.qf-clear:focus-visible{outline:2px solid var(--navy-600);outline-offset:2px;}
+  .qf-bar.has-active .qf-toggle{border-color:var(--pink-600);}
+  .qf-title{flex:0 0 auto;white-space:nowrap;}
+  .qf-count{
+    flex:0 0 auto;min-width:20px;height:20px;padding:0 6px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--pink-600);color:#fff;font-size:11.5px;font-weight:700;
+  }
+  .qf-summary{flex:1 1 auto;min-width:0;display:flex;gap:6px;overflow:hidden;}
+  .qf-bar.open .qf-summary{visibility:hidden;}
+  .qf-pill{
+    flex:0 1 auto;min-width:0;display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;
+    background:var(--sky-100);color:var(--navy-900);font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .qf-dot{width:10px;height:10px;border-radius:50%;background:var(--sw);border:1.5px solid var(--white);box-shadow:0 0 0 1px var(--line);flex:0 0 auto;box-sizing:content-box;}
+  .qf-chevron{flex:0 0 auto;margin-left:auto;color:var(--ink-soft);transition:transform .25s ease;}
+  .qf-bar.open .qf-chevron{transform:rotate(180deg);}
+  .qf-clear{
+    flex:0 0 auto;cursor:pointer;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--white);
+    color:var(--pink-600);font-family:'Sarabun',sans-serif;font-size:12.5px;font-weight:700;
+  }
+  .qf-clear:hover{border-color:var(--pink-600);}
+  .qf-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease;}
+  .qf-body.open{grid-template-rows:1fr;}
+  .qf-inner{overflow:hidden;min-height:0;display:flex;flex-direction:column;gap:8px;}
+  .qf-body.open .qf-inner{padding-top:10px;}
+  @media (prefers-reduced-motion: reduce){ .qf-body,.qf-chevron{transition:none;} }
+  @media (max-width:560px){ .qf-summary{display:none;} }
   .lf-quick-group{display:flex;align-items:center;gap:7px;overflow-x:auto;padding:2px;scrollbar-width:thin;}
   .lf-quick-label{flex:0 0 auto;font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-right:2px;}
   .lf-swatch{
@@ -3792,6 +3828,9 @@ function matchesColor(it){
 function normArea(loc){ return String(loc || '').trim().replace(/\s+/g, ' '); }
 function matchesArea(it){ return !activeArea || normArea(it.locationFound) === activeArea; }
 
+// แถบตัวกรองสี/จุดที่เจอ ย่อไว้ก่อน (จำว่าผู้ใช้เปิดค้างไว้หรือไม่)
+let quickFiltersOpen = false;
+try{ quickFiltersOpen = localStorage.getItem('lf_qf_open') === '1'; }catch(e){}
 function renderQuickFilters(){
   const wrap = document.getElementById('quickFilters');
   if(!wrap) return;
@@ -3799,15 +3838,46 @@ function renderQuickFilters(){
   const counts = {};
   allItems.forEach(it => { const a = normArea(it.locationFound); if(a) counts[a] = (counts[a] || 0) + 1; });
   const areas = Object.keys(counts).sort((a,b) => counts[b] - counts[a]).slice(0, 6);
+  const color = COLOR_FILTERS.find(c => c.key === activeColor);
+  const activeCount = (activeColor ? 1 : 0) + (activeArea ? 1 : 0);
+  const summary = [
+    color ? `<span class="qf-pill"><i class="qf-dot" style="--sw:${color.hex}"></i>สี${escapeHtml(color.key)}</span>` : '',
+    activeArea ? `<span class="qf-pill">📍 ${escapeHtml(activeArea)}</span>` : ''
+  ].join('');
+  const open = quickFiltersOpen;
   wrap.innerHTML = `
-    <div class="lf-quick-group" role="group" aria-label="กรองตามสี">
-      <span class="lf-quick-label">สี</span>
-      ${COLOR_FILTERS.map(c => `<button type="button" class="lf-swatch${activeColor === c.key ? ' active' : ''}" data-color="${c.key}" title="${c.key}" aria-label="สี${c.key}" aria-pressed="${activeColor === c.key}" style="--sw:${c.hex}"></button>`).join('')}
+    <div class="qf-bar${open ? ' open' : ''}${activeCount ? ' has-active' : ''}">
+      <button type="button" class="qf-toggle" id="qfToggle" aria-expanded="${open}" aria-controls="qfBody">
+        <span class="qf-title">🎨 กรองตามสี / จุดที่เจอ</span>
+        ${activeCount ? `<span class="qf-count">${activeCount}</span>` : ''}
+        <span class="qf-summary">${summary}</span>
+        <span class="qf-chevron" aria-hidden="true">▾</span>
+      </button>
+      ${activeCount ? `<button type="button" class="qf-clear" id="qfClear" title="ล้างตัวกรองสีและจุดที่เจอ">ล้าง ✕</button>` : ''}
     </div>
-    ${areas.length ? `<div class="lf-quick-group" role="group" aria-label="กรองตามจุดที่เจอ">
-      <span class="lf-quick-label">📍 จุดที่เจอบ่อย</span>
-      ${areas.map(a => `<button type="button" class="lf-chip lf-chip-sm${activeArea === a ? ' active' : ''}" data-area="${escapeHtml(a)}">${escapeHtml(a)} <span>${counts[a]}</span></button>`).join('')}
-    </div>` : ''}`;
+    <div class="qf-body${open ? ' open' : ''}" id="qfBody" ${open ? '' : 'inert'}>
+      <div class="qf-inner">
+        <div class="lf-quick-group" role="group" aria-label="กรองตามสี">
+          <span class="lf-quick-label">สี</span>
+          ${COLOR_FILTERS.map(c => `<button type="button" class="lf-swatch${activeColor === c.key ? ' active' : ''}" data-color="${c.key}" title="${c.key}" aria-label="สี${c.key}" aria-pressed="${activeColor === c.key}" style="--sw:${c.hex}"></button>`).join('')}
+        </div>
+        ${areas.length ? `<div class="lf-quick-group" role="group" aria-label="กรองตามจุดที่เจอ">
+          <span class="lf-quick-label">📍 จุดที่เจอบ่อย</span>
+          ${areas.map(a => `<button type="button" class="lf-chip lf-chip-sm${activeArea === a ? ' active' : ''}" data-area="${escapeHtml(a)}">${escapeHtml(a)} <span>${counts[a]}</span></button>`).join('')}
+        </div>` : ''}
+      </div>
+    </div>`;
+  document.getElementById('qfToggle').addEventListener('click', () => {
+    quickFiltersOpen = !quickFiltersOpen;
+    try{ localStorage.setItem('lf_qf_open', quickFiltersOpen ? '1' : '0'); }catch(e){}
+    const bar = wrap.querySelector('.qf-bar'), body = document.getElementById('qfBody');
+    bar.classList.toggle('open', quickFiltersOpen);
+    body.classList.toggle('open', quickFiltersOpen);
+    body.toggleAttribute('inert', !quickFiltersOpen);
+    document.getElementById('qfToggle').setAttribute('aria-expanded', String(quickFiltersOpen));
+  });
+  const clearBtn = document.getElementById('qfClear');
+  if(clearBtn) clearBtn.addEventListener('click', () => { activeColor = ''; activeArea = ''; onBrowseFilterChange(); });
   wrap.querySelectorAll('[data-color]').forEach(b => b.addEventListener('click', () => {
     activeColor = activeColor === b.dataset.color ? '' : b.dataset.color; onBrowseFilterChange();
   }));
